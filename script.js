@@ -351,13 +351,14 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
   starCtx.setTransform(starDpr,0,0,starDpr,0,0);
  }
  function addShootingStar(){
-  const startX=starWidth*(.18+Math.random()*.9);
-  const startY=starHeight*(Math.random()*.48);
-  const distance=130+Math.random()*150;
   const angle=Math.PI*(.67+Math.random()*.1);
-  shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/48,vy:Math.sin(angle)*distance/48,life:0,duration:38+Math.random()*18,length:45+Math.random()*65,alpha:.35+Math.random()*.45});
+  const distance=Math.max(starWidth,starHeight)*(.85+Math.random()*.65);
+  const startX=starWidth*(.12+Math.random()*.98);
+  const startY=starHeight*(Math.random()*.42);
+  const duration=105+Math.random()*65;
+  shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/duration,vy:Math.sin(angle)*distance/duration,life:0,duration,length:100+Math.random()*90,alpha:.38+Math.random()*.42});
   if(!starFrame)starFrame=requestAnimationFrame(drawShootingStars);
-  spawnTimer=setTimeout(addShootingStar,1700+Math.random()*3300);
+  spawnTimer=setTimeout(addShootingStar,1900+Math.random()*3500);
  }
  function drawShootingStars(){
   starCtx.clearRect(0,0,starWidth,starHeight);

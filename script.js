@@ -607,3 +607,32 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
  resizeShootingStars();
  addShootingStar(Date.now()+900);
 }
+
+/* Soft cursor glow and subtle motion trail. */
+(()=>{
+ const cursor=document.getElementById("cursorGlow");
+ if(!cursor||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+ const points=[...cursor.querySelectorAll(".glow-trail"),cursor.querySelector(".glow-core")];
+ const positions=points.map(()=>({x:-100,y:-100}));
+ let target={x:-100,y:-100},frame=0,visible=false;
+ function move(){
+  frame=0;
+  points.forEach((point,index)=>{
+   const p=positions[index];
+   const ease=index===points.length-1?.48:.2-index*.035;
+   p.x+=(target.x-p.x)*ease;
+   p.y+=(target.y-p.y)*ease;
+   point.style.left="50%";
+   point.style.top="50%";
+   point.style.transform="translate3d(calc(-50% + "+(p.x-target.x)+"px),calc(-50% + "+(p.y-target.y)+"px),0)";
+  });
+  if(Math.abs(positions[points.length-1].x-target.x)>.25||Math.abs(positions[points.length-1].y-target.y)>.25)frame=requestAnimationFrame(move);
+ }
+ window.addEventListener("pointermove",event=>{
+  target.x=event.clientX;target.y=event.clientY;
+  if(!visible){positions.forEach(p=>{p.x=target.x;p.y=target.y});visible=true;cursor.classList.add("visible")}
+  if(!frame)frame=requestAnimationFrame(move);
+ },{passive:true});
+ window.addEventListener("pointerleave",()=>{visible=false;cursor.classList.remove("visible")});
+ window.addEventListener("blur",()=>{visible=false;cursor.classList.remove("visible")});
+})();

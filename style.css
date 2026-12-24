@@ -18,3 +18,14 @@
 .discord-extras{gap:6px}
 .discord-chip{font-size:8px;padding:5px 8px;border-radius:7px;letter-spacing:0}
 .discord-chip.badge-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);color:#e9e0da}
+
+/* Compact idle island: keep only the waveform visible until interaction. */
+.island{justify-content:center}
+.audio-mini,.mini-track{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s,width .35s,margin .35s}
+.audio-mini{width:0;height:30px;padding:0;overflow:hidden;flex:0 0 0}
+.mini-track{flex:0 1 0;max-width:0;margin:0}
+.mini-wave{margin:0 auto;transition:transform .3s}
+.island:hover,.island:focus-within{justify-content:flex-start}
+.island:hover .audio-mini,.island:focus-within .audio-mini{opacity:1;visibility:visible;pointer-events:auto;width:30px;flex:0 0 30px}
+.island:hover .mini-track,.island:focus-within .mini-track{opacity:1;visibility:visible;flex:1;max-width:240px}
+.island:hover .mini-wave,.island:focus-within .mini-wave{margin-left:0}

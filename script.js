@@ -164,37 +164,68 @@ async function loadDiscord(){
    const guild=user.primary_guild;
    const guildTag=document.getElementById("discordGuildTag");
    if(guildTag){
-     const tagName=(guild&&guild.tag)||"TiR";
-     const badgeUrl=(guild&&guild.identity_guild_id&&guild.badge)
+     const hasGuildTag=!!(guild&&guild.tag&&guild.identity_enabled!==false);
+     const tagName=hasGuildTag?guild.tag:"TiR";
+     const badgeUrl=hasGuildTag&&guild.identity_guild_id&&guild.badge
        ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
        :"https://cdn.discordapp.com/clan-badges/1510208921762140190/7dd546022ee09c29ba2ce9d99a15321c.png";
      guildTag.querySelector("b").textContent=tagName;
      guildTag.querySelector("img").src=badgeUrl;
      guildTag.hidden=false;
    }
-   const flags=[
-     [1n,"Discord Staff"],[2n,"Partner"],[4n,"HypeSquad Events"],[8n,"Bug Hunter"],[64n,"House of Bravery"],[128n,"House of Brilliance"],[256n,"House of Balance"],[512n,"Early Supporter"],[16384n,"Bug Hunter Level 2"],[65536n,"Verified Bot"],[131072n,"Early Verified Bot Developer"],[262144n,"Certified Moderator"],[4194304n,"Active Developer"]
+   const flagDefinitions=[
+     [1n,"Discord Staff","Staff"],
+     [2n,"Partnered Server Owner","Partner"],
+     [4n,"HypeSquad Events","HypeSquad"],
+     [8n,"Bug Hunter Level 1","Bug Hunter I"],
+     [64n,"House of Bravery","Bravery"],
+     [128n,"House of Brilliance","Brilliance"],
+     [256n,"House of Balance","Balance"],
+     [512n,"Early Nitro Supporter","Early Supporter"],
+     [16384n,"Bug Hunter Level 2","Bug Hunter II"],
+     [65536n,"Verified Bot","Verified Bot"],
+     [131072n,"Early Verified Bot Developer","Verified Developer"],
+     [262144n,"Certified Moderator","Certified Moderator"]
    ];
    const rawFlags=user.public_flags??user.flags??0;
    let publicFlags=0n;
    try{publicFlags=BigInt(rawFlags)}catch(error){}
-   const earned=flags.filter(([flag])=>(publicFlags&flag)!==0n);
+   const earned=flagDefinitions.filter(([flag])=>(publicFlags&flag)!==0n);
    let badges=document.getElementById("discordProfileBadges");
    if(!badges){
-    badges=document.createElement("span");
-    badges.id="discordProfileBadges";
-    badges.className="discord-profile-badges";
-    guildTag.insertAdjacentElement("afterend",badges);
+     badges=document.createElement("span");
+     badges.id="discordProfileBadges";
+     badges.className="discord-profile-badges";
+     guildTag.insertAdjacentElement("afterend",badges);
    }
    badges.replaceChildren();
-   earned.forEach(([flag,label])=>{
-    const badge=document.createElement("span");
-    badge.className="discord-profile-badge";
-    badge.textContent=label;
-    badge.title=label;
-    badges.append(badge);
+   earned.forEach(([flag,label,shortLabel])=>{
+     const badge=document.createElement("span");
+     badge.className="discord-profile-badge";
+     badge.textContent=shortLabel;
+     badge.title=label;
+     badge.setAttribute("aria-label",label);
+     badges.append(badge);
    });
    badges.hidden=!earned.length;
+   const nameplate=user.collectibles&&user.collectibles.nameplate;
+   let collectible=document.getElementById("discordNameplate");
+   if(nameplate&&nameplate.asset){
+     if(!collectible){
+       collectible=document.createElement("span");
+       collectible.id="discordNameplate";
+       collectible.className="discord-nameplate";
+       extras.append(collectible);
+     }
+     collectible.textContent=nameplate.label&&nameplate.label.trim()
+       ?nameplate.label.replace(/^COLLECTIBLES_/,"").replace(/_NP_A11Y$/,"").replace(/_/g," ")
+       :"Nameplate equipped";
+     collectible.title="Discord profile nameplate";
+     collectible.dataset.palette=nameplate.palette||"";
+     collectible.hidden=false;
+   }else if(collectible){
+     collectible.hidden=true;
+   }
   }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
 }
 loadDiscord();setInterval(loadDiscord,30000);

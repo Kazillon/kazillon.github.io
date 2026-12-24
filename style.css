@@ -685,3 +685,36 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 @media (hover:none),(pointer:coarse){
  .cursor-glow{display:none}
 }
+
+
+/* Center each screen's footer message and pair the page count with the right-side indicator. */
+.home-bottom,.screen-footer{
+ left:50%!important;
+ right:auto!important;
+ width:max-content;
+ max-width:calc(100vw - 48px);
+ transform:translateX(-50%);
+ justify-content:center!important;
+ text-align:center;
+}
+.home-bottom>span:first-child,.screen-footer>span:first-child{display:none!important}
+.home-bottom>span:last-child{justify-content:center}
+.screen-progress{
+ flex-direction:row!important;
+ align-items:center!important;
+ gap:11px!important;
+ right:25px!important;
+}
+.progress-count{
+ color:#a9998f;
+ font-size:8px;
+ letter-spacing:.12em;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+.progress-dots{display:flex;flex-direction:column;align-items:center;gap:9px}
+@media(max-width:760px){
+ .home-bottom,.screen-footer{left:50%!important;right:auto!important;bottom:22px}
+ .screen-progress{right:10px!important;gap:8px!important}
+ .progress-count{font-size:7px}
+}

@@ -109,7 +109,7 @@ body{background:var(--bg)}
 
 /* Modern compact audio waveform */
 .island-idle-icon{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;color:#fff}
-.island-idle-icon i{display:block;width:2.5px;height:calc(5px + var(--level,.25)*25px);max-height:30px;min-height:3px;border-radius:8px;background:linear-gradient(180deg,#fff 0%,#e8d8cd 100%);opacity:.88;transform:scaleY(1);transition:height .09s ease-out,opacity .2s;box-shadow:0 0 7px #ffffff18}
+.island-idle-icon i{display:block;width:2.5px;height:var(--bar-height,10px);max-height:30px;min-height:3px;border-radius:8px;background:linear-gradient(180deg,#fff 0%,#e8d8cd 100%);opacity:.88;transform:scaleY(1);transition:height .09s ease-out,opacity .2s;box-shadow:0 0 7px #ffffff18}
 .island.playing .island-idle-icon i{opacity:1;box-shadow:0 0 8px #ffffff30}
 .island:hover .island-idle-icon i,.island:focus-within .island-idle-icon i{opacity:0}
 @media(prefers-reduced-motion:reduce){.island-idle-icon i{transition:none}}

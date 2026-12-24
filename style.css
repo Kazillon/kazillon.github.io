@@ -9,3 +9,12 @@
 #particleField{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
 .ambient{z-index:0}
 .stage{z-index:1}
+
+.discord-name-line{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.discord-name-line strong{font-size:12px}
+.discord-guild-tag{display:inline-flex;align-items:center;gap:4px;height:19px;padding:2px 6px 2px 4px;border-radius:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#e8d9d0;font-size:9px;letter-spacing:.04em;line-height:1}
+.discord-guild-tag[hidden]{display:none}
+.discord-guild-tag img{width:13px;height:13px;object-fit:contain}
+.discord-extras{gap:6px}
+.discord-chip{font-size:8px;padding:5px 8px;border-radius:7px;letter-spacing:0}
+.discord-chip.badge-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);color:#e9e0da}

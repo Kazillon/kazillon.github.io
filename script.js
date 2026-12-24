@@ -320,3 +320,59 @@ if(particleCanvas){
  window.addEventListener("resize",resizeParticles,{passive:true});
  resizeParticles();
 }
+
+
+const shootingCanvas=document.getElementById("shootingStars");
+if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const starCtx=shootingCanvas.getContext("2d");
+ let starWidth=0,starHeight=0,starDpr=1,shooting=[],starFrame=0,spawnTimer;
+ function resizeShootingStars(){
+  starDpr=Math.min(window.devicePixelRatio||1,2);
+  starWidth=window.innerWidth;starHeight=window.innerHeight;
+  shootingCanvas.width=Math.round(starWidth*starDpr);
+  shootingCanvas.height=Math.round(starHeight*starDpr);
+  shootingCanvas.style.width=starWidth+"px";
+  shootingCanvas.style.height=starHeight+"px";
+  starCtx.setTransform(starDpr,0,0,starDpr,0,0);
+ }
+ function addShootingStar(){
+  const startX=starWidth*(.18+Math.random()*.9);
+  const startY=starHeight*(Math.random()*.48);
+  const distance=130+Math.random()*150;
+  const angle=Math.PI*(.67+Math.random()*.1);
+  shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/48,vy:Math.sin(angle)*distance/48,life:0,duration:38+Math.random()*18,length:45+Math.random()*65,alpha:.35+Math.random()*.45});
+  if(!starFrame)starFrame=requestAnimationFrame(drawShootingStars);
+  spawnTimer=setTimeout(addShootingStar,1700+Math.random()*3300);
+ }
+ function drawShootingStars(){
+  starCtx.clearRect(0,0,starWidth,starHeight);
+  shooting=shooting.filter(star=>star.life<star.duration);
+  for(const star of shooting){
+   star.life++;
+   star.x+=star.vx;star.y+=star.vy;
+   const progress=star.life/star.duration;
+   const fade=Math.min(progress*5,1,(1-progress)*4);
+   const tailX=star.x-star.vx*star.length/5;
+   const tailY=star.y-star.vy*star.length/5;
+   const gradient=starCtx.createLinearGradient(star.x,star.y,tailX,tailY);
+   gradient.addColorStop(0,"rgba(255,244,235,"+(star.alpha*fade)+")");
+   gradient.addColorStop(1,"rgba(255,151,103,0)");
+   starCtx.beginPath();
+   starCtx.moveTo(star.x,star.y);
+   starCtx.lineTo(tailX,tailY);
+   starCtx.strokeStyle=gradient;
+   starCtx.lineWidth=1.35;
+   starCtx.lineCap="round";
+   starCtx.stroke();
+   starCtx.beginPath();
+   starCtx.arc(star.x,star.y,1.15,0,Math.PI*2);
+   starCtx.fillStyle="rgba(255,248,240,"+(star.alpha*fade)+")";
+   starCtx.fill();
+  }
+  if(shooting.length)starFrame=requestAnimationFrame(drawShootingStars);
+  else starFrame=0;
+ }
+ window.addEventListener("resize",resizeShootingStars,{passive:true});
+ resizeShootingStars();
+ spawnTimer=setTimeout(addShootingStar,900);
+}

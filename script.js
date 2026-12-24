@@ -408,7 +408,7 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
    const distance=Math.max(starWidth,starHeight)*(.85+Math.random()*.65);
    const startX=starWidth*(.12+Math.random()*.98);
    const startY=starHeight*(Math.random()*.42);
-   const duration=1750+Math.random()*1083;
+   const duration=1100+Math.random()*700;
    shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/duration,vy:Math.sin(angle)*distance/duration,startTime:now,duration,length:100+Math.random()*90,alpha:.38+Math.random()*.42});
    nextSpawnAt=now+1900+Math.random()*3500;
    scheduleNextStar();

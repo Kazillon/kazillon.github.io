@@ -160,3 +160,22 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
 /* Subtle shared perspective for the page content. The island and background remain untouched. */
 .stage,.screen-progress{transform-style:preserve-3d;will-change:transform;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.stage,.screen-progress{transition:none}}
+
+/* Floating interface glyphs */
+.symbol-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float-symbol{position:absolute;display:block;color:rgba(255,190,151,.42);font-family:Georgia,serif;font-weight:400;line-height:1;text-shadow:0 0 18px rgba(255,132,83,.16);will-change:transform,opacity;animation:glyph-drift 9s ease-in-out infinite}
+.symbol-a{left:10%;top:23%;font-size:23px;animation-delay:-2s}
+.symbol-b{left:22%;top:72%;font-size:19px;animation-delay:-6s}
+.symbol-c{left:39%;top:16%;font-size:25px;animation-delay:-4s}
+.symbol-d{left:71%;top:24%;font-size:22px;animation-delay:-1s}
+.symbol-e{left:87%;top:43%;font-size:28px;animation-delay:-5s}
+.symbol-f{left:78%;top:77%;font-size:23px;animation-delay:-3s}
+.symbol-g{left:56%;top:84%;font-size:27px;animation-delay:-7s}
+.symbol-h{left:7%;top:53%;font-size:25px;animation-delay:-4.5s}
+.symbol-i{left:91%;top:17%;font-size:20px;animation-delay:-2.5s}
+.symbol-j{left:31%;top:88%;font-size:22px;animation-delay:-8s}
+.symbol-k{left:61%;top:12%;font-size:18px;animation-delay:-3.5s}
+.symbol-l{left:14%;top:84%;font-size:21px;animation-delay:-6.5s}
+@keyframes glyph-drift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg) scale(.92);opacity:.38}50%{transform:translate3d(10px,-17px,0) rotate(13deg) scale(1.12);opacity:.78}}
+@media(prefers-reduced-motion:reduce){.float-symbol{animation:none}}
+@media(max-width:760px){.float-symbol{opacity:.24}.symbol-c,.symbol-j{display:none}}

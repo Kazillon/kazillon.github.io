@@ -71,7 +71,7 @@ async function loadWeather(){
 function updateClock(){document.getElementById("localTime").textContent=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Adelaide",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}
 loadWeather();updateClock();setInterval(updateClock,15000);setInterval(loadWeather,600000);
 async function loadDiscord(){
- if(!/^\d{17,20}$/.test(DISCORD_USER_ID)){document.getElementById("discordStatus").textContent="SETUP NEEDED";document.getElementById("discordActivity").textContent="Add your Discord user ID in script.js";document.getElementById("discordDetail").textContent="The live card uses Lanyard's public presence API. Add your Discord user ID and join the Lanyard Discord server to publish your presence.";return}
+ if(!/^\d{17,20}$/.test(DISCORD_USER_ID)){document.getElementById("discordStatus").textContent="INVALID ID";document.getElementById("discordActivity").textContent="Discord ID format is invalid";document.getElementById("discordDetail").textContent="The configured ID must contain 17 to 20 digits.";return}
  try{
   const response=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_USER_ID);
   if(!response.ok)throw new Error("Presence unavailable");
@@ -127,7 +127,7 @@ async function loadDiscord(){
     empty.textContent="No public tags or badges";
     extras.append(empty);
   }
- }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Join the Lanyard Discord server to share presence";document.getElementById("discordDetail").textContent="Your ID is configured. Join https://discord.gg/lanyard with the same Discord account, then reload."}
+ }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
 }
 loadDiscord();setInterval(loadDiscord,30000);
 const particleCanvas=document.getElementById("particleField");

@@ -271,12 +271,27 @@ audio.volume=.35;
 syncMuteButton();
 const expandButton=document.getElementById("islandExpand");
 expandButton.addEventListener("click",()=>{
+ const startRect=island.getBoundingClientRect();
  const expanded=island.classList.toggle("island-fullscreen");
  document.body.classList.toggle("lyrics-player-open",expanded);
  expandButton.textContent=expanded?"⤢":"⛶";
  expandButton.setAttribute("aria-label",expanded?"Restore compact player":"Enlarge lyrics player");
  expandButton.title=expanded?"Restore player":"Enlarge player";
- if(expanded)revealCurrentLyrics();
+ if(expanded){
+  requestAnimationFrame(()=>{
+   const endRect=island.getBoundingClientRect();
+   const dx=startRect.left+startRect.width/2-(endRect.left+endRect.width/2);
+   const dy=startRect.top+startRect.height/2-(endRect.top+endRect.height/2);
+   const sx=startRect.width/endRect.width;
+   const sy=startRect.height/endRect.height;
+   const fromRadius=getComputedStyle(island).borderRadius;
+   island.animate([
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale("+sx+","+sy+")",width:startRect.width+"px",height:startRect.height+"px",borderRadius:fromRadius},
+    {transform:"translate(-50%,-50%) scale(1,1)",width:endRect.width+"px",height:endRect.height+"px",borderRadius:"28px"}
+   ],{duration:620,easing:"cubic-bezier(.2,.78,.2,1)"});
+   revealCurrentLyrics();
+  });
+ }
 });
 async function startMusicOnOpen(){
  if(!audio.src)return;

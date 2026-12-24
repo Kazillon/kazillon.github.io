@@ -90,8 +90,10 @@
  }
  screen.addEventListener("pointerdown",event=>{
   if(event.button!==undefined&&event.button!==0)return;
-  event.preventDefault();start(event);
- });
+  event.preventDefault();
+  if(screen.setPointerCapture&&event.pointerId!==undefined){try{screen.setPointerCapture(event.pointerId)}catch(error){}}
+  start(event);
+ },true);
  window.addEventListener("pointerup",cancel);
  window.addEventListener("pointercancel",cancel);
  window.addEventListener("keydown",start);

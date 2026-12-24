@@ -46,11 +46,47 @@ const playButtons=[document.getElementById("miniPlay"),document.getElementById("
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
 if(AUDIO_URL){audio.src=AUDIO_URL;trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
 else{trackName.textContent="Music file missing";miniTrack.textContent="MUSIC FILE MISSING";trackTime.textContent="Upload music.mp3 to the repository root"}
-function toggleAudio(){if(!audio.src){trackTime.textContent="No audio file is configured yet";return}if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});else audio.pause()}
+let audioContext=null,audioAnalyser=null,audioSource=null,waveData=null,waveFrame=0;
+const waveBars=[...document.querySelectorAll(".mini-wave i")];
+function connectAudioAnalyser(){
+ if(audioAnalyser)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ audioContext=new AudioContextClass();
+ audioAnalyser=audioContext.createAnalyser();
+ audioAnalyser.fftSize=512;
+ audioAnalyser.smoothingTimeConstant=.78;
+ waveData=new Uint8Array(audioAnalyser.frequencyBinCount);
+ audioSource=audioContext.createMediaElementSource(audio);
+ audioSource.connect(audioAnalyser);
+ audioAnalyser.connect(audioContext.destination);
+}
+function animateWave(){
+ if(!audioAnalyser||audio.paused){waveFrame=0;return}
+ audioAnalyser.getByteFrequencyData(waveData);
+ const bins=waveData.length,bars=waveBars.length;
+ for(let i=0;i<bars;i++){
+  const start=Math.floor(Math.pow(i/bars,1.55)*bins*.72);
+  const end=Math.max(start+1,Math.floor(Math.pow((i+1)/bars,1.55)*bins*.72));
+  let total=0;
+  for(let j=start;j<end;j++)total+=waveData[j];
+  const level=total/(end-start)/255;
+  waveBars[i].style.height=(2.5+Math.pow(level,.82)*27).toFixed(1)+"px";
+ }
+ waveFrame=requestAnimationFrame(animateWave);
+}
+function resetWave(){waveBars.forEach((bar,i)=>bar.style.height=(3+(i%5)*1.1)+"px")}
+function toggleAudio(){
+ if(!audio.src){trackTime.textContent="No audio file is configured yet";return}
+ if(audio.paused){
+  try{connectAudioAnalyser();if(audioContext&&audioContext.state==="suspended")audioContext.resume()}catch(error){}
+  audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});
+ }else audio.pause();
+}
 playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
-audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music")});
-audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music")});
-audio.addEventListener("error",()=>{trackTime.textContent="Could not load music.mp3. Upload it to the repository root.";});
+audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music");if(audioContext&&audioContext.state==="suspended")audioContext.resume();cancelAnimationFrame(waveFrame);animateWave()});
+audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music");cancelAnimationFrame(waveFrame);resetWave()});
+audio.addEventListener("error",()=>{trackTime.textContent="Could not load the instrumental. Check the MP3 URL or deployment.";});
 audio.addEventListener("timeupdate",()=>{if(Number.isFinite(audio.duration)){const fmt=n=>{const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0")};trackTime.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
 document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));
 audio.volume=.65;
@@ -105,26 +141,28 @@ async function loadDiscord(){
      guildTag.hidden=false;
    }
    const flags=[
-     [1,"Discord Staff"],[2,"Partner"],[4,"HypeSquad Events"],[8,"Bug Hunter"],
-     [64,"House of Bravery"],[128,"House of Brilliance"],[256,"House of Balance"],
-     [512,"Early Supporter"],[16384,"Bug Hunter Level 2"],[131072,"Early Verified Bot Developer"],
-     [262144,"Certified Moderator"],[4194304,"Active Developer"]
+     [1n,"Discord Staff"],[2n,"Partner"],[4n,"HypeSquad Events"],[8n,"Bug Hunter"],[64n,"House of Bravery"],[128n,"House of Brilliance"],[256n,"House of Balance"],[512n,"Early Supporter"],[16384n,"Bug Hunter Level 2"],[65536n,"Verified Bot"],[131072n,"Early Verified Bot Developer"],[262144n,"Certified Moderator"],[4194304n,"Active Developer"]
    ];
-   const publicFlags=Number(user.public_flags??user.flags??0);
-   const earned=flags.filter(([flag])=>(publicFlags&flag)===flag);
-   earned.forEach(([,label])=>{
-     const badge=document.createElement("span");
-     badge.className="discord-chip badge-chip";
-     badge.textContent=label;
-     badge.title=label;
-     extras.append(badge);
-   });
-   if(!earned.length){
-     const note=document.createElement("span");
-     note.className="discord-chip badge-chip";
-     note.textContent="No public profile badges returned by Discord";
-     extras.append(note);
+   const rawFlags=user.public_flags??user.flags??0;
+   let publicFlags=0n;
+   try{publicFlags=BigInt(rawFlags)}catch(error){}
+   const earned=flags.filter(([flag])=>(publicFlags&flag)!==0n);
+   let badges=document.getElementById("discordProfileBadges");
+   if(!badges){
+    badges=document.createElement("span");
+    badges.id="discordProfileBadges";
+    badges.className="discord-profile-badges";
+    guildTag.insertAdjacentElement("afterend",badges);
    }
+   badges.replaceChildren();
+   earned.forEach(([flag,label])=>{
+    const badge=document.createElement("span");
+    badge.className="discord-profile-badge";
+    badge.textContent=label;
+    badge.title=label;
+    badges.append(badge);
+   });
+   badges.hidden=!earned.length;
   }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
 }
 loadDiscord();setInterval(loadDiscord,30000);

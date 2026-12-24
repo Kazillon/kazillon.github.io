@@ -753,3 +753,13 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 @media(prefers-reduced-motion:reduce){
  .island,.widget,.hero-links a,.contact-link,.audio-mini,.island-audio button,.discord-chip{transition:none!important}
 }
+
+
+/* Render the active Discord nameplate behind the profile name. */
+.discord-name-line{position:relative;isolation:isolate}
+.discord-nameplate-visual{
+ position:absolute;left:-8px;top:50%;transform:translateY(-50%);
+ width:190px;height:39px;object-fit:fill;pointer-events:none;
+ z-index:-1;opacity:.88;
+}
+.discord-nameplate-visual[hidden]{display:none}

@@ -309,3 +309,7 @@ body.lyrics-player-open{overflow:hidden}
  .island.island-fullscreen .lyrics-list{padding:22px 5px}
  .island.island-fullscreen .lyric-line{font-size:13px}
 }
+
+body.lyrics-player-open .island-wrap{z-index:32}
+.island.island-fullscreen.island-tab-resume .island-expanded{opacity:1!important;transform:translateY(0)!important;pointer-events:auto!important}
+.island.island-fullscreen.island-tab-resume .island-idle-icon{opacity:0!important;pointer-events:none!important}

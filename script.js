@@ -71,8 +71,15 @@ document.querySelectorAll('a[href^="#"]:not([data-screen])').forEach(link=>link.
 const initial=screens.findIndex(s=>"#"+s.id===location.hash);
 if(initial>0){current=0;goTo(initial)}
 island.addEventListener("pointerleave",()=>{
+ island.classList.remove("island-tab-resume");
  const focused=document.activeElement;
  if(focused&&island.contains(focused))focused.blur();
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)return;
+ const focused=document.activeElement;
+ if(focused&&island.contains(focused))focused.blur();
+ if(island.matches(":hover"))island.classList.add("island-tab-resume");
 });
 const playButton=document.getElementById("islandPlay");
 const seek=document.getElementById("seek");

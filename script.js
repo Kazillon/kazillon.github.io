@@ -46,7 +46,7 @@ const playButtons=[document.getElementById("miniPlay"),document.getElementById("
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
 if(AUDIO_URL){audio.src=AUDIO_URL;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
 else{trackName.textContent="Music file missing";miniTrack.textContent="MUSIC FILE MISSING";trackTime.textContent="Upload music.mp3 to the repository root"}
-let audioContext=null,audioAnalyser=null,audioSource=null,waveData=null,waveFrame=0;
+let audioContext=null,audioAnalyser=null,audioSource=null,waveData=null,waveFrame=0,waveLevel=0,wavePhase=0;
 const waveLine=document.getElementById("waveLine");
 function connectAudioAnalyser(){
  if(audioAnalyser)return;
@@ -55,36 +55,51 @@ function connectAudioAnalyser(){
  audioContext=new AudioContextClass();
  audioAnalyser=audioContext.createAnalyser();
  audioAnalyser.fftSize=1024;
- audioAnalyser.smoothingTimeConstant=.72;
- waveData=new Uint8Array(audioAnalyser.frequencyBinCount);
+ audioAnalyser.smoothingTimeConstant=.88;
+ waveData=new Uint8Array(audioAnalyser.fftSize);
  audioSource=audioContext.createMediaElementSource(audio);
  audioSource.connect(audioAnalyser);
  audioAnalyser.connect(audioContext.destination);
 }
+function flatWave(){
+ if(waveLine)waveLine.setAttribute("d","M 0 20 L 500 20");
+}
 function animateWave(){
- if(!audioAnalyser||audio.paused){waveFrame=0;return}
+ if(!audioAnalyser||audio.paused){
+  waveFrame=0;waveLevel=0;flatWave();return;
+ }
  audioAnalyser.getByteTimeDomainData(waveData);
- const points=100,coords=[];
- for(let i=0;i<=points;i++){
-  const sample=waveData[Math.min(waveData.length-1,Math.floor(i/points*(waveData.length-1)))];
-  const amplitude=(sample-128)/128;
-  const y=20+amplitude*17;
-  coords.push([i*5,y]);
+ let energy=0;
+ for(let i=0;i<waveData.length;i++){
+  const sample=(waveData[i]-128)/128;
+  energy+=sample*sample;
  }
- let path="M "+coords[0][0]+" "+coords[0][1];
- for(let i=1;i<coords.length-1;i++){
-  const midX=(coords[i][0]+coords[i+1][0])/2;
-  const midY=(coords[i][1]+coords[i+1][1])/2;
-  path+=" Q "+coords[i][0]+" "+coords[i][1]+" "+midX+" "+midY;
+ const rms=Math.sqrt(energy/waveData.length);
+ const audible=audio.muted?0:audio.volume;
+ const target=Math.min(1,Math.max(0,(rms-.003)*12))*audible;
+ waveLevel+=(target-waveLevel)*(target>waveLevel?.24:.075);
+ if(waveLevel<.003)waveLevel=0;
+ const height=waveLevel*17;
+ wavePhase=(wavePhase+1.65)%100;
+ const beats=[];
+ for(let x=-100;x<=600;x+=100){
+  const local=((x-wavePhase)%100+100)%100;
+  const shape=local<30?0:local<36?(local-30)/6*-.10:local<40?-.10+(local-36)/4*.22:local<45?.12-(local-40)/5*.95:local<50?-.83+(local-45)/5*1.55:local<55?.72-(local-50)/5*.67:local<62?.05-(local-55)/7*.05:0;
+  beats.push([x,20+shape*height]);
  }
- const last=coords[coords.length-1];
- path+=" T "+last[0]+" "+last[1];
+ let path="M "+beats[0][0]+" 20";
+ for(let i=0;i<beats.length;i++){
+  const [x,y]=beats[i];
+  path+=" L "+x+" "+y;
+ }
+ path+=" L 500 20";
  if(waveLine)waveLine.setAttribute("d",path);
  waveFrame=requestAnimationFrame(animateWave);
 }
 function resetWave(){
  cancelAnimationFrame(waveFrame);
- if(waveLine)waveLine.setAttribute("d","M 0 20 Q 125 20 250 20 T 500 20");
+ waveLevel=0;wavePhase=0;
+ flatWave();
 }
 function toggleAudio(){
  if(!audio.src){trackTime.textContent="No audio file is configured yet";return}

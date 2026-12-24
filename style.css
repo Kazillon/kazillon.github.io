@@ -265,7 +265,7 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
 .island-expand:hover{background:rgba(255,136,77,.2)}
 .island-fullscreen,.island.island-fullscreen:hover,.island.island-fullscreen:focus-within{
  position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
- transform:translate(-50%,-50%)!important;width:min(940px,calc(100vw - 36px))!important;
+ transform:translate(-50%,-50%);width:min(940px,calc(100vw - 36px))!important;
  height:min(820px,calc(100vh - 44px))!important;max-height:calc(100dvh - 44px)!important;
  padding:24px 28px!important;border-radius:28px!important;justify-content:stretch!important;z-index:31!important;
 }
@@ -516,4 +516,10 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 @media(max-width:760px){
  .island-expand{top:0!important;right:7px!important;left:auto!important}
  .island.island-fullscreen .island-expand{top:0!important;right:8px!important;left:auto!important}
+}
+
+
+/* Let the enlarge control morph from the hovered island into the lyrics player. */
+.island.island-fullscreen{
+ transition:width .76s cubic-bezier(.18,.72,.18,1),height .76s cubic-bezier(.18,.72,.18,1),border-radius .65s cubic-bezier(.18,.72,.18,1),background .4s ease,padding .76s cubic-bezier(.18,.72,.18,1);
 }

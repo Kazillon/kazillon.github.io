@@ -1,6 +1,6 @@
 const DISCORD_USER_ID="1424040585513406555";
-const AUDIO_URL="";
-const AUDIO_TITLE="Your track";
+const AUDIO_URL="music.mp3";
+const AUDIO_TITLE="Ex-Freundin (Instrumental)";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];
 const progress=[...document.querySelectorAll(".screen-progress i")];
@@ -45,7 +45,7 @@ if(initial>0){current=0;goTo(initial)}
 const playButtons=[document.getElementById("miniPlay"),document.getElementById("islandPlay")];
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
 if(AUDIO_URL){audio.src=AUDIO_URL;trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
-else{trackName.textContent="No track loaded";miniTrack.textContent="NO TRACK LOADED";trackTime.textContent="Add music.mp3 to the website to enable playback"}
+else{trackName.textContent="Music file missing";miniTrack.textContent="MUSIC FILE MISSING";trackTime.textContent="Upload music.mp3 to the repository root"}
 function toggleAudio(){if(!audio.src){trackTime.textContent="No audio file is configured yet";return}if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});else audio.pause()}
 playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
 audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music")});

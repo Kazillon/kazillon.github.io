@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11120f">
   <meta name="description" content="Kazillon is an independent creative portfolio exploring design, development and digital experiences.">
-  <title>Kazillon® — Independent Creative Portfolio</title>
+  <title>Kazillon — Personal Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <div class="noise" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="Kazillon home">K<span>®</span></a>
+    <a class="wordmark" href="#home" aria-label="Kazillon home">K</a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#work">Work <sup>04</sup></a>
       <a href="#about">About</a>
@@ -27,7 +27,49 @@
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
+  
   <main id="home">
+    <section class="profile-home" aria-label="Kazillon profile">
+      <div class="profile-topline mono"><span>PERSONAL SPACE / ONLINE</span><span class="live-clock" id="live-clock">--:--:--</span></div>
+      <div class="profile-layout">
+        <div class="profile-main-card">
+          <div class="profile-card-top"><span class="profile-status"><i></i> A LITTLE CORNER OF THE INTERNET</span><span class="mono">KZ / 001</span></div>
+          <div class="profile-identity">
+            <div class="avatar-frame"><div class="avatar-orbit orbit-a"></div><div class="avatar-orbit orbit-b"></div><span>K.</span><b>✳</b></div>
+            <div class="profile-name-wrap"><span class="mono profile-kicker">INDEPENDENT CREATIVE</span><h1>Kazillon<span>.</span></h1><p>Design, development &amp; everything in between.</p></div>
+          </div>
+          <div class="profile-bio">A personal collection of things I make, ideas I chase, and projects that keep me curious.</div>
+          <div class="profile-socials">
+            <a href="https://github.com/Kazillon" target="_blank" rel="noreferrer"><span>GH</span> GitHub <b>↗</b></a>
+            <a href="https://guns.lol/kazillon" target="_blank" rel="noreferrer"><span>↗</span> guns.lol <b>↗</b></a>
+            <a href="#work"><span>✳</span> Portfolio <b>↓</b></a>
+          </div>
+          <div class="profile-card-bottom mono"><span>BUILT WITH INTENTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </div>
+        <div class="profile-side">
+          <div class="info-card weather-card">
+            <div class="info-card-heading"><span class="mono">THE WEATHER</span><span class="weather-live"><i></i> LIVE</span></div>
+            <div class="weather-main"><div><div class="weather-temp" id="weather-temp">--°</div><div class="weather-condition" id="weather-condition">Finding the forecast</div></div><div class="weather-icon" id="weather-icon">◌</div></div>
+            <div class="weather-location"><span>⌖</span><span id="weather-location">Adelaide, Australia</span><span id="weather-time">LOCAL TIME</span></div>
+            <div class="weather-details"><span>FEELS LIKE <b id="weather-feels">--°</b></span><span>WIND <b id="weather-wind">-- km/h</b></span></div>
+          </div>
+          <div class="info-card discord-card">
+            <div class="info-card-heading"><span class="mono">DISCORD PRESENCE</span><span class="discord-mark">◉</span></div>
+            <div class="discord-content"><div class="discord-avatar">K</div><div class="discord-user"><strong id="discord-name">Kazillon</strong><span id="discord-activity">Connect your Discord to show activity</span></div><i class="discord-state" id="discord-state"></i></div>
+            <div class="discord-foot mono" id="discord-foot">STATUS / NOT CONNECTED</div>
+          </div>
+          <div class="info-card music-card">
+            <div class="info-card-heading"><span class="mono">NOW PLAYING</span><span class="music-eq"><i></i><i></i><i></i><i></i></span></div>
+            <div class="music-content"><div class="album-art"><span>♫</span><i></i></div><div class="track-meta"><strong id="track-title">A little soundtrack</strong><span id="track-artist">Add your favourite track</span></div></div>
+            <div class="player-controls"><button id="prev-track" aria-label="Previous track">↶</button><button id="play-track" class="play-button" aria-label="Play music">▶</button><button id="next-track" aria-label="Next track">↷</button><span class="track-time" id="track-time">00:00</span></div>
+            <div class="track-progress" id="track-progress"><span id="track-progress-fill"></span></div>
+            <audio id="audio-player" preload="none"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="profile-bottomline mono"><span>WELCOME TO MY SPACE</span><span>SCROLL DOWN TO VIEW THE WORK <b>↓</b></span><span>EST. 2026</span></div>
+    </section>
+
     <section class="hero section-shell">
       <div class="hero-meta mono"><span>INDEPENDENT CREATIVE PORTFOLIO</span><span>EST. 2026&nbsp; / &nbsp;ADELAIDE, AU</span></div>
       <div class="hero-title-wrap">
@@ -124,7 +166,7 @@
   </main>
 
   <footer class="footer section-shell">
-    <a class="footer-brand" href="#home">KAZILLON<span>®</span></a>
+    <a class="footer-brand" href="#home">KAZILLON</a>
     <span class="mono footer-note">AN INDEPENDENT CREATIVE PORTFOLIO</span>
     <div class="footer-links"><a href="https://github.com/Kazillon" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#home">BACK TO TOP ↑</a></div>
     <span class="mono copyright">© <span id="year">2026</span> KAZILLON. ALL RIGHTS RESERVED.</span>

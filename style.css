@@ -122,3 +122,16 @@ body{background:var(--bg)}
 .waveform-line{fill:none;stroke:var(--orange);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,136,77,.58));transition:opacity .2s}
 .island.playing .waveform-line{stroke:var(--orange2);stroke-width:1.9;filter:drop-shadow(0 0 5px rgba(255,136,77,.75))}
 .island:hover .island-waveform,.island:focus-within .island-waveform{opacity:0}
+
+/* Bass-synced island glow and playback progress */
+.island.playing{
+ border-color:rgba(255,136,77,var(--beat-alpha,.08));
+ box-shadow:0 12px 45px #0006,inset 0 1px #ffffff17,0 0 var(--beat-glow,8px) rgba(255,136,77,var(--beat-alpha,.08));
+}
+.waveform-progress-track,.waveform-progress{
+ fill:none;
+ stroke-linecap:round;
+ vector-effect:non-scaling-stroke;
+}
+.waveform-progress-track{stroke:rgba(255,235,222,.2);stroke-width:1}
+.waveform-progress{stroke:var(--orange2);stroke-width:1.6;filter:drop-shadow(0 0 3px rgba(255,136,77,.65))}

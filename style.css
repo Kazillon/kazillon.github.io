@@ -523,3 +523,30 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 .island.island-fullscreen{
  transition:width .76s cubic-bezier(.18,.72,.18,1),height .76s cubic-bezier(.18,.72,.18,1),border-radius .65s cubic-bezier(.18,.72,.18,1),background .4s ease,padding .76s cubic-bezier(.18,.72,.18,1);
 }
+
+
+/* Clearly visible, draggable orange circular handles on both audio sliders. */
+.audio-controls input[type="range"]{
+ cursor:pointer!important;
+ touch-action:pan-y;
+}
+.audio-controls input[type="range"]::-webkit-slider-thumb{
+ -webkit-appearance:none!important;
+ appearance:none!important;
+ width:12px!important;height:12px!important;min-width:12px!important;
+ border-radius:50%!important;
+ background:#ff884d!important;
+ border:2px solid #ffe0cf!important;
+ box-shadow:0 0 0 2px rgba(255,136,77,.22),0 0 9px rgba(255,136,77,.65)!important;
+ cursor:grab!important;
+}
+.audio-controls input[type="range"]:active::-webkit-slider-thumb{cursor:grabbing!important;transform:scale(1.12)}
+.audio-controls input[type="range"]::-moz-range-thumb{
+ width:12px!important;height:12px!important;min-width:12px!important;
+ border-radius:50%!important;
+ background:#ff884d!important;
+ border:2px solid #ffe0cf!important;
+ box-shadow:0 0 0 2px rgba(255,136,77,.22),0 0 9px rgba(255,136,77,.65)!important;
+ cursor:grab!important;
+}
+.audio-controls input[type="range"]:active::-moz-range-thumb{cursor:grabbing!important}

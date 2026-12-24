@@ -64,18 +64,25 @@ function connectAudioAnalyser(){
 function animateWave(){
  if(!audioAnalyser||audio.paused){waveFrame=0;return}
  audioAnalyser.getByteFrequencyData(waveData);
- const bins=waveData.length,bars=waveBars.length;
- for(let i=0;i<bars;i++){
-  const start=Math.floor(Math.pow(i/bars,1.55)*bins*.72);
-  const end=Math.max(start+1,Math.floor(Math.pow((i+1)/bars,1.55)*bins*.72));
-  let total=0;
-  for(let j=start;j<end;j++)total+=waveData[j];
-  const level=total/(end-start)/255;
-  waveBars[i].style.height=(2.5+Math.pow(level,.82)*27).toFixed(1)+"px";
+ const bins=waveData.length,points=100,coords=[];
+ for(let i=0;i<=points;i++){
+  const bin=Math.min(bins-1,Math.floor(Math.pow(i/points,1.7)*bins*.72));
+  const level=waveData[bin]/255;
+  const y=20-Math.pow(level,.8)*15;
+  coords.push([i*5,y]);
  }
+ let path="M "+coords[0][0]+" "+coords[0][1];
+ for(let i=1;i<coords.length-1;i++){
+  const midX=(coords[i][0]+coords[i+1][0])/2;
+  const midY=(coords[i][1]+coords[i+1][1])/2;
+  path+=" Q "+coords[i][0]+" "+coords[i][1]+" "+midX+" "+midY;
+ }
+ const last=coords[coords.length-1];
+ path+=" T "+last[0]+" "+last[1];
+ if(waveLine)waveLine.setAttribute("d",path);
  waveFrame=requestAnimationFrame(animateWave);
 }
-function resetWave(){waveBars.forEach((bar,i)=>bar.style.height=(3+(i%5)*1.1)+"px")}
+function resetWave(){if(waveLine)waveLine.setAttribute("d","M 0 20 Q 125 19 250 20 T 500 20")}
 function toggleAudio(){
  if(!audio.src){trackTime.textContent="No audio file is configured yet";return}
  if(audio.paused){

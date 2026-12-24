@@ -403,24 +403,23 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
   wakeShootingStars();
  }
  function addShootingStar(now=Date.now()){
-  const angle=Math.PI*(.67+Math.random()*.1);
-  const distance=Math.max(starWidth,starHeight)*(.85+Math.random()*.65);
-  const startX=starWidth*(.12+Math.random()*.98);
-  const startY=starHeight*(Math.random()*.42);
-  const duration=105+Math.random()*65;
-  shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/(duration*1000),vy:Math.sin(angle)*distance/(duration*1000),startTime:now,duration:duration*1000,length:100+Math.random()*90,alpha:.38+Math.random()*.42});
-  nextSpawnAt=now+1900+Math.random()*3500;
-  scheduleNextStar();
-  wakeShootingStars();
- }
- function scheduleNextStar(){
-  clearTimeout(spawnTimer);
-  spawnTimer=setTimeout(()=>{
-   const now=Date.now();
-   addShootingStar(now);
-  },Math.max(0,nextSpawnAt-Date.now()));
- }
- function wakeShootingStars(){
+   if(document.hidden)return;
+   const angle=Math.PI*(.67+Math.random()*.1);
+   const distance=Math.max(starWidth,starHeight)*(.85+Math.random()*.65);
+   const startX=starWidth*(.12+Math.random()*.98);
+   const startY=starHeight*(Math.random()*.42);
+   const duration=1750+Math.random()*1083;
+   shooting.push({x:startX,y:startY,vx:Math.cos(angle)*distance/duration,vy:Math.sin(angle)*distance/duration,startTime:now,duration,length:100+Math.random()*90,alpha:.38+Math.random()*.42});
+   nextSpawnAt=now+1900+Math.random()*3500;
+   scheduleNextStar();
+   wakeShootingStars();
+  }
+  function scheduleNextStar(){
+   clearTimeout(spawnTimer);
+   if(document.hidden)return;
+   spawnTimer=setTimeout(()=>addShootingStar(Date.now()),Math.max(0,nextSpawnAt-Date.now()));
+  }
+  function wakeShootingStars(){
   if(!starFrame)starFrame=requestAnimationFrame(drawShootingStars);
  }
  function drawShootingStars(){
@@ -454,14 +453,21 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
   if(shooting.length)starFrame=requestAnimationFrame(drawShootingStars);
  }
  document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden){
-   const now=Date.now();
-   shooting=shooting.filter(star=>now-star.startTime<star.duration);
-   if(now>=nextSpawnAt)addShootingStar(now);
-   else wakeShootingStars();
-  }
- });
- window.addEventListener("resize",resizeShootingStars,{passive:true});
+   if(document.hidden){
+    clearTimeout(spawnTimer);
+    spawnTimer=null;
+    if(starFrame)cancelAnimationFrame(starFrame);
+    starFrame=0;
+    shooting=[];
+    starCtx.clearRect(0,0,starWidth,starHeight);
+    nextSpawnAt=0;
+    return;
+   }
+   shooting=[];
+   nextSpawnAt=Date.now()+1900+Math.random()*3500;
+   scheduleNextStar();
+  });
+  window.addEventListener("resize",resizeShootingStars,{passive:true});
  resizeShootingStars();
  addShootingStar(Date.now()+900);
 }

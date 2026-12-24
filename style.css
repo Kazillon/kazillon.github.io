@@ -47,3 +47,10 @@
 .discord-profile-badges[hidden]{display:none}
 .discord-profile-badge{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffb17c45;background:#ff884d16;color:#ffd1b4;border-radius:5px;padding:3px 5px;font-size:7px;line-height:1;white-space:nowrap}
 @media(max-width:760px){.island{width:190px;height:44px;padding:5px 9px}.mini-wave{height:30px}.island:hover,.island:focus-within{height:116px}}
+
+/* Single continuous, sound-reactive waveform */
+.mini-wave{display:block;width:100%;height:34px;min-width:0;flex:1;overflow:visible;opacity:1}
+.mini-wave path{fill:none;stroke:var(--orange2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #ff9a62a8)}
+.island.playing .mini-wave path{stroke-width:1.9}
+.island:hover .mini-wave,.island:focus-within .mini-wave{width:76px;min-width:76px;flex:none;height:22px}
+@media(max-width:760px){.mini-wave{height:30px}}

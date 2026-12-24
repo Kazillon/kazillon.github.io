@@ -77,23 +77,31 @@ function animateWave(){
  const rms=Math.sqrt(energy/waveData.length);
  const audible=audio.muted?0:audio.volume;
  const target=Math.min(1,Math.max(0,(rms-.003)*12))*audible;
- waveLevel+=(target-waveLevel)*(target>waveLevel?.24:.075);
+ waveLevel+=(target-waveLevel)*(target>waveLevel ? .24 : .075);
  if(waveLevel<.003)waveLevel=0;
- const height=waveLevel*17;
- wavePhase=(wavePhase+1.65)%100;
- const beats=[];
- for(let x=-100;x<=600;x+=100){
-  const local=((x-wavePhase)%100+100)%100;
-  const shape=local<30?0:local<36?(local-30)/6*-.10:local<40?-.10+(local-36)/4*.22:local<45?.12-(local-40)/5*.95:local<50?-.83+(local-45)/5*1.55:local<55?.72-(local-50)/5*.67:local<62?.05-(local-55)/7*.05:0;
-  beats.push([x,20+shape*height]);
+ if(waveLevel===0){
+  flatWave();
+ }else{
+  const height=waveLevel*17;
+  wavePhase=(wavePhase+1.65)%100;
+  const shapeAt=position=>{
+   const local=((position+wavePhase)%100+100)%100;
+   if(local<30)return 0;
+   if(local<36)return (local-30)/6*-.10;
+   if(local<40)return -.10+(local-36)/4*.22;
+   if(local<45)return .12-(local-40)/5*.95;
+   if(local<50)return -.83+(local-45)/5*1.55;
+   if(local<55)return .72-(local-50)/5*.67;
+   if(local<62)return .05-(local-55)/7*.05;
+   return 0;
+  };
+  let path="M 0 20";
+  for(let x=2;x<=500;x+=2){
+   const y=20+shapeAt(x)*height;
+   path+=" L "+x+" "+y;
+  }
+  if(waveLine)waveLine.setAttribute("d",path);
  }
- let path="M "+beats[0][0]+" 20";
- for(let i=0;i<beats.length;i++){
-  const [x,y]=beats[i];
-  path+=" L "+x+" "+y;
- }
- path+=" L 500 20";
- if(waveLine)waveLine.setAttribute("d",path);
  waveFrame=requestAnimationFrame(animateWave);
 }
 function resetWave(){

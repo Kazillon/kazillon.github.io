@@ -211,3 +211,19 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
  .lyrics-list{height:112px}
  .lyric-line{font-size:9px}
 }
+
+
+/* Prevent a restored browser hover state from reopening the Dynamic Island. */
+.island.island-tab-resume,
+.island.island-tab-resume:hover,
+.island.island-tab-resume:focus-within{width:210px!important;height:48px!important;padding:6px 10px!important;justify-content:center!important}
+.island.island-tab-resume .island-idle-icon,
+.island.island-tab-resume:hover .island-idle-icon,
+.island.island-tab-resume:focus-within .island-idle-icon{opacity:1!important;transform:none!important;pointer-events:auto!important}
+.island.island-tab-resume .island-idle-icon i,
+.island.island-tab-resume:hover .island-idle-icon i,
+.island.island-tab-resume:focus-within .island-idle-icon i{opacity:.92!important}
+.island.island-tab-resume .island-expanded,
+.island.island-tab-resume:hover .island-expanded,
+.island.island-tab-resume:focus-within .island-expanded{opacity:0!important;transform:translateY(5px)!important;pointer-events:none!important}
+@media(max-width:760px){.island.island-tab-resume,.island.island-tab-resume:hover,.island.island-tab-resume:focus-within{width:190px!important;height:44px!important;padding:5px 9px!important}}

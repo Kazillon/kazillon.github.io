@@ -1,13 +1,11 @@
-const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
-const clock=document.querySelector("#clock");function tick(){if(clock)clock.textContent=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Adelaide",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" ACST"}tick();setInterval(tick,30000);
-const weatherIcons={0:"☼",1:"☀",2:"◐",3:"☁",45:"≋",48:"≋",51:"☂",53:"☂",55:"☂",61:"☂",63:"☂",65:"☂",71:"❄",73:"❄",75:"❄",80:"☂",81:"☂",82:"☂",95:"ϟ",96:"ϟ",99:"ϟ"};
-async function weather(){try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.9285&longitude=138.6007&current=temperature_2m,weather_code&timezone=Australia%2FAdelaide");if(!r.ok)throw 0;const d=await r.json();document.querySelector("#weather-temp").textContent=Math.round(d.current.temperature_2m)+"° · "+({0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",51:"Drizzle",61:"Rain",63:"Rain",65:"Heavy rain",71:"Snow",80:"Showers",95:"Storm"}[d.current.weather_code]||"Current");document.querySelector("#weather-icon").textContent=weatherIcons[d.current.weather_code]||"◌"}catch{document.querySelector("#weather-temp").textContent="Unavailable"}}weather();
-const DISCORD_USER_ID="1424040585513406555";async function discord(){try{const r=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_USER_ID);const p=await r.json();if(!p.success)throw 0;const d=p.data;const a=(d.activities||[]).find(x=>x.type!==4);const custom=(d.activities||[]).find(x=>x.type===4&&x.state);document.querySelector("#discord-activity").textContent=custom?.state||(a?a.name+(a.details?" · "+a.details:""):d.discord_status==="offline"?"Offline":"Online");const s=document.querySelector("#discord-state");s.className=d.discord_status||"offline"}catch{document.querySelector("#discord-activity").textContent="Presence unavailable"}}discord();setInterval(discord,30000);
-const tracks=[];let index=0;const audio=document.querySelector("#audio-player"),play=document.querySelector("#play-track"),player=document.querySelector("#island-player"),title=document.querySelector("#track-title"),artist=document.querySelector("#track-artist"),lyrics=document.querySelector("#lyrics-lines");
-function render(){const t=tracks[index];if(!t){title.textContent="No track selected";artist.textContent="Kazillon radio";play.disabled=true;play.style.opacity=".45";return}title.textContent=t.title;artist.textContent=t.artist||"Kazillon";audio.src=t.src;lyrics.textContent=t.lrc?"Lyrics will appear when the track plays.":"No lyrics available"}
-function parseLrc(src){return src.split(/\r?\n/).map(line=>{const m=line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/);return m?{time:Number(m[1])*60+Number(m[2]),text:m[3].trim()}:null}).filter(Boolean)}
-play.addEventListener("click",async()=>{if(!tracks.length)return;if(audio.paused){try{await audio.play()}catch{artist.textContent="Playback unavailable"}}else audio.pause()});
-audio.addEventListener("play",()=>{play.textContent="Ⅱ";player.classList.add("playing")});audio.addEventListener("pause",()=>{play.textContent="▶";player.classList.remove("playing")});
-audio.addEventListener("timeupdate",()=>{const t=tracks[index];if(!t?.lrc)return;const line=parseLrc(t.lrc).filter(x=>x.time<=audio.currentTime).at(-1);if(line)lyrics.textContent=line.text});
-audio.addEventListener("ended",()=>{if(tracks.length>1){index=(index+1)%tracks.length;render();audio.play()}});
-render();
+const panels=[...document.querySelectorAll(".panel")];
+const navLinks=[...document.querySelectorAll(".island-nav a")];
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting&&entry.intersectionRatio>.45){
+      panels.forEach(panel=>panel.classList.toggle("is-active",panel===entry.target));
+      navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")===("#"+entry.target.id)));
+    }
+  }
+},{threshold:[.45,.6,.8]});
+panels.forEach(panel=>observer.observe(panel));

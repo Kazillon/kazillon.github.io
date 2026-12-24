@@ -307,8 +307,7 @@ async function loadLyrics(){
   const response=await fetch(LYRICS_URL,{cache:"no-cache"});
   if(!response.ok)throw new Error("Lyrics unavailable");
   const source=await response.text();
-  lyricEntries=source.split(/\r?
-/).flatMap(line=>{
+  lyricEntries=source.split(/\r?\n/).flatMap(line=>{
    const match=[...line.matchAll(/\[(\d{2}):(\d{2}(?:\.\d{1,3})?)\]/g)];
    const lyric=line.replace(/\[[^\]]+\]/g,"").trim();
    if(!match.length||!lyric)return [];

@@ -86,7 +86,26 @@ const seek=document.getElementById("seek");
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime");
 const lyricsList=document.getElementById("lyricsList");
 let lyricEntries=[],activeLyric=-1;
-if(AUDIO_URL){audio.src=AUDIO_URL;audio.autoplay=true;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;trackTime.textContent="STARTING"}
+if(AUDIO_URL){
+ audio.src=AUDIO_URL;
+ audio.autoplay=true;
+ audio.loop=true;
+ audio.preload="auto";
+ trackName.textContent=AUDIO_TITLE;
+ trackTime.textContent="STARTING";
+ const startOnFirstInteraction=event=>{
+  if(event&&event.target&&playButton.contains(event.target))return;
+  document.removeEventListener("pointerdown",startOnFirstInteraction,true);
+  document.removeEventListener("keydown",startOnFirstInteraction,true);
+  try{connectAudioAnalyser();if(audioContext&&audioContext.state==="suspended")audioContext.resume()}catch(error){}
+  audio.play().catch(()=>{trackTime.textContent="Press play to start music"});
+ };
+ audio.play().catch(()=>{
+  trackTime.textContent="CLICK TO START";
+  document.addEventListener("pointerdown",startOnFirstInteraction,true);
+  document.addEventListener("keydown",startOnFirstInteraction,true);
+ });
+}
 else{trackName.textContent="Music file missing";trackTime.textContent="Upload music.mp3 to the repository root"}
 const waveIdle=document.getElementById("islandWave");
 const barCount= 40;

@@ -291,9 +291,9 @@ expandButton.addEventListener("click",()=>{
    const sx=startRect.width/endRect.width;
    const sy=startRect.height/endRect.height;
    island.animate([
-    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale("+sx+","+sy+")",width:startRect.width+"px",height:startRect.height+"px",borderRadius:startRadius},
-    {transform:"translate(-50%,-50%) scale(1,1)",width:endRect.width+"px",height:endRect.height+"px",borderRadius:"28px"}
-   ],{duration:620,easing:"cubic-bezier(.2,.78,.2,1)"});
+    {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale("+sx+","+sy+")",borderRadius:startRadius},
+    {transform:"translate(-50%,-50%) scale(1,1)",borderRadius:"28px"}
+   ],{duration:760,easing:"cubic-bezier(.18,.72,.18,1)",fill:"none"});
    revealCurrentLyrics();
   });
  }

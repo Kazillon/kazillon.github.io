@@ -616,3 +616,41 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 .audio-controls .track-seek::-moz-range-thumb{
  transform:translateY(0)!important;
 }
+
+
+/* Icon-only social buttons. */
+.hero-links{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:13px;
+ flex-wrap:wrap;
+}
+.hero-links a.social-button{
+ width:48px;
+ height:48px;
+ padding:0;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(255,255,255,.13);
+ border-radius:50%;
+ background:rgba(255,255,255,.055);
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+ transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;
+}
+.hero-links a.social-button img{
+ display:block;
+ width:23px;
+ height:23px;
+ object-fit:contain;
+}
+.hero-links a.social-button .guns-icon{
+ filter:brightness(0) invert(1);
+}
+.hero-links a.social-button:hover{
+ background:rgba(255,136,77,.15);
+ border-color:rgba(255,136,77,.65);
+ transform:translateY(-4px);
+ box-shadow:0 8px 24px rgba(255,136,77,.12);
+}

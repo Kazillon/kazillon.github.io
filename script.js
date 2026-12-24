@@ -1,11 +1,95 @@
-const panels=[...document.querySelectorAll(".panel")];
-const navLinks=[...document.querySelectorAll(".island-nav a")];
-const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(entry.isIntersecting&&entry.intersectionRatio>.45){
-      panels.forEach(panel=>panel.classList.toggle("is-active",panel===entry.target));
-      navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")===("#"+entry.target.id)));
-    }
-  }
-},{threshold:[.45,.6,.8]});
-panels.forEach(panel=>observer.observe(panel));
+const DISCORD_USER_ID="YOUR_DISCORD_USER_ID";
+const AUDIO_URL="";
+const AUDIO_TITLE="Your track";
+const screens=[...document.querySelectorAll(".screen")];
+const navLinks=[...document.querySelectorAll("[data-screen]")];
+const progress=[...document.querySelectorAll(".screen-progress i")];
+const stage=document.getElementById("stage");
+const audio=document.getElementById("audio");
+const island=document.getElementById("island");
+let current=0,locked=false,touchStart=0,wheelTotal=0,wheelTimer;
+function goTo(index){
+  const next=Math.max(0,Math.min(screens.length-1,index));
+  if(next===current||locked)return;
+  locked=true;current=next;document.body.classList.add("is-transitioning");
+  screens.forEach((screen,i)=>screen.classList.toggle("active",i===current));
+  navLinks.forEach(link=>link.classList.toggle("active",Number(link.dataset.screen)===current));
+  progress.forEach((dot,i)=>dot.classList.toggle("current",i===current));
+  history.replaceState(null,"","#"+screens[current].id);
+  setTimeout(()=>{locked=false;document.body.classList.remove("is-transitioning")},850);
+}
+function wheelNavigate(event){
+  event.preventDefault();
+  if(locked)return;
+  wheelTotal+=event.deltaY;
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(()=>wheelTotal=0,120);
+  if(Math.abs(wheelTotal)>48){goTo(current+(wheelTotal>0?1:-1));wheelTotal=0}
+}
+window.addEventListener("wheel",wheelNavigate,{passive:false});
+window.addEventListener("keydown",event=>{
+  if(["ArrowDown","PageDown"," "].includes(event.key)){event.preventDefault();goTo(current+1)}
+  if(["ArrowUp","PageUp"].includes(event.key)){event.preventDefault();goTo(current-1)}
+  if(event.key==="Home"){event.preventDefault();goTo(0)}
+  if(event.key==="End"){event.preventDefault();goTo(screens.length-1)}
+});
+window.addEventListener("touchstart",event=>touchStart=event.changedTouches[0].clientY,{passive:true});
+window.addEventListener("touchend",event=>{
+  const delta=touchStart-event.changedTouches[0].clientY;
+  if(Math.abs(delta)>55)goTo(current+(delta>0?1:-1));
+},{passive:true});
+navLinks.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();goTo(Number(link.dataset.screen))}));
+document.querySelectorAll('a[href^="#"]:not([data-screen])').forEach(link=>link.addEventListener("click",event=>{const index=screens.findIndex(s=>"#"+s.id===link.getAttribute("href"));if(index>=0){event.preventDefault();goTo(index)}}));
+const initial=screens.findIndex(s=>"#"+s.id===location.hash);
+if(initial>0){current=0;goTo(initial)}
+const playButtons=[document.getElementById("miniPlay"),document.getElementById("islandPlay")];
+const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
+if(AUDIO_URL){audio.src=AUDIO_URL;trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
+else{trackTime.textContent="No audio source configured"}
+function toggleAudio(){if(!audio.src)return;if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback blocked by browser"});else audio.pause()}
+playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
+audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music")});
+audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music")});
+audio.addEventListener("timeupdate",()=>{if(Number.isFinite(audio.duration)){const fmt=n=>{const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0")};trackTime.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
+document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));
+audio.volume=.65;
+const weatherCodes={0:["Clear sky","☀"],1:["Mainly clear","🌤"],2:["Partly cloudy","⛅"],3:["Overcast","☁"],45:["Fog","〰"],48:["Rime fog","〰"],51:["Light drizzle","🌦"],53:["Drizzle","🌦"],55:["Heavy drizzle","🌧"],61:["Light rain","🌧"],63:["Rain","🌧"],65:["Heavy rain","🌧"],71:["Light snow","❄"],73:["Snow","❄"],75:["Heavy snow","❄"],80:["Rain showers","🌦"],81:["Rain showers","🌧"],82:["Heavy showers","⛈"],95:["Thunderstorm","⛈"],96:["Thunderstorm","⛈"],99:["Thunderstorm","⛈"]};
+async function loadWeather(){
+ try{
+  const response=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.9285&longitude=138.6007&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Australia%2FAdelaide");
+  if(!response.ok)throw new Error("Weather unavailable");
+  const data=await response.json(),c=data.current,d=data.daily,info=weatherCodes[c.weather_code]||["Current conditions","☁"];
+  document.getElementById("temperature").textContent=Math.round(c.temperature_2m)+"°";
+  document.getElementById("weatherSummary").textContent=info[0];
+  document.getElementById("weatherIcon").textContent=info[1];
+  document.getElementById("feelsLike").textContent=Math.round(c.apparent_temperature)+"°";
+  document.getElementById("windSpeed").textContent=Math.round(c.wind_speed_10m)+" km/h";
+  const fmt=value=>new Date(value).toLocaleTimeString("en-AU",{hour:"numeric",minute:"2-digit",timeZone:"Australia/Adelaide"});
+  document.getElementById("weatherDetail").textContent="Today: "+Math.round(d.temperature_2m_min[0])+"° to "+Math.round(d.temperature_2m_max[0])+"° · Humidity "+c.relative_humidity_2m+"% · Sunrise "+fmt(d.sunrise[0])+" · Sunset "+fmt(d.sunset[0])+".";
+ }catch(error){document.getElementById("weatherSummary").textContent="Conditions unavailable"}
+}
+function updateClock(){document.getElementById("localTime").textContent=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Adelaide",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}
+loadWeather();updateClock();setInterval(updateClock,15000);setInterval(loadWeather,600000);
+async function loadDiscord(){
+ if(!/^\d{17,20}$/.test(DISCORD_USER_ID)){document.getElementById("discordStatus").textContent="SETUP NEEDED";document.getElementById("discordActivity").textContent="Add your Discord user ID in script.js";document.getElementById("discordDetail").textContent="The live card uses Lanyard's public presence API. Add your Discord user ID and join the Lanyard Discord server to publish your presence.";return}
+ try{
+  const response=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_USER_ID);
+  if(!response.ok)throw new Error("Presence unavailable");
+  const payload=await response.json();if(!payload.success)throw new Error("Presence unavailable");
+  const data=payload.data,user=data.discord_user;
+  const statuses={online:"ONLINE",idle:"IDLE",dnd:"DO NOT DISTURB",offline:"OFFLINE"};
+  document.getElementById("discordName").textContent=user.global_name||user.username;
+  document.getElementById("discordAvatar").src=user.avatar?"https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+".png?size=128":"https://cdn.discordapp.com/embed/avatars/0.png";
+  document.getElementById("discordStatus").textContent=statuses[data.discord_status]||"OFFLINE";
+  document.getElementById("discordDot").style.background=data.discord_status==="online"?"#7bce91":data.discord_status==="idle"?"#e6b85c":data.discord_status==="dnd"?"#ed6a6a":"#777";
+  document.getElementById("avatarStatus").style.background=document.getElementById("discordDot").style.background;
+  const activity=data.activities.find(a=>a.type===0);
+  document.getElementById("discordActivity").textContent=activity?"Playing "+activity.name:"Currently not playing anything";
+  const details=[];
+  if(activity){if(activity.details)details.push(activity.details);if(activity.state)details.push(activity.state);if(activity.application_id)details.push("Rich presence activity");}
+  if(data.listening_to_spotify&&data.spotify)details.push("Listening to "+data.spotify.song+" by "+data.spotify.artist);
+  if(data.activities.some(a=>a.name==="Spotify"))details.push("Spotify is active");
+  document.getElementById("discordDetail").textContent=details.length?details.join(" · "):"No additional activity is being shared right now.";
+ }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Couldn't retrieve Discord presence"}
+}
+loadDiscord();setInterval(loadDiscord,30000);

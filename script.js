@@ -130,3 +130,39 @@ async function loadDiscord(){
  }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Join the Lanyard Discord server to share presence";document.getElementById("discordDetail").textContent="Your ID is configured. Join https://discord.gg/lanyard with the same Discord account, then reload."}
 }
 loadDiscord();setInterval(loadDiscord,30000);
+const particleCanvas=document.getElementById("particleField");
+if(particleCanvas){
+ const ctx=particleCanvas.getContext("2d");
+ let points=[],pointer={x:-1000,y:-1000},w=0,h=0,dpr=1;
+ const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function sizeParticles(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;
+  particleCanvas.width=Math.round(w*dpr);particleCanvas.height=Math.round(h*dpr);
+  particleCanvas.style.width=w+"px";particleCanvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(105,Math.max(38,Math.round(w*h/14500)));
+  points=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:Math.random()*1.25+.65}));
+ }
+ window.addEventListener("resize",sizeParticles,{passive:true});
+ window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
+ window.addEventListener("pointerleave",()=>{pointer.x=-1000;pointer.y=-1000},{passive:true});
+ function drawParticles(){
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<points.length;i++){
+   const p=points[i];
+   if(!reducedMotion){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+    if(dist<125&&dist>0){const force=(125-dist)/125*.018;p.vx+=dx/dist*force;p.vy+=dy/dist*force}
+    p.vx=Math.max(-.65,Math.min(.65,p.vx));p.vy=Math.max(-.65,Math.min(.65,p.vy));
+   }
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(255,174,125,.78)";ctx.fill();
+   for(let k=i+1;k<points.length;k++){
+    const q=points[k],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+    if(dist<125){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(255,153,100,"+((1-dist/125)*.19)+")";ctx.lineWidth=.7;ctx.stroke()}
+   }
+  }
+  if(!reducedMotion)requestAnimationFrame(drawParticles);
+ }
+ sizeParticles();drawParticles();
+}

@@ -7,6 +7,33 @@ const progress=[...document.querySelectorAll(".screen-progress i")];
 const stage=document.getElementById("stage");
 const audio=document.getElementById("audio");
 const island=document.getElementById("island");
+
+const tiltTargets=[stage,document.querySelector(".screen-progress")].filter(Boolean);
+let tiltFrame=0,tiltX=0,tiltY=0;
+function updatePlateTilt(event){
+ if(!event||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+ const x=(event.clientX/window.innerWidth-.5)*2;
+ const y=(event.clientY/window.innerHeight-.5)*2;
+ tiltX=x*2.6;
+ tiltY=-y*2.6;
+ if(tiltFrame)return;
+ tiltFrame=requestAnimationFrame(()=>{
+  tiltFrame=0;
+  const transform="perspective(1500px) rotateX("+tiltY.toFixed(2)+"deg) rotateY("+tiltX.toFixed(2)+"deg)";
+  stage.style.transform=transform;
+  const progress=document.querySelector(".screen-progress");
+  if(progress)progress.style.transform="translateY(-50%) "+transform;
+ });
+}
+function resetPlateTilt(){
+ tiltX=0;tiltY=0;
+ stage.style.transform="perspective(1500px) rotateX(0deg) rotateY(0deg)";
+ const progress=document.querySelector(".screen-progress");
+ if(progress)progress.style.transform="translateY(-50%) perspective(1500px) rotateX(0deg) rotateY(0deg)";
+}
+window.addEventListener("pointermove",updatePlateTilt,{passive:true});
+document.documentElement.addEventListener("pointerleave",resetPlateTilt);
+
 let current=0,locked=false,touchStart=0,wheelTotal=0,wheelTimer;
 function goTo(index){
   const next=Math.max(0,Math.min(screens.length-1,index));

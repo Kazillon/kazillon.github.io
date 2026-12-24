@@ -47,7 +47,7 @@ const trackName=document.getElementById("trackName"),trackTime=document.getEleme
 if(AUDIO_URL){audio.src=AUDIO_URL;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
 else{trackName.textContent="Music file missing";miniTrack.textContent="MUSIC FILE MISSING";trackTime.textContent="Upload music.mp3 to the repository root"}
 let audioContext=null,audioAnalyser=null,audioSource=null,waveData=null,waveFrame=0;
-const waveBars=[...document.querySelectorAll(".mini-wave i")];
+const waveLine=document.getElementById("waveLine");
 function connectAudioAnalyser(){
  if(audioAnalyser)return;
  const AudioContextClass=window.AudioContext||window.webkitAudioContext;

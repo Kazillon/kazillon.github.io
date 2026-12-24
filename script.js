@@ -44,7 +44,7 @@ function goTo(index){
   screens.forEach((screen,i)=>screen.classList.toggle("active",i===current));
   navLinks.forEach(link=>link.classList.toggle("active",Number(link.dataset.screen)===current));
   progress.forEach((dot,i)=>dot.classList.toggle("current",i===current));
-  if(progressCount)progressCount.textContent=String(current+1).padStart(2,"0")+" — "+String(screens.length).padStart(2,"0");
+  if(progressCount)progressCount.textContent=String(current+1).padStart(2,"0");
   history.replaceState(null,"","#"+screens[current].id);
   setTimeout(()=>{locked=false;document.body.classList.remove("is-transitioning")},850);
 }

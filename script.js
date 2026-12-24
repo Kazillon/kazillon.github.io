@@ -1,4 +1,107 @@
-const DISCORD_USER_ID="1424040585513406555";
+
+/* Three-second hold-to-enter introduction. */
+(()=>{
+ const screen=document.getElementById("introScreen");
+ const button=document.getElementById("introHold");
+ const canvas=document.getElementById("introRays");
+ const whiteout=document.getElementById("introWhiteout");
+ if(!screen||!button||!canvas||!whiteout)return;
+ const ctx=canvas.getContext("2d");
+ const duration=3000;
+ let startedAt=0,frame=0,holding=false,entered=false,width=0,height=0,dpr=1,charge=0;
+ const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  width=window.innerWidth;height=window.innerHeight;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawRays(charge);
+ }
+ function drawRays(progress){
+  ctx.clearRect(0,0,width,height);
+  if(progress<=0)return;
+  const cx=width/2,cy=height/2;
+  const count=72;
+  const reach=Math.hypot(width,height)*(.12+.9*progress);
+  ctx.save();
+  ctx.translate(cx,cy);
+  for(let i=0;i<count;i++){
+   const angle=(Math.PI*2/count)*i;
+   const inner=10+progress*22;
+   const outer=reach*(.72+Math.sin(i*12.9898)*.13+.13);
+   const alpha=(.08+progress*.38)*(0.55+((i*7)%11)/22);
+   const gradient=ctx.createLinearGradient(Math.cos(angle)*inner,Math.sin(angle)*inner,Math.cos(angle)*outer,Math.sin(angle)*outer);
+   gradient.addColorStop(0,"rgba(255,244,235,0)");
+   gradient.addColorStop(.28,"rgba(255,190,151,"+(alpha*.42)+")");
+   gradient.addColorStop(1,"rgba(255,226,207,0)");
+   ctx.beginPath();ctx.moveTo(Math.cos(angle)*inner,Math.sin(angle)*inner);
+   ctx.lineTo(Math.cos(angle)*outer,Math.sin(angle)*outer);
+   ctx.strokeStyle=gradient;ctx.lineWidth=i%6===0?1.35:.7;ctx.stroke();
+  }
+  ctx.restore();
+ }
+ function update(now){
+  frame=0;
+  if(!holding||entered)return;
+  charge=Math.min(1,(now-startedAt)/duration);
+  screen.style.setProperty("--charge",charge.toFixed(3));
+  button.style.setProperty("--text-opacity",String(Math.max(0,1-charge*1.35)));
+  drawRays(charge);
+  if(charge>=1){complete();return}
+  frame=requestAnimationFrame(update);
+ }
+ function start(event){
+  if(entered||holding)return;
+  if(event&&event.type==="keydown"&&![" ","Enter"].includes(event.key))return;
+  if(event&&event.type==="keydown")event.preventDefault();
+  holding=true;startedAt=performance.now();
+  screen.classList.add("is-holding");
+  button.setAttribute("aria-label","Keep holding to enter");
+  if(reducedMotion){
+   charge=1;screen.style.setProperty("--charge","1");button.style.setProperty("--text-opacity","0");
+   complete();return;
+  }
+  frame=requestAnimationFrame(update);
+ }
+ function cancel(){
+  if(!holding||entered)return;
+  holding=false;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;charge=0;
+  screen.classList.remove("is-holding");
+  screen.style.setProperty("--charge","0");
+  button.style.setProperty("--text-opacity","1");
+  drawRays(0);
+ }
+ function complete(){
+  if(entered)return;
+  entered=true;holding=false;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;charge=1;
+  screen.classList.add("is-complete");
+  button.disabled=true;
+  button.setAttribute("aria-label","Entering portfolio");
+  whiteout.addEventListener("animationend",()=>{
+   document.body.classList.remove("intro-active");
+   screen.classList.add("is-gone");
+   setTimeout(()=>screen.remove(),500);
+  },{once:true});
+ }
+ button.addEventListener("pointerdown",event=>{
+  if(event.button!==undefined&&event.button!==0)return;
+  event.preventDefault();button.setPointerCapture?.(event.pointerId);start(event);
+ });
+ button.addEventListener("pointerup",cancel);
+ button.addEventListener("pointercancel",cancel);
+ button.addEventListener("lostpointercapture",cancel);
+ button.addEventListener("keydown",start);
+ button.addEventListener("keyup",event=>{if([" ","Enter"].includes(event.key)){event.preventDefault();cancel()}});
+ button.addEventListener("blur",cancel);
+ window.addEventListener("resize",resize,{passive:true});
+ resize();
+})();
+\nconst DISCORD_USER_ID="1424040585513406555";
 const AUDIO_URL="Modern_Baseball_-_Fine_Great_(mp3.pm).aac";
 const AUDIO_TITLE="Fine, Great";
 const LYRICS_URL="Modern%20Baseball%20-%20Fine%2C%20Great.lrc";

@@ -72,7 +72,7 @@ if(initial>0){current=0;goTo(initial)}
 const playButton=document.getElementById("islandPlay");
 const seek=document.getElementById("seek");
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime");
-if(AUDIO_URL){audio.src=AUDIO_URL;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;trackTime.textContent="READY TO PLAY"}
+if(AUDIO_URL){audio.src=AUDIO_URL;audio.autoplay=true;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;trackTime.textContent="STARTING"}
 else{trackName.textContent="Music file missing";trackTime.textContent="Upload music.mp3 to the repository root"}
 const waveIdle=document.getElementById("islandWave");
 const barCount= 40;

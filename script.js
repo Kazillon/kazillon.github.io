@@ -205,6 +205,18 @@ async function loadLyrics(){
   lyricsList.textContent="Lyrics couldn't be loaded.";
  }
 }
+function syncLyricsScroll(behavior="auto"){
+ if(!lyricsList||activeLyric<0)return;
+ const currentLine=lyricsList.querySelectorAll(".lyric-line")[activeLyric];
+ if(!currentLine)return;
+ const target=currentLine.offsetTop-lyricsList.offsetTop+currentLine.offsetHeight/2-lyricsList.clientHeight/2;
+ lyricsList.scrollTo({top:Math.max(0,target),behavior});
+}
+function revealCurrentLyrics(){
+ requestAnimationFrame(()=>requestAnimationFrame(()=>syncLyricsScroll("auto")));
+}
+island.addEventListener("pointerenter",revealCurrentLyrics);
+island.addEventListener("focusin",revealCurrentLyrics);
 function updateLyrics(){
  if(!lyricsList||!lyricEntries.length)return;
  let next=-1;
@@ -221,7 +233,7 @@ function updateLyrics(){
   line.setAttribute("aria-current",index===activeLyric?"true":"false");
  });
  const currentLine=activeLyric>=0?lines[activeLyric]:null;
- if(currentLine)currentLine.scrollIntoView({block:"center",behavior:"smooth"});
+ if(currentLine)syncLyricsScroll("smooth");
 }
 loadLyrics();
 

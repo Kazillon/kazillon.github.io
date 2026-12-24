@@ -654,3 +654,9 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
  transform:translateY(-4px);
  box-shadow:0 8px 24px rgba(255,136,77,.12);
 }
+
+
+/* Render the supplied GitHub social icon in white. */
+.hero-links a.social-button .github-icon{
+ filter:brightness(0) invert(1);
+}

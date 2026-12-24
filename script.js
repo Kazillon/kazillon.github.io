@@ -53,14 +53,25 @@ waveSvg.setAttribute("viewBox","0 0 210 40");
 waveSvg.setAttribute("preserveAspectRatio","none");
 waveSvg.setAttribute("class","island-waveform");
 waveSvg.setAttribute("aria-hidden","true");
+const waveProgressTrack=document.createElementNS("http://www.w3.org/2000/svg","path");
+waveProgressTrack.setAttribute("class","waveform-progress-track");
+waveProgressTrack.setAttribute("d","M 0 37 L 210 37");
+const waveProgress=document.createElementNS("http://www.w3.org/2000/svg","path");
+waveProgress.setAttribute("class","waveform-progress");
+waveProgress.setAttribute("d","M 0 37 L 0 37");
 const wavePath=document.createElementNS("http://www.w3.org/2000/svg","path");
 wavePath.setAttribute("class","waveform-line");
-waveSvg.append(wavePath);
+waveSvg.append(waveProgressTrack,waveProgress,wavePath);
 waveIdle.append(waveSvg);
 let audioContext=null,audioAnalyser=null,audioSource=null,frequencyData=null,waveAnimation=0;
 let bassLevel=0,bassAverage=.08,beatPulse=0,lastBeat=0,lastWaveTime=0;
 function setFlatWave(){
  wavePath.setAttribute("d","M 0 20 L 210 20");
+}
+function updateWaveProgress(){
+ const progress=Number.isFinite(audio.duration)&&audio.duration>0
+  ?Math.max(0,Math.min(1,audio.currentTime/audio.duration)):0;
+ waveProgress.setAttribute("d","M 0 37 L "+(progress*210).toFixed(2)+" 37");
 }
 function connectAudioAnalyser(){
  if(audioAnalyser)return;
@@ -107,6 +118,9 @@ function drawWave(now=performance.now()){
  }
  beatPulse*=Math.exp(-elapsed*5.8);
  const strength=Math.min(1,bassLevel*.52+beatPulse*.9);
+ const glowAlpha=Math.min(.42,.08+beatPulse*.34);
+ island.style.setProperty("--beat-glow",Math.round(8+beatPulse*34)+"px");
+ island.style.setProperty("--beat-alpha",glowAlpha.toFixed(3));
  const points=105;
  let path="";
  for(let i=0;i<points;i++){
@@ -133,6 +147,8 @@ function stopWave(){
  waveAnimation=0;
  bassLevel=0;bassAverage=.08;beatPulse=0;lastBeat=0;lastWaveTime=0;
  setFlatWave();
+ island.style.setProperty("--beat-glow","8px");
+ island.style.setProperty("--beat-alpha",".08");
 }
 function toggleAudio(){
  if(!audio.src){trackTime.textContent="No audio file is configured yet";return}
@@ -152,9 +168,9 @@ function updateTrackPosition(){
  if(!seek.matches(":active"))seek.value=String(Math.round(audio.currentTime/audio.duration*1000));
  trackTime.textContent=formatTime(audio.currentTime)+" / "+formatTime(audio.duration);
 }
-audio.addEventListener("loadedmetadata",updateTrackPosition);
-audio.addEventListener("timeupdate",updateTrackPosition);
-audio.addEventListener("durationchange",updateTrackPosition);
+audio.addEventListener("loadedmetadata",()=>{updateTrackPosition();updateWaveProgress()});
+audio.addEventListener("timeupdate",()=>{updateTrackPosition();updateWaveProgress()});
+audio.addEventListener("durationchange",()=>{updateTrackPosition();updateWaveProgress()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration});
 document.getElementById("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value);if(audio.paused||audio.volume===0)stopWave();else startWave()});
 audio.volume=.65;

@@ -88,11 +88,12 @@ function drawWave(){
   const highHz=minHz*Math.pow(maxHz/minHz,(i+1)/barCount);
   const lowBin=Math.max(1,Math.floor(lowHz/nyquist*frequencyData.length));
   const highBin=Math.min(frequencyData.length-1,Math.max(lowBin+1,Math.ceil(highHz/nyquist*frequencyData.length)));
-  let peak=0;
-  for(let bin=lowBin;bin<=highBin;bin++)peak=Math.max(peak,frequencyData[bin]);
-  const level=Math.max(0,Math.min(1,peak/190));
-  barLevels[i]+=(level-barLevels[i])*(level>barLevels[i]?.48:.19);
-  const height=3+Math.pow(barLevels[i],.78)*26;
+  let energy=0,count=0;
+  for(let bin=lowBin;bin<=highBin;bin++){energy+=frequencyData[bin];count++}
+  const average=count?energy/count:0;
+  const level=Math.pow(average/255,1.35)*.82;
+  barLevels[i]+=(level-barLevels[i])*(level>barLevels[i]?.38:.14);
+  const height=3+barLevels[i]*25;
   bars[i].style.setProperty("--bar-height",height.toFixed(1)+"px");
  }
  waveAnimation=requestAnimationFrame(drawWave);

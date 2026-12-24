@@ -81,7 +81,7 @@ function drawWave(){
   const bin=Math.min(frequencyData.length-1,Math.floor(Math.pow(i/(count-1),1.65)*frequencyData.length));
   const sample=frequencyData[bin]/255;
   const level=.12+Math.pow(sample,.8)*.88;
-  bar.style.setProperty("--level",String(level));
+  bar.style.height=(4+level*25)+"px";
  });
  waveAnimation=requestAnimationFrame(drawWave);
 }
@@ -118,7 +118,7 @@ audio.addEventListener("loadedmetadata",updateTrackPosition);
 audio.addEventListener("timeupdate",updateTrackPosition);
 audio.addEventListener("durationchange",updateTrackPosition);
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration});
-document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));
+document.getElementById("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value);if(audio.paused||audio.volume===0)stopWave();else startWave()});
 audio.volume=.65;
 async function startMusicOnOpen(){
  if(!audio.src)return;

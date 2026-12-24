@@ -731,3 +731,25 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 .widget:not(:hover):not(:focus-visible){
  transition:border-color .2s ease,transform .2s ease,background .2s ease!important;
 }
+
+
+/* Match the closed island glass gradient to the weather and Discord cards. */
+.island{
+ background:linear-gradient(135deg,rgba(255,255,255,.115),rgba(255,255,255,.035) 58%,rgba(255,136,77,.045)),rgba(30,23,19,.68)!important;
+ transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .4s ease,background .65s cubic-bezier(.22,.61,.36,1),border-color .65s ease,box-shadow .65s ease!important;
+}
+.island:hover,.island:focus-within{
+ background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055) 52%,rgba(255,136,77,.075)),rgba(30,23,19,.78)!important;
+}
+.widget{
+ transition:transform .4s cubic-bezier(.22,.61,.36,1),background .65s cubic-bezier(.22,.61,.36,1),border-color .65s cubic-bezier(.22,.61,.36,1),box-shadow .65s cubic-bezier(.22,.61,.36,1)!important;
+}
+.widget:hover,.widget:focus-visible{
+ transition:transform .4s cubic-bezier(.22,.61,.36,1),background .65s cubic-bezier(.22,.61,.36,1),border-color .65s cubic-bezier(.22,.61,.36,1),box-shadow .65s cubic-bezier(.22,.61,.36,1)!important;
+}
+.hero-links a,.contact-link,.audio-mini,.island-audio button,.discord-chip{
+ transition:background .55s cubic-bezier(.22,.61,.36,1),border-color .55s cubic-bezier(.22,.61,.36,1),box-shadow .55s cubic-bezier(.22,.61,.36,1),transform .35s cubic-bezier(.22,.61,.36,1),color .35s ease!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .island,.widget,.hero-links a,.contact-link,.audio-mini,.island-audio button,.discord-chip{transition:none!important}
+}

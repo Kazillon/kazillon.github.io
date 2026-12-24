@@ -4,7 +4,8 @@ const AUDIO_TITLE="Fine, Great";
 const LYRICS_URL="Modern%20Baseball%20-%20Fine%2C%20Great.lrc";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];
-const progress=[...document.querySelectorAll(".screen-progress i")];
+const progress=[...document.querySelectorAll(".progress-dots i")];
+const progressCount=document.getElementById("progressCount");
 const stage=document.getElementById("stage");
 const audio=document.getElementById("audio");
 const island=document.getElementById("island");
@@ -43,6 +44,7 @@ function goTo(index){
   screens.forEach((screen,i)=>screen.classList.toggle("active",i===current));
   navLinks.forEach(link=>link.classList.toggle("active",Number(link.dataset.screen)===current));
   progress.forEach((dot,i)=>dot.classList.toggle("current",i===current));
+  if(progressCount)progressCount.textContent=String(current+1).padStart(2,"0")+" — "+String(screens.length).padStart(2,"0");
   history.replaceState(null,"","#"+screens[current].id);
   setTimeout(()=>{locked=false;document.body.classList.remove("is-transitioning")},850);
 }

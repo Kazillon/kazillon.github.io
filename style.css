@@ -54,3 +54,8 @@
 .island.playing .mini-wave path{stroke-width:1.9}
 .island:hover .mini-wave,.island:focus-within .mini-wave{width:76px;min-width:76px;flex:none;height:22px}
 @media(max-width:760px){.mini-wave{height:30px}}
+
+.discord-profile-badges{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.discord-profile-badges[hidden],.discord-nameplate[hidden]{display:none}
+.discord-profile-badge,.discord-nameplate{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffb17c45;background:#ff884d16;color:#ffd1b4;border-radius:5px;padding:3px 5px;font-size:7px;line-height:1;white-space:nowrap;letter-spacing:.01em}
+.discord-nameplate{margin-top:5px;color:#e9d8ff;border-color:#b99bff55;background:#9a72ff18}

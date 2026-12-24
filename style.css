@@ -581,3 +581,29 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
  cursor:grab!important;
 }
 .audio-controls input[type="range"]:active::-moz-range-thumb{cursor:grabbing!important}
+
+
+/* Match the volume rail to the white playback rail without enlarging its hit area. */
+.audio-controls .track-seek,
+.audio-controls .track-volume{
+ height:4px!important;
+ min-height:4px!important;
+ padding:0!important;
+ border:0!important;
+ background:transparent!important;
+}
+.audio-controls .track-seek::-webkit-slider-runnable-track,
+.audio-controls .track-volume::-webkit-slider-runnable-track{
+ height:4px!important;
+ background:rgba(255,255,255,.78)!important;
+ border:0!important;
+ border-radius:999px!important;
+}
+.audio-controls .track-seek::-moz-range-track,
+.audio-controls .track-volume::-moz-range-track{
+ height:4px!important;
+ background:rgba(255,255,255,.78)!important;
+ border:0!important;
+ border-radius:999px!important;
+}
+.audio-controls .track-volume::-webkit-slider-thumb{margin-top:-4px!important}

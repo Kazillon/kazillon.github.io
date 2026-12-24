@@ -1,6 +1,7 @@
 const DISCORD_USER_ID="1424040585513406555";
-const AUDIO_URL="Stand_Atlantic_-_Your_Graduation_Modern_Baseball_(mp3.pm).m4a";
-const AUDIO_TITLE="Your Graduation";
+const AUDIO_URL="Modern_Baseball_-_Fine_Great_(mp3.pm).aac";
+const AUDIO_TITLE="Fine, Great";
+const LYRICS_URL="Modern%20Baseball%20-%20Fine%2C%20Great.lrc";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];
 const progress=[...document.querySelectorAll(".screen-progress i")];
@@ -72,6 +73,8 @@ if(initial>0){current=0;goTo(initial)}
 const playButton=document.getElementById("islandPlay");
 const seek=document.getElementById("seek");
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime");
+const lyricsList=document.getElementById("lyricsList");
+let lyricEntries=[],activeLyric=-1;
 if(AUDIO_URL){audio.src=AUDIO_URL;audio.autoplay=true;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;trackTime.textContent="STARTING"}
 else{trackName.textContent="Music file missing";trackTime.textContent="Upload music.mp3 to the repository root"}
 const waveIdle=document.getElementById("islandWave");
@@ -160,6 +163,57 @@ function updateTrackPosition(){
 }
 audio.addEventListener("loadedmetadata",()=>{updateTrackPosition();updateWaveProgress()});
 audio.addEventListener("timeupdate",()=>{updateTrackPosition();updateWaveProgress()});
+audio.addEventListener("timeupdate",updateLyrics);
+audio.addEventListener("seeked",updateLyrics);
+
+async function loadLyrics(){
+ if(!lyricsList)return;
+ try{
+  const response=await fetch(LYRICS_URL,{cache:"no-cache"});
+  if(!response.ok)throw new Error("Lyrics unavailable");
+  const source=await response.text();
+  lyricEntries=source.split(/\\r?\\n/).flatMap(line=>{
+   const match=[...line.matchAll(/\\[(\\d{2}):(\\d{2}(?:\\.\\d{1,3})?)\\]/g)];
+   const lyric=line.replace(/\\[[^\\]]+\\]/g,"").trim();
+   if(!match.length||!lyric)return [];
+   return match.map(tag=>({time:Number(tag[1])*60+Number(tag[2]),text:lyric}));
+  }).sort((a,b)=>a.time-b.time);
+  lyricsList.replaceChildren();
+  lyricEntries.forEach((entry,index)=>{
+   const line=document.createElement("button");
+   line.type="button";
+   line.className="lyric-line";
+   line.textContent=entry.text;
+   line.addEventListener("click",()=>{audio.currentTime=entry.time;updateLyrics()});
+   line.dataset.index=String(index);
+   lyricsList.append(line);
+  });
+  if(!lyricEntries.length)throw new Error("No timed lyrics found");
+  updateLyrics();
+ }catch(error){
+  lyricsList.textContent="Lyrics couldn't be loaded.";
+ }
+}
+function updateLyrics(){
+ if(!lyricsList||!lyricEntries.length)return;
+ let next=-1;
+ for(let i=0;i<lyricEntries.length;i++){
+  if(lyricEntries[i].time<=audio.currentTime)next=i;
+  else break;
+ }
+ if(next===activeLyric)return;
+ activeLyric=next;
+ const lines=lyricsList.querySelectorAll(".lyric-line");
+ lines.forEach((line,index)=>{
+  line.classList.toggle("active",index===activeLyric);
+  line.classList.toggle("past",index<activeLyric);
+  line.setAttribute("aria-current",index===activeLyric?"true":"false");
+ });
+ const currentLine=activeLyric>=0?lines[activeLyric]:null;
+ if(currentLine)currentLine.scrollIntoView({block:"center",behavior:"smooth"});
+}
+loadLyrics();
+
 audio.addEventListener("durationchange",()=>{updateTrackPosition();updateWaveProgress()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration});
 document.getElementById("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value);if(audio.paused||audio.volume===0)stopWave();else startWave()});

@@ -179,3 +179,35 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
 @keyframes glyph-drift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg) scale(.92);opacity:.38}50%{transform:translate3d(10px,-17px,0) rotate(13deg) scale(1.12);opacity:.78}}
 @media(prefers-reduced-motion:reduce){.float-symbol{animation:none}}
 @media(max-width:760px){.float-symbol{opacity:.24}.symbol-c,.symbol-j{display:none}}
+
+
+/* Expanded Dynamic Island lyrics panel */
+.island:hover,.island:focus-within{height:252px}
+.island-expanded{top:68px;left:20px;right:20px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px}
+.island-audio{width:100%;justify-content:space-between;gap:12px;min-height:34px}
+.track-info{flex:1}
+.track-info strong{font-size:10px}
+.track-info span{font-size:8px}
+.island-audio .track-seek{flex:1;min-width:55px;max-width:150px}
+.island-audio .track-volume{width:62px;flex:none}
+.island-lyrics{display:flex;flex-direction:column;gap:5px;min-height:0;border-top:1px solid rgba(255,255,255,.09);padding-top:8px}
+.lyrics-heading{display:flex;justify-content:space-between;color:#9f8f85;font-size:7px;letter-spacing:.16em}
+.lyrics-heading span:last-child{color:var(--orange2)}
+.lyrics-list{height:104px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,177,124,.35) transparent;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 8px;text-align:center;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.lyric-line{border:0;background:none;color:rgba(246,238,232,.36);font:500 10px/1.45 var(--sans);padding:3px 8px;cursor:pointer;transition:color .2s,opacity .2s,transform .2s}
+.lyric-line:hover{color:#fff}
+.lyric-line.active{color:#fff;font-weight:700;text-shadow:0 0 16px rgba(255,136,77,.38);transform:scale(1.025)}
+.lyric-line.past{color:rgba(246,238,232,.24)}
+.lyrics-loading{color:#98877d;font-size:9px}
+@media(max-width:760px){
+ .island:hover,.island:focus-within{height:258px}
+ .island-expanded{top:68px;left:13px;right:13px;gap:10px}
+ .island-audio{display:grid;grid-template-columns:30px minmax(0,1fr) 62px;gap:8px}
+ .island-audio .track-seek{grid-column:2/4;grid-row:2;width:100%;max-width:none}
+ .island-audio .track-volume{grid-column:2/4;grid-row:3;width:100%;max-width:none}
+ .track-info strong{max-width:100%;font-size:9px}
+ .track-info span{font-size:7px}
+ .island-lyrics{padding-top:6px}
+ .lyrics-list{height:112px}
+ .lyric-line{font-size:9px}
+}

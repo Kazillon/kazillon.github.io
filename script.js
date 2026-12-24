@@ -420,10 +420,12 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
    spawnTimer=setTimeout(()=>addShootingStar(Date.now()),Math.max(0,nextSpawnAt-Date.now()));
   }
   function wakeShootingStars(){
+  if(document.hidden)return;
   if(!starFrame)starFrame=requestAnimationFrame(drawShootingStars);
  }
  function drawShootingStars(){
   starFrame=0;
+  if(document.hidden)return;
   const now=Date.now();
   starCtx.clearRect(0,0,starWidth,starHeight);
   shooting=shooting.filter(star=>now-star.startTime<star.duration);

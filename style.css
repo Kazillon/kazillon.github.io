@@ -70,3 +70,8 @@ body{background:#030304}
 .mini-wave{display:block!important;min-width:0;flex:1 1 auto;align-self:center}
 .mini-wave path{stroke:var(--orange2)!important;stroke-width:1.65;fill:none!important;opacity:.95}
 .island.playing .mini-wave path{filter:drop-shadow(0 0 4px #ff9a62)}
+
+/* Restore the still particle field and original warm page background */
+body{background:var(--bg)}
+.ambient{display:block}
+#particleField{opacity:.82;z-index:0}

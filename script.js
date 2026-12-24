@@ -232,36 +232,69 @@ loadDiscord();setInterval(loadDiscord,30000);
 const particleCanvas=document.getElementById("particleField");
 if(particleCanvas){
  const ctx=particleCanvas.getContext("2d");
- let points=[],pointer={x:-1000,y:-1000},w=0,h=0,dpr=1;
+ let w=0,h=0,dpr=1,stars=[],dust=[],time=0;
  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function sizeParticles(){
-  dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;
-  particleCanvas.width=Math.round(w*dpr);particleCanvas.height=Math.round(h*dpr);
-  particleCanvas.style.width=w+"px";particleCanvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.min(105,Math.max(38,Math.round(w*h/14500)));
-  points=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:Math.random()*1.25+.65}));
+ function resizeBlackHole(){
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  w=window.innerWidth;h=window.innerHeight;
+  particleCanvas.width=Math.round(w*dpr);
+  particleCanvas.height=Math.round(h*dpr);
+  particleCanvas.style.width=w+"px";
+  particleCanvas.style.height=h+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(180,Math.max(90,Math.round(w*h/6500)));
+  stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.15+.2,a:Math.random()*.55+.12,tw:Math.random()*6.28}));
+  dust=Array.from({length:150},()=>({angle:Math.random()*Math.PI*2,radius:75+Math.random()*210,size:Math.random()*1.8+.35,speed:(.001+Math.random()*.003)*(Math.random()<.5?-1:1),alpha:Math.random()*.65+.15,elongation:Math.random()*8+2}));
  }
- window.addEventListener("resize",sizeParticles,{passive:true});
- window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
- window.addEventListener("pointerleave",()=>{pointer.x=-1000;pointer.y=-1000},{passive:true});
- function drawParticles(){
+ function drawBlackHole(){
   ctx.clearRect(0,0,w,h);
-  for(let i=0;i<points.length;i++){
-   const p=points[i];
-   if(!reducedMotion){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-    const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
-    if(dist<125&&dist>0){const force=(125-dist)/125*.018;p.vx+=dx/dist*force;p.vy+=dy/dist*force}
-    p.vx=Math.max(-.65,Math.min(.65,p.vx));p.vy=Math.max(-.65,Math.min(.65,p.vy));
-   }
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(255,174,125,.78)";ctx.fill();
-   for(let k=i+1;k<points.length;k++){
-    const q=points[k],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
-    if(dist<125){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(255,153,100,"+((1-dist/125)*.19)+")";ctx.lineWidth=.7;ctx.stroke()}
-   }
+  const cx=w*.5,cy=h*.51,scale=Math.min(1.15,Math.max(.62,Math.min(w/1000,h/760)));
+  const rx=245*scale,ry=83*scale,tilt=-.22;
+  for(const star of stars){
+   const twinkle=.65+.35*Math.sin(time*.018+star.tw);
+   ctx.beginPath();ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+   ctx.fillStyle="rgba(225,218,218,"+(star.a*twinkle)+")";ctx.fill();
   }
-  if(!reducedMotion)requestAnimationFrame(drawParticles);
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(tilt);
+  const halo=ctx.createRadialGradient(0,0,30*scale,0,0,310*scale);
+  halo.addColorStop(0,"rgba(255,113,51,.16)");
+  halo.addColorStop(.35,"rgba(201,75,35,.10)");
+  halo.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=halo;ctx.beginPath();ctx.ellipse(0,0,310*scale,145*scale,0,0,Math.PI*2);ctx.fill();
+  ctx.save();
+  ctx.scale(1,.34);
+  ctx.shadowColor="#ff874c";ctx.shadowBlur=24*scale;
+  for(let k=0;k<4;k++){
+   ctx.beginPath();ctx.ellipse(0,0,(112+k*18)*scale,(112+k*18)*scale,0,Math.PI*(.08+k*.025),Math.PI*(.92-k*.025));
+   ctx.strokeStyle="rgba(255,"+(145-k*15)+","+(91-k*13)+","+(0.7-k*.12)+")";
+   ctx.lineWidth=(5-k)*scale;ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.scale(1,.34);
+  ctx.shadowColor="#ff9b61";ctx.shadowBlur=20*scale;
+  for(const p of dust){
+   if(!reducedMotion)p.angle+=p.speed;
+   const x=Math.cos(p.angle)*p.radius*scale;
+   const y=Math.sin(p.angle)*p.radius*scale;
+   ctx.save();ctx.translate(x,y);ctx.rotate(p.angle+Math.PI/2);
+   ctx.beginPath();ctx.ellipse(0,0,p.size*scale,p.elongation*scale,0,0,Math.PI*2);
+   ctx.fillStyle="rgba(255, "+(125+Math.round(p.alpha*90))+", "+(75+Math.round(p.alpha*50))+", "+p.alpha+")";ctx.fill();
+   ctx.restore();
+  }
+  ctx.restore();
+  const disk=ctx.createRadialGradient(-12*scale,-8*scale,8*scale,0,0,100*scale);
+  disk.addColorStop(0,"#000");disk.addColorStop(.72,"#020203");disk.addColorStop(.91,"#090707");disk.addColorStop(1,"rgba(255,123,67,.42)");
+  ctx.shadowColor="#ff8648";ctx.shadowBlur=25*scale;
+  ctx.beginPath();ctx.arc(0,0,91*scale,0,Math.PI*2);ctx.fillStyle=disk;ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(0,0,87*scale,0,Math.PI*2);ctx.strokeStyle="rgba(0,0,0,.95)";ctx.lineWidth=8*scale;ctx.stroke();
+  ctx.restore();
+  if(!reducedMotion)time+=1;
+  if(!reducedMotion)requestAnimationFrame(drawBlackHole);
  }
- sizeParticles();drawParticles();
+ window.addEventListener("resize",resizeBlackHole,{passive:true});
+ resizeBlackHole();drawBlackHole();
 }

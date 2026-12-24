@@ -663,26 +663,23 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 
 
 
-/* Minimal cursor glow with a faint, soft trailing light. */
+/* Compact, brighter cursor glow with no separate trail dots. */
 @media (hover:hover) and (pointer:fine){
  html,body,body *{cursor:none!important}
  .cursor-glow{
-  position:fixed;left:0;top:0;width:22px;height:22px;z-index:99999;
+  position:fixed;left:0;top:0;width:12px;height:12px;z-index:99999;
   pointer-events:none;opacity:0;transform:translate3d(-50%,-50%,0);
-  mix-blend-mode:screen;transition:opacity .2s ease;
+  mix-blend-mode:screen;transition:opacity .16s ease;
  }
  .cursor-glow.visible{opacity:1}
- .cursor-glow i{
-  position:absolute;left:50%;top:50%;display:block;border-radius:50%;
-  transform:translate(-50%,-50%);pointer-events:none;
- }
+ .cursor-glow i{display:none!important}
  .cursor-glow .glow-core{
-  width:17px;height:17px;background:rgba(255,145,91,.38);
-  filter:blur(7px);box-shadow:0 0 15px 5px rgba(255,136,77,.28);
- }
- .cursor-glow .glow-trail{
-  width:12px;height:12px;background:rgba(255,157,108,.2);
-  filter:blur(7px);box-shadow:0 0 12px 3px rgba(255,136,77,.16);
+  display:block!important;position:absolute;left:50%;top:50%;
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,190,151,.95);
+  transform:translate(-50%,-50%);pointer-events:none;
+  filter:blur(2px);
+  box-shadow:0 0 5px 2px rgba(255,150,101,.85),0 0 12px 4px rgba(255,112,61,.48);
  }
 }
 @media (hover:none),(pointer:coarse){

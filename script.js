@@ -272,7 +272,7 @@ if(particleCanvas){
      targetY+=dy/safeDistance*strength;
     }
    }
-   const easing=pointer.active?.19:.105;
+   const easing=pointer.active ? .19 : .105;
    const dx=targetX-p.x,dy=targetY-p.y;
    if(Math.abs(dx)>.08||Math.abs(dy)>.08){
     p.x+=dx*easing;p.y+=dy*easing;moving=true;
@@ -289,12 +289,12 @@ if(particleCanvas){
  function wakeParticles(){
   if(!frame)frame=requestAnimationFrame(drawParticles);
  }
- particleCanvas.addEventListener("pointermove",event=>{
+ window.addEventListener("pointermove",event=>{
   pointer.x=event.clientX;pointer.y=event.clientY;pointer.active=true;
   wakeParticles();
  },{passive:true});
- particleCanvas.addEventListener("pointerleave",()=>{
-  pointer.active=false;wakeParticles();
+ window.addEventListener("pointerout",event=>{
+  if(!event.relatedTarget){pointer.active=false;wakeParticles()}
  },{passive:true});
  window.addEventListener("blur",()=>{
   pointer.active=false;wakeParticles();

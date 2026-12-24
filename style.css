@@ -763,3 +763,11 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
  z-index:-1;opacity:.88;
 }
 .discord-nameplate-visual[hidden]{display:none}
+
+
+/* Make the closed Dynamic Island use the exact same glass gradient as the cards. */
+.island:not(:hover):not(:focus-within){
+ background:linear-gradient(135deg,rgba(255,255,255,.115),rgba(255,255,255,.035) 58%,rgba(255,136,77,.045))!important;
+ backdrop-filter:blur(28px) saturate(175%)!important;
+ -webkit-backdrop-filter:blur(28px) saturate(175%)!important;
+}

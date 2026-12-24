@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=expanded-lyrics-player-fix-20261224">
-<script src="script.js?v=expanded-lyrics-player-fix-20261224" defer></script>
+<link rel="stylesheet" href="style.css?v=centred-track-hover-volume-20261224">
+<script src="script.js?v=centred-track-hover-volume-20261224" defer></script>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><canvas id="particleField" aria-hidden="true"></canvas><canvas id="shootingStars" aria-hidden="true"></canvas><div class="grain"></div>
@@ -26,8 +26,10 @@
           <div class="track-info"><span class="track-artist">Modern Baseball</span><strong id="trackName">Fine, Great</strong><span id="trackTime">STARTING</span></div>
           <div class="audio-controls">
             <input id="seek" class="track-seek" aria-label="Track position" type="range" min="0" max="1000" step="1" value="0">
-            <button id="muteToggle" class="mute-toggle" type="button" aria-label="Mute volume" title="Mute">◖))</button>
-            <input id="volume" class="track-volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".35">
+            <div class="volume-control">
+              <button id="muteToggle" class="mute-toggle" type="button" aria-label="Mute volume" title="Mute">◖))</button>
+              <input id="volume" class="track-volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".35">
+            </div>
           </div>
         </div>
       </div>

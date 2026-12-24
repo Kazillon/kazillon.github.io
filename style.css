@@ -525,6 +525,34 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 }
 
 
+/* Keep the volume thumb fully visible beyond the thin range track. */
+.audio-controls,.volume-control{
+ overflow:visible!important;
+}
+.volume-control .track-volume{
+ box-sizing:border-box!important;
+ height:18px!important;
+ padding:0 6px!important;
+ overflow:visible!important;
+ clip-path:none!important;
+}
+.volume-control .track-volume::-webkit-slider-runnable-track{
+ height:4px!important;
+ border-radius:999px!important;
+ overflow:visible!important;
+}
+.volume-control .track-volume::-moz-range-track{
+ height:4px!important;
+ border-radius:999px!important;
+ overflow:visible!important;
+}
+.volume-control .track-volume::-webkit-slider-thumb{
+ margin-top:-4px!important;
+}
+.volume-control .track-volume::-moz-range-thumb{
+ transform:translateY(0)!important;
+}
+ 
 /* Clearly visible, draggable orange circular handles on both audio sliders. */
 .audio-controls input[type="range"]{
  cursor:pointer!important;

@@ -412,7 +412,67 @@ body.lyrics-player-open .island-wrap{z-index:32}
 .island.island-fullscreen .island-expanded{transition:opacity .32s ease,transform .48s cubic-bezier(.2,.78,.2,1)}
 body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
 @keyframes lyrics-backdrop-in{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){
- body.lyrics-player-open:after{animation:none}
- .island.island-fullscreen .island-expanded{transition:none}
+
+
+
+/* Refined controls: left-corner expand, right-to-left volume reveal. */
+.island-expand{
+ top:4px!important;left:8px!important;right:auto!important;
+}
+.island.island-fullscreen .island-expand{
+ top:8px!important;left:10px!important;right:auto!important;
+}
+.audio-controls .track-seek{
+ flex:1 1 0%;
+ width:0;
+ transition:flex-basis .34s cubic-bezier(.22,.75,.25,1),width .34s cubic-bezier(.22,.75,.25,1);
+}
+.volume-control{
+ flex:0 0 34px;
+ width:34px;
+ transition:flex-basis .34s cubic-bezier(.22,.75,.25,1),width .34s cubic-bezier(.22,.75,.25,1);
+}
+.volume-control .track-volume{
+ right:39px;
+ width:78px;
+ opacity:0;
+ clip-path:inset(0 0 0 100%);
+ transform:translateY(-50%);
+ transform-origin:right center;
+ transition:clip-path .34s cubic-bezier(.22,.75,.25,1),opacity .2s ease;
+}
+.volume-control:hover .track-volume,
+.volume-control:focus-within .track-volume{
+ width:78px;
+ opacity:1;
+ clip-path:inset(0 0 0 0);
+ transform:translateY(-50%);
+}
+.volume-control:hover,.volume-control:focus-within{
+ flex-basis:118px;width:118px;
+}
+.island.island-fullscreen .volume-control{
+ flex-basis:36px;width:36px;
+ transition:flex-basis .34s cubic-bezier(.22,.75,.25,1),width .34s cubic-bezier(.22,.75,.25,1);
+}
+.island.island-fullscreen .volume-control:hover,
+.island.island-fullscreen .volume-control:focus-within{
+ flex-basis:126px;width:126px;
+}
+.island.island-fullscreen .volume-control .track-volume{right:41px;width:84px}
+.island.island-fullscreen .volume-control:hover .track-volume,
+.island.island-fullscreen .volume-control:focus-within .track-volume{width:84px}
+@media(max-width:760px){
+ .island-expand{top:5px!important;left:7px!important;right:auto!important}
+ .island.island-fullscreen .island-expand{top:8px!important;left:8px!important}
+ .audio-controls .track-seek{flex:1 1 0%;width:0}
+ .volume-control{flex-basis:30px;width:30px}
+ .volume-control .track-volume{right:34px;width:66px}
+ .volume-control:hover,.volume-control:focus-within{flex-basis:100px;width:100px}
+ .volume-control:hover .track-volume,.volume-control:focus-within .track-volume{width:66px}
+ .island.island-fullscreen .volume-control{flex-basis:32px;width:32px}
+ .island.island-fullscreen .volume-control:hover,.island.island-fullscreen .volume-control:focus-within{flex-basis:108px;width:108px}
+ .island.island-fullscreen .volume-control .track-volume{right:36px;width:72px}
+ .island.island-fullscreen .volume-control:hover .track-volume,
+ .island.island-fullscreen .volume-control:focus-within .track-volume{width:72px}
 }

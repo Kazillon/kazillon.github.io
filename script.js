@@ -295,16 +295,38 @@ if(particleCanvas){
   ctx.clearRect(0,0,w,h);
   let moving=false;
   const repelRadius=116;
+  const island=document.getElementById("island");
+  const islandRect=island?island.getBoundingClientRect():null;
   for(const p of particles){
    let targetX=p.homeX,targetY=p.homeY;
-   if(pointer.active&&!reducedMotion){
-    const dx=p.homeX-pointer.x,dy=p.homeY-pointer.y;
-    const distance=Math.hypot(dx,dy);
-    if(distance<repelRadius){
-     const strength=(1-distance/repelRadius)*48;
-     const safeDistance=Math.max(distance,1);
-     targetX+=dx/safeDistance*strength;
-     targetY+=dy/safeDistance*strength;
+   if(!reducedMotion){
+    if(pointer.active){
+     const dx=p.homeX-pointer.x,dy=p.homeY-pointer.y;
+     const distance=Math.hypot(dx,dy);
+     if(distance<repelRadius){
+      const strength=(1-distance/repelRadius)*48;
+      const safeDistance=Math.max(distance,1);
+      targetX+=dx/safeDistance*strength;
+      targetY+=dy/safeDistance*strength;
+     }
+    }
+    if(islandRect){
+     const nearestX=Math.max(islandRect.left,Math.min(p.homeX,islandRect.right));
+     const nearestY=Math.max(islandRect.top,Math.min(p.homeY,islandRect.bottom));
+     let dx=p.homeX-nearestX,dy=p.homeY-nearestY;
+     let distance=Math.hypot(dx,dy);
+     const inside=distance<.5;
+     if(inside){
+      dx=p.homeX-(islandRect.left+islandRect.width/2);
+      dy=p.homeY-(islandRect.top+islandRect.height/2);
+      distance=Math.hypot(dx,dy)||1;
+     }
+     const islandRadius=inside?92:105;
+     if(inside||distance<islandRadius){
+      const strength=inside?58+(1-distance/Math.max(islandRect.width,islandRect.height))*22:(1-distance/islandRadius)*52;
+      targetX+=dx/distance*strength;
+      targetY+=dy/distance*strength;
+     }
     }
    }
    const easing=pointer.active ? .19 : .105;

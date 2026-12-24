@@ -613,23 +613,25 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
  const cursor=document.getElementById("cursorGlow");
  if(!cursor||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
  const points=[...cursor.querySelectorAll(".glow-trail"),cursor.querySelector(".glow-core")];
- const positions=points.map(()=>({x:-100,y:-100}));
- let target={x:-100,y:-100},frame=0,visible=false;
+ const positions=points.map(()=>({x:0,y:0}));
+ let target={x:0,y:0},frame=0,visible=false;
  function move(){
   frame=0;
+  let remaining=false;
   points.forEach((point,index)=>{
    const p=positions[index];
    const ease=index===points.length-1?.48:.2-index*.035;
    p.x+=(target.x-p.x)*ease;
    p.y+=(target.y-p.y)*ease;
-   point.style.left="50%";
-   point.style.top="50%";
+   if(Math.abs(target.x-p.x)>.25||Math.abs(target.y-p.y)>.25)remaining=true;
    point.style.transform="translate3d(calc(-50% + "+(p.x-target.x)+"px),calc(-50% + "+(p.y-target.y)+"px),0)";
   });
-  if(Math.abs(positions[points.length-1].x-target.x)>.25||Math.abs(positions[points.length-1].y-target.y)>.25)frame=requestAnimationFrame(move);
+  if(remaining)frame=requestAnimationFrame(move);
  }
  window.addEventListener("pointermove",event=>{
   target.x=event.clientX;target.y=event.clientY;
+  cursor.style.left=target.x+"px";
+  cursor.style.top=target.y+"px";
   if(!visible){positions.forEach(p=>{p.x=target.x;p.y=target.y});visible=true;cursor.classList.add("visible")}
   if(!frame)frame=requestAnimationFrame(move);
  },{passive:true});

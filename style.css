@@ -243,3 +243,69 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
  .island-lyrics{padding-top:5px}
  .lyrics-list{height:auto;min-height:0;flex:1;padding:10px 8px}
 }
+
+
+/* Rebuilt expanded music controls and fullscreen lyrics mode. */
+.island:hover,.island:focus-within{height:222px}
+.island-expanded{top:43px;bottom:10px;left:20px;right:20px;gap:8px}
+.island-audio{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:14px;min-height:58px}
+.island-audio .island-play{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:12px}
+.audio-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.track-info{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.2}
+.track-info .track-artist{font-size:8px;color:#a9998f;font-weight:600;letter-spacing:.08em}
+.track-info strong{font-size:12px;line-height:1.2;color:#fff;max-width:none}
+.track-info span:last-child{font-size:7px;color:#96877f;font-variant-numeric:tabular-nums}
+.audio-controls{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);align-items:center;gap:8px;width:100%}
+.audio-controls input[type=range]{width:100%;min-width:0;margin:0;accent-color:var(--orange);cursor:pointer}
+.audio-controls .track-seek,.audio-controls .track-volume{height:4px;max-width:none;flex:none}
+.mute-toggle{width:25px;height:25px;padding:0;border:0;border-radius:7px;background:rgba(255,255,255,.07);color:#eee;font:600 11px var(--sans);cursor:pointer;display:grid;place-items:center}
+.mute-toggle:hover{background:rgba(255,136,77,.2);color:#fff}
+.island-expand{position:absolute;top:10px;right:12px;z-index:5;width:25px;height:25px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#f5eee9;font-size:15px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,background .2s}
+.island:hover .island-expand,.island:focus-within .island-expand,.island.island-fullscreen .island-expand{opacity:1;pointer-events:auto}
+.island-expand:hover{background:rgba(255,136,77,.2)}
+.island-fullscreen,.island.island-fullscreen:hover,.island.island-fullscreen:focus-within{
+ position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:min(940px,calc(100vw - 36px))!important;
+ height:min(820px,calc(100vh - 44px))!important;max-height:calc(100dvh - 44px)!important;
+ padding:24px 28px!important;border-radius:28px!important;justify-content:stretch!important;z-index:31!important;
+}
+.island.island-fullscreen .island-expanded{top:58px;left:28px;right:28px;bottom:22px;gap:14px}
+.island.island-fullscreen .island-audio{grid-template-columns:42px minmax(0,1fr);gap:16px;min-height:76px}
+.island.island-fullscreen .island-audio .island-play{width:42px;height:42px}
+.island.island-fullscreen .audio-main{gap:12px}
+.island.island-fullscreen .track-info .track-artist{font-size:10px}
+.island.island-fullscreen .track-info strong{font-size:16px}
+.island.island-fullscreen .track-info span:last-child{font-size:9px}
+.island.island-fullscreen .audio-controls{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:12px}
+.island.island-fullscreen .audio-controls .track-seek,.island.island-fullscreen .audio-controls .track-volume{height:5px}
+.island.island-fullscreen .mute-toggle{width:30px;height:30px;font-size:13px}
+.island.island-fullscreen .island-expand{top:18px;right:18px;width:32px;height:32px;font-size:18px}
+.island.island-fullscreen .island-lyrics{flex:1;min-height:0;gap:8px;padding-top:12px}
+.island.island-fullscreen .lyrics-heading{font-size:9px}
+.island.island-fullscreen .lyrics-list{flex:1;min-height:0;padding:38px 12px;gap:9px}
+.island.island-fullscreen .lyric-line{font-size:clamp(13px,1.6vw,17px);padding:6px 12px}
+body.lyrics-player-open:after{content:"";position:fixed;inset:0;z-index:30;background:rgba(5,4,4,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.lyrics-player-open{overflow:hidden}
+.island.island-tab-resume.island-fullscreen{width:min(940px,calc(100vw - 36px))!important;height:min(820px,calc(100vh - 44px))!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+@media(max-width:760px){
+ .island:hover,.island:focus-within{height:230px}
+ .island-expanded{left:13px;right:13px;top:43px;bottom:9px}
+ .island-audio{grid-template-columns:30px minmax(0,1fr);gap:9px;min-height:56px}
+ .island-audio .island-play{width:30px;height:30px}
+ .audio-main{gap:7px}
+ .track-info .track-artist{font-size:7px}
+ .track-info strong{font-size:10px}
+ .audio-controls{grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr);gap:6px}
+ .mute-toggle{width:23px;height:23px;font-size:10px}
+ .island-expand{top:7px;right:8px}
+ .island.island-fullscreen,.island.island-fullscreen:hover,.island.island-fullscreen:focus-within{
+  width:calc(100vw - 20px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;
+  padding:20px 13px!important;border-radius:22px!important
+ }
+ .island.island-fullscreen .island-expanded{top:55px;left:13px;right:13px;bottom:13px;gap:10px}
+ .island.island-fullscreen .island-audio{grid-template-columns:32px minmax(0,1fr);gap:10px}
+ .island.island-fullscreen .island-audio .island-play{width:32px;height:32px}
+ .island.island-fullscreen .track-info strong{font-size:13px}
+ .island.island-fullscreen .lyrics-list{padding:22px 5px}
+ .island.island-fullscreen .lyric-line{font-size:13px}
+}

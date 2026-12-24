@@ -227,3 +227,19 @@ input[type=range]{filter:drop-shadow(0 1px 5px rgba(255,136,77,.2))}
 .island.island-tab-resume:hover .island-expanded,
 .island.island-tab-resume:focus-within .island-expanded{opacity:0!important;transform:translateY(5px)!important;pointer-events:none!important}
 @media(max-width:760px){.island.island-tab-resume,.island.island-tab-resume:hover,.island.island-tab-resume:focus-within{width:190px!important;height:44px!important;padding:5px 9px!important}}
+
+
+/* Compact expanded player and give the lyrics panel the available height. */
+.island:hover,.island:focus-within{height:222px}
+.island-expanded{top:43px;bottom:10px;gap:8px}
+.island-audio{min-height:32px;gap:10px}
+.island-lyrics{flex:1;gap:3px;padding-top:6px}
+.lyrics-heading{justify-content:flex-start}
+.lyrics-heading span:last-child{display:none}
+.lyrics-list{height:auto;min-height:0;flex:1;padding:12px 8px;scroll-behavior:auto}
+@media(max-width:760px){
+ .island:hover,.island:focus-within{height:230px}
+ .island-expanded{top:43px;bottom:9px;gap:7px}
+ .island-lyrics{padding-top:5px}
+ .lyrics-list{height:auto;min-height:0;flex:1;padding:10px 8px}
+}

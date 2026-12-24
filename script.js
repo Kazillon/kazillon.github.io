@@ -45,8 +45,8 @@ if(initial>0){current=0;goTo(initial)}
 const playButtons=[document.getElementById("miniPlay"),document.getElementById("islandPlay")];
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
 if(AUDIO_URL){audio.src=AUDIO_URL;trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
-else{trackTime.textContent="No audio source configured"}
-function toggleAudio(){if(!audio.src)return;if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback blocked by browser"});else audio.pause()}
+else{trackName.textContent="No track loaded";miniTrack.textContent="NO TRACK LOADED";trackTime.textContent="Add music.mp3 to the website to enable playback"}
+function toggleAudio(){if(!audio.src){trackTime.textContent="No audio file is configured yet";return}if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});else audio.pause()}
 playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
 audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music")});
 audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music")});
@@ -127,6 +127,6 @@ async function loadDiscord(){
     empty.textContent="No public tags or badges";
     extras.append(empty);
   }
- }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Couldn't retrieve Discord presence"}
+ }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Join the Lanyard Discord server to share presence";document.getElementById("discordDetail").textContent="Your ID is configured. Join https://discord.gg/lanyard with the same Discord account, then reload."}
 }
 loadDiscord();setInterval(loadDiscord,30000);

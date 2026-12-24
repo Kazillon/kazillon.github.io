@@ -29,3 +29,21 @@
 .island:hover .audio-mini,.island:focus-within .audio-mini{opacity:1;visibility:visible;pointer-events:auto;width:30px;flex:0 0 30px}
 .island:hover .mini-track,.island:focus-within .mini-track{opacity:1;visibility:visible;flex:1;max-width:240px}
 .island:hover .mini-wave,.island:focus-within .mini-wave{margin-left:0}
+
+/* Beat-reactive waveform and tighter idle island */
+.island{width:210px;height:48px;padding:6px 10px;gap:0;justify-content:center;border-radius:25px}
+.mini-wave{width:100%;min-width:0;height:34px;gap:3px;margin:0 auto;justify-content:space-between}
+.mini-wave i{width:auto;max-width:none;min-width:2px;flex:1;height:3px;min-height:2px;transition:height .055s linear}
+.island.playing .mini-wave i{animation:none}
+.audio-mini,.mini-track{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s,width .35s,margin .35s}
+.audio-mini{width:0;height:30px;padding:0;overflow:hidden;flex:0 0 0}
+.mini-track{flex:0 1 0;max-width:0;margin:0}
+.island:hover,.island:focus-within{width:min(590px,calc(100vw - 28px));height:116px;padding:7px 16px;justify-content:flex-start}
+.island:hover .audio-mini,.island:focus-within .audio-mini{opacity:1;visibility:visible;pointer-events:auto;width:30px;flex:0 0 30px}
+.island:hover .mini-track,.island:focus-within .mini-track{opacity:1;visibility:visible;flex:1;max-width:240px}
+.island:hover .mini-wave,.island:focus-within .mini-wave{width:auto;min-width:76px;margin-left:0;justify-content:center}
+.discord-name-line{flex-wrap:nowrap}
+.discord-profile-badges{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.discord-profile-badges[hidden]{display:none}
+.discord-profile-badge{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffb17c45;background:#ff884d16;color:#ffd1b4;border-radius:5px;padding:3px 5px;font-size:7px;line-height:1;white-space:nowrap}
+@media(max-width:760px){.island{width:190px;height:44px;padding:5px 9px}.mini-wave{height:30px}.island:hover,.island:focus-within{height:116px}}

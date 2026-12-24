@@ -160,7 +160,7 @@ function toggleAudio(){
  else audio.pause();
 }
 playButton.addEventListener("click",toggleAudio);
-audio.addEventListener("play",()=>{island.classList.add("playing");playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause music");try{connectAudioAnalyser();startWave()}catch(error){}});
+audio.addEventListener("play",()=>{island.classList.add("playing");playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause music");syncMuteButton();try{connectAudioAnalyser();startWave()}catch(error){}});
 audio.addEventListener("pause",()=>{island.classList.remove("playing");playButton.textContent="▶";playButton.setAttribute("aria-label","Play music");stopWave()});
 function formatTime(value){
  if(!Number.isFinite(value))return "0:00";
@@ -239,8 +239,45 @@ loadLyrics();
 
 audio.addEventListener("durationchange",()=>{updateTrackPosition();updateWaveProgress()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration});
-document.getElementById("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value);if(audio.paused||audio.volume===0)stopWave();else startWave()});
+const volume=document.getElementById("volume");
+const muteToggle=document.getElementById("muteToggle");
+let lastAudibleVolume=.35;
+function syncMuteButton(){
+ const muted=audio.muted||audio.volume===0;
+ muteToggle.textContent=muted?"◖×":"◖))";
+ muteToggle.setAttribute("aria-label",muted?"Unmute volume":"Mute volume");
+ muteToggle.title=muted?"Unmute":"Mute";
+ volume.value=String(audio.muted?0:audio.volume);
+}
+muteToggle.addEventListener("click",()=>{
+ if(audio.muted||audio.volume===0){
+  audio.muted=false;
+  audio.volume=lastAudibleVolume||.35;
+ }else{
+  lastAudibleVolume=audio.volume;
+  audio.muted=true;
+ }
+ syncMuteButton();
+ if(audio.paused||audio.muted||audio.volume===0)stopWave();else startWave();
+});
+volume.addEventListener("input",event=>{
+ audio.muted=false;
+ audio.volume=Number(event.target.value);
+ if(audio.volume>0)lastAudibleVolume=audio.volume;
+ syncMuteButton();
+ if(audio.paused||audio.volume===0)stopWave();else startWave();
+});
 audio.volume=.35;
+syncMuteButton();
+const expandButton=document.getElementById("islandExpand");
+expandButton.addEventListener("click",()=>{
+ const expanded=island.classList.toggle("island-fullscreen");
+ document.body.classList.toggle("lyrics-player-open",expanded);
+ expandButton.textContent=expanded?"⤢":"⛶";
+ expandButton.setAttribute("aria-label",expanded?"Restore compact player":"Enlarge lyrics player");
+ expandButton.title=expanded?"Restore player":"Enlarge player";
+ if(expanded)revealCurrentLyrics();
+});
 async function startMusicOnOpen(){
  if(!audio.src)return;
  try{connectAudioAnalyser();await audio.play()}

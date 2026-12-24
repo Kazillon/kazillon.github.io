@@ -1,6 +1,6 @@
 const DISCORD_USER_ID="1424040585513406555";
-const AUDIO_URL="ex-freundin%20(instrumental)%20%5B816tHofjNBU%5D.mp3";
-const AUDIO_TITLE="Ex-Freundin (Instrumental)";
+const AUDIO_URL="Stand_Atlantic_-_Your_Graduation_Modern_Baseball_(mp3.pm).m4a";
+const AUDIO_TITLE="Your Graduation";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];
 const progress=[...document.querySelectorAll(".screen-progress i")];
@@ -163,7 +163,7 @@ audio.addEventListener("timeupdate",()=>{updateTrackPosition();updateWaveProgres
 audio.addEventListener("durationchange",()=>{updateTrackPosition();updateWaveProgress()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(seek.value)/1000*audio.duration});
 document.getElementById("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value);if(audio.paused||audio.volume===0)stopWave();else startWave()});
-audio.volume=.65;
+audio.volume=.35;
 async function startMusicOnOpen(){
  if(!audio.src)return;
  try{connectAudioAnalyser();await audio.play()}

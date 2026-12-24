@@ -88,16 +88,15 @@
    setTimeout(()=>screen.remove(),500);
   },{once:true});
  }
- button.addEventListener("pointerdown",event=>{
+ screen.addEventListener("pointerdown",event=>{
   if(event.button!==undefined&&event.button!==0)return;
-  event.preventDefault();button.setPointerCapture?.(event.pointerId);start(event);
+  event.preventDefault();start(event);
  });
- button.addEventListener("pointerup",cancel);
- button.addEventListener("pointercancel",cancel);
- button.addEventListener("lostpointercapture",cancel);
- button.addEventListener("keydown",start);
- button.addEventListener("keyup",event=>{if([" ","Enter"].includes(event.key)){event.preventDefault();cancel()}});
- button.addEventListener("blur",cancel);
+ window.addEventListener("pointerup",cancel);
+ window.addEventListener("pointercancel",cancel);
+ window.addEventListener("keydown",start);
+ window.addEventListener("keyup",event=>{if([" ","Enter"].includes(event.key)){event.preventDefault();cancel()}});
+ window.addEventListener("blur",cancel);
  window.addEventListener("resize",resize,{passive:true});
  resize();
 })();

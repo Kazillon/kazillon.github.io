@@ -57,17 +57,8 @@ const wavePath=document.createElementNS("http://www.w3.org/2000/svg","path");
 wavePath.setAttribute("class","waveform-line");
 waveSvg.append(wavePath);
 waveIdle.append(waveSvg);
-let audioContext=null,audioAnalyser=null,audioSource=null,timeData=null,waveAnimation=0;
-function makeWavePath(values){
- const width=210,center=20,step=width/(values.length-1);
- let path="M 0 "+center;
- for(let i=1;i<values.length;i++){
-  const x=i*step;
-  const y=center+(values[i]-128)/128*15;
-  path+=" L "+x.toFixed(2)+" "+y.toFixed(2);
- }
- return path;
-}
+let audioContext=null,audioAnalyser=null,audioSource=null,frequencyData=null,waveAnimation=0;
+let bassLevel=0,bassAverage=.08,beatPulse=0,lastBeat=0,lastWaveTime=0;
 function setFlatWave(){
  wavePath.setAttribute("d","M 0 20 L 210 20");
 }
@@ -77,38 +68,70 @@ function connectAudioAnalyser(){
  if(!AudioContextClass)return;
  audioContext=new AudioContextClass();
  audioAnalyser=audioContext.createAnalyser();
- audioAnalyser.fftSize=512;
- audioAnalyser.smoothingTimeConstant=.78;
- timeData=new Uint8Array(audioAnalyser.fftSize);
+ audioAnalyser.fftSize=2048;
+ audioAnalyser.smoothingTimeConstant=.82;
+ frequencyData=new Float32Array(audioAnalyser.frequencyBinCount);
  audioSource=audioContext.createMediaElementSource(audio);
  audioSource.connect(audioAnalyser);
  audioAnalyser.connect(audioContext.destination);
 }
-function drawWave(){
+function drawWave(now=performance.now()){
  if(!audioAnalyser||audio.paused||audio.ended||audio.muted||audio.volume===0){
   setFlatWave();
   waveAnimation=0;
   return;
  }
- audioAnalyser.getByteTimeDomainData(timeData);
- const points=[];
- const count=105;
- for(let i=0;i<count;i++){
-  const index=Math.floor(i/(count-1)*(timeData.length-1));
-  points.push(timeData[index]);
+ audioAnalyser.getFloatFrequencyData(frequencyData);
+ const binHz=audioContext.sampleRate/audioAnalyser.fftSize;
+ const lowBin=Math.max(1,Math.floor(38/binHz));
+ const highBin=Math.min(frequencyData.length-1,Math.ceil(145/binHz));
+ let energy=0,count=0;
+ for(let i=lowBin;i<=highBin;i++){
+  const db=frequencyData[i];
+  if(Number.isFinite(db)){
+   const magnitude=Math.pow(10,db/20);
+   energy+=magnitude*magnitude;
+   count++;
+  }
  }
- wavePath.setAttribute("d",makeWavePath(points));
+ const bass=Math.sqrt(energy/Math.max(count,1));
+ const normalized=Math.max(0,Math.min(1,(bass-.012)/.105));
+ const elapsed=lastWaveTime?Math.min((now-lastWaveTime)/1000,.05):.016;
+ lastWaveTime=now;
+ bassLevel+=(normalized-bassLevel)*(normalized>bassLevel?.34:.075);
+ bassAverage+=(bassLevel-bassAverage)*.018;
+ const threshold=Math.max(.105,bassAverage*1.42);
+ if(bassLevel>threshold&&bassLevel>.16&&now-lastBeat>190){
+  beatPulse=Math.min(1,beatPulse+.72);
+  lastBeat=now;
+ }
+ beatPulse*=Math.exp(-elapsed*5.8);
+ const strength=Math.min(1,bassLevel*.52+beatPulse*.9);
+ const points=105;
+ let path="";
+ for(let i=0;i<points;i++){
+  const x=i/(points-1)*210;
+  const position=i/(points-1);
+  const taper=Math.pow(Math.sin(position*Math.PI),.72);
+  const carrier=Math.sin(position*Math.PI*8);
+  const detail=Math.sin(position*Math.PI*16)*.18;
+  const y=20+(carrier+detail)*strength*11*taper;
+  path+=(i?" L ":"M ")+x.toFixed(2)+" "+y.toFixed(2);
+ }
+ wavePath.setAttribute("d",path);
  waveAnimation=requestAnimationFrame(drawWave);
 }
 function startWave(){
  if(!audioAnalyser)return;
  if(audioContext.state==="suspended")audioContext.resume();
  cancelAnimationFrame(waveAnimation);
- drawWave();
+ bassLevel=0;bassAverage=.08;beatPulse=0;lastBeat=0;lastWaveTime=0;
+ waveAnimation=requestAnimationFrame(drawWave);
 }
 function stopWave(){
  cancelAnimationFrame(waveAnimation);
  waveAnimation=0;
+ bassLevel=0;bassAverage=.08;beatPulse=0;lastBeat=0;lastWaveTime=0;
  setFlatWave();
 }
 function toggleAudio(){

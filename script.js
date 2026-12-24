@@ -17,7 +17,7 @@
    screen.remove();
   },{once:true});
  }
- button.addEventListener("click",complete);
+ screen.addEventListener("click",complete);
 })();
 const DISCORD_USER_ID="1424040585513406555";
 const AUDIO_URL="Modern_Baseball_-_Fine_Great_(mp3.pm).aac";

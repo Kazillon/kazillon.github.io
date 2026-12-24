@@ -607,3 +607,12 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
  border-radius:999px!important;
 }
 .audio-controls .track-volume::-webkit-slider-thumb{margin-top:-4px!important}
+
+
+/* Keep the playback thumb vertically centred on its 4px rail. */
+.audio-controls .track-seek::-webkit-slider-thumb{
+ margin-top:-4px!important;
+}
+.audio-controls .track-seek::-moz-range-thumb{
+ transform:translateY(0)!important;
+}

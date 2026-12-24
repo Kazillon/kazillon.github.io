@@ -429,22 +429,30 @@ async function loadDiscord(){
    });
    badges.hidden=!earned.length;
    const nameplate=user.collectibles&&user.collectibles.nameplate;
-   let collectible=document.getElementById("discordNameplate");
+   let nameplateVisual=document.getElementById("discordNameplateVisual");
    if(nameplate&&nameplate.asset){
-     if(!collectible){
-       collectible=document.createElement("span");
-       collectible.id="discordNameplate";
-       collectible.className="discord-nameplate";
-       extras.append(collectible);
+     if(!nameplateVisual){
+       nameplateVisual=document.createElement("video");
+       nameplateVisual.id="discordNameplateVisual";
+       nameplateVisual.className="discord-nameplate-visual";
+       nameplateVisual.autoplay=true;
+       nameplateVisual.loop=true;
+       nameplateVisual.muted=true;
+       nameplateVisual.playsInline=true;
+       nameplateVisual.setAttribute("aria-hidden","true");
+       document.querySelector(".discord-name-line").prepend(nameplateVisual);
      }
-     collectible.textContent=nameplate.label&&nameplate.label.trim()
-       ?nameplate.label.replace(/^COLLECTIBLES_/,"").replace(/_NP_A11Y$/,"").replace(/_/g," ")
-       :"Nameplate equipped";
-     collectible.title="Discord profile nameplate";
-     collectible.dataset.palette=nameplate.palette||"";
-     collectible.hidden=false;
-   }else if(collectible){
-     collectible.hidden=true;
+     const nameplateUrl="https://cdn.discordapp.com/assets/collectibles/"+nameplate.asset+"/asset.webm";
+     if(nameplateVisual.dataset.asset!==nameplate.asset){
+       nameplateVisual.dataset.asset=nameplate.asset;
+       nameplateVisual.src=nameplateUrl;
+       nameplateVisual.load();
+       nameplateVisual.play().catch(()=>{});
+     }
+     nameplateVisual.hidden=false;
+   }else if(nameplateVisual){
+     nameplateVisual.hidden=true;
+     nameplateVisual.removeAttribute("src");
    }
   }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
 }

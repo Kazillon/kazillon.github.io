@@ -50,6 +50,7 @@ function toggleAudio(){if(!audio.src){trackTime.textContent="No audio file is co
 playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
 audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music")});
 audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music")});
+audio.addEventListener("error",()=>{trackTime.textContent="Could not load music.mp3. Upload it to the repository root.";});
 audio.addEventListener("timeupdate",()=>{if(Number.isFinite(audio.duration)){const fmt=n=>{const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0")};trackTime.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
 document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));
 audio.volume=.65;
@@ -91,43 +92,40 @@ async function loadDiscord(){
   if(data.activities.some(a=>a.name==="Spotify"))details.push("Spotify is active");
   document.getElementById("discordDetail").textContent=details.length?details.join(" · "):"No additional activity is being shared right now.";
   const extras=document.getElementById("discordExtras");
-  extras.replaceChildren();
-  const guild=user.primary_guild;
-  if(guild&&guild.tag){
-    const tag=document.createElement("span");
-    tag.className="discord-chip guild-chip";
-    tag.textContent="◆ "+guild.tag;
-    extras.append(tag);
-  }
-  const flags=[
-    [1,"Discord Staff"],[2,"Partner"],[4,"HypeSquad Events"],[8,"Bug Hunter"],
-    [64,"House of Bravery"],[128,"House of Brilliance"],[256,"House of Balance"],
-    [512,"Early Supporter"],[16384,"Bug Hunter Level 2"],[131072,"Early Verified Bot Developer"],
-    [262144,"Discord Certified Moderator"],[4194304,"Active Developer"]
-  ];
-  const earned=flags.filter(([flag])=>(user.public_flags&flag)===flag);
-  earned.forEach(([,label])=>{
-    const badge=document.createElement("span");
-    badge.className="discord-chip";
-    badge.textContent=label;
-    badge.title=label;
-    extras.append(badge);
-  });
-  if(guild&&guild.identity_guild_id&&guild.badge){
-    const image=document.createElement("img");
-    image.className="guild-badge";
-    image.alt="Server tag badge";
-    image.title="Server tag badge";
-    image.src="https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png";
-    extras.append(image);
-  }
-  if(!extras.childElementCount){
-    const empty=document.createElement("span");
-    empty.className="discord-chip";
-    empty.textContent="No public tags or badges";
-    extras.append(empty);
-  }
- }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
+   extras.replaceChildren();
+   const guild=user.primary_guild;
+   const guildTag=document.getElementById("discordGuildTag");
+   if(guildTag){
+     const tagName=(guild&&guild.tag)||"TiR";
+     const badgeUrl=(guild&&guild.identity_guild_id&&guild.badge)
+       ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
+       :"https://cdn.discordapp.com/clan-badges/1510208921762140190/7dd546022ee09c29ba2ce9d99a15321c.png";
+     guildTag.querySelector("b").textContent=tagName;
+     guildTag.querySelector("img").src=badgeUrl;
+     guildTag.hidden=false;
+   }
+   const flags=[
+     [1,"Discord Staff"],[2,"Partner"],[4,"HypeSquad Events"],[8,"Bug Hunter"],
+     [64,"House of Bravery"],[128,"House of Brilliance"],[256,"House of Balance"],
+     [512,"Early Supporter"],[16384,"Bug Hunter Level 2"],[131072,"Early Verified Bot Developer"],
+     [262144,"Certified Moderator"],[4194304,"Active Developer"]
+   ];
+   const publicFlags=Number(user.public_flags??user.flags??0);
+   const earned=flags.filter(([flag])=>(publicFlags&flag)===flag);
+   earned.forEach(([,label])=>{
+     const badge=document.createElement("span");
+     badge.className="discord-chip badge-chip";
+     badge.textContent=label;
+     badge.title=label;
+     extras.append(badge);
+   });
+   if(!earned.length){
+     const note=document.createElement("span");
+     note.className="discord-chip badge-chip";
+     note.textContent="No public profile badges returned by Discord";
+     extras.append(note);
+   }
+  }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
 }
 loadDiscord();setInterval(loadDiscord,30000);
 const particleCanvas=document.getElementById("particleField");

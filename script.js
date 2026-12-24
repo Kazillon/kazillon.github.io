@@ -47,14 +47,63 @@ const seek=document.getElementById("seek");
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime");
 if(AUDIO_URL){audio.src=AUDIO_URL;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;trackTime.textContent="READY TO PLAY"}
 else{trackName.textContent="Music file missing";trackTime.textContent="Upload music.mp3 to the repository root"}
+const waveIdle=document.getElementById("islandWave");
+const waveBars=[];
+for(let i=0;i<31;i++){
+ const bar=document.createElement("i");
+ bar.style.setProperty("--bar",String(.16+Math.abs(Math.sin(i*.73))*.34));
+ waveIdle.append(bar);
+ waveBars.push(bar);
+}
+let audioContext=null,audioAnalyser=null,audioSource=null,frequencyData=null,waveAnimation=0;
+function connectAudioAnalyser(){
+ if(audioAnalyser)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ audioContext=new AudioContextClass();
+ audioAnalyser=audioContext.createAnalyser();
+ audioAnalyser.fftSize=256;
+ audioAnalyser.smoothingTimeConstant=.82;
+ frequencyData=new Uint8Array(audioAnalyser.frequencyBinCount);
+ audioSource=audioContext.createMediaElementSource(audio);
+ audioSource.connect(audioAnalyser);
+ audioAnalyser.connect(audioContext.destination);
+}
+function drawWave(){
+ if(!audioAnalyser||audio.paused||audio.muted||audio.volume===0){
+  waveBars.forEach((bar,i)=>bar.style.setProperty("--level",String(.14+Math.abs(Math.sin(i*.73))*.18)));
+  waveAnimation=0;
+  return;
+ }
+ audioAnalyser.getByteFrequencyData(frequencyData);
+ const count=waveBars.length;
+ waveBars.forEach((bar,i)=>{
+  const bin=Math.min(frequencyData.length-1,Math.floor(Math.pow(i/(count-1),1.65)*frequencyData.length));
+  const sample=frequencyData[bin]/255;
+  const level=.12+Math.pow(sample,.8)*.88;
+  bar.style.setProperty("--level",String(level));
+ });
+ waveAnimation=requestAnimationFrame(drawWave);
+}
+function startWave(){
+ if(!audioAnalyser)return;
+ if(audioContext.state==="suspended")audioContext.resume();
+ cancelAnimationFrame(waveAnimation);
+ drawWave();
+}
+function stopWave(){
+ cancelAnimationFrame(waveAnimation);
+ waveAnimation=0;
+ waveBars.forEach((bar,i)=>bar.style.setProperty("--level",String(.14+Math.abs(Math.sin(i*.73))*.18)));
+}
 function toggleAudio(){
  if(!audio.src){trackTime.textContent="No audio file is configured yet";return}
- if(audio.paused)audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});
+ if(audio.paused){try{connectAudioAnalyser();if(audioContext&&audioContext.state==="suspended")audioContext.resume()}catch(error){}audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."})}
  else audio.pause();
 }
 playButton.addEventListener("click",toggleAudio);
-audio.addEventListener("play",()=>{island.classList.add("playing");playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause music")});
-audio.addEventListener("pause",()=>{island.classList.remove("playing");playButton.textContent="▶";playButton.setAttribute("aria-label","Play music")});
+audio.addEventListener("play",()=>{island.classList.add("playing");playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause music");try{connectAudioAnalyser();startWave()}catch(error){}});
+audio.addEventListener("pause",()=>{island.classList.remove("playing");playButton.textContent="▶";playButton.setAttribute("aria-label","Play music");stopWave()});
 function formatTime(value){
  if(!Number.isFinite(value))return "0:00";
  const minutes=Math.floor(value/60),seconds=Math.floor(value%60);
@@ -73,12 +122,13 @@ document.getElementById("volume").addEventListener("input",event=>audio.volume=N
 audio.volume=.65;
 async function startMusicOnOpen(){
  if(!audio.src)return;
- try{await audio.play()}
+ try{connectAudioAnalyser();await audio.play()}
  catch(error){
   trackTime.textContent="Click anywhere to start music";
   const resumeOnInteraction=async event=>{
    if(event.target&&event.target.closest&&event.target.closest("#islandPlay"))return;
    try{
+    connectAudioAnalyser();
     await audio.play();
     window.removeEventListener("pointerdown",resumeOnInteraction,true);
     window.removeEventListener("keydown",resumeOnInteraction,true);

@@ -129,7 +129,7 @@ function connectAudioAnalyser(){
  if(!AudioContextClass)return;
  audioContext=new AudioContextClass();
  audioAnalyser=audioContext.createAnalyser();
- audioAnalyser.fftSize=2048;
+ audioAnalyser.fftSize=1024;
  audioAnalyser.smoothingTimeConstant=.72;
  frequencyData=new Uint8Array(audioAnalyser.frequencyBinCount);
  audioSource=audioContext.createMediaElementSource(audio);
@@ -463,14 +463,14 @@ if(particleCanvas){
  let w=0,h=0,dpr=1,particles=[],pointer={x:-1000,y:-1000,active:false},frame=0;
  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  function resizeParticles(){
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
   w=window.innerWidth;h=window.innerHeight;
   particleCanvas.width=Math.round(w*dpr);
   particleCanvas.height=Math.round(h*dpr);
   particleCanvas.style.width=w+"px";
   particleCanvas.style.height=h+"px";
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.min(620,Math.max(260,Math.round(w*h/2100)));
+  const count=Math.min(300,Math.max(150,Math.round(w*h/4200)));
   particles=Array.from({length:count},()=>({
    x:Math.random()*w,y:Math.random()*h,
    homeX:0,homeY:0,
@@ -556,7 +556,7 @@ if(shootingCanvas&&!window.matchMedia("(prefers-reduced-motion: reduce)").matche
  const starCtx=shootingCanvas.getContext("2d");
  let starWidth=0,starHeight=0,starDpr=1,shooting=[],starFrame=0,spawnTimer=null,nextSpawnAt=0;
  function resizeShootingStars(){
-  starDpr=Math.min(window.devicePixelRatio||1,2);
+  starDpr=Math.min(window.devicePixelRatio||1,1.5);
   starWidth=window.innerWidth;starHeight=window.innerHeight;
   shootingCanvas.width=Math.round(starWidth*starDpr);
   shootingCanvas.height=Math.round(starHeight*starDpr);

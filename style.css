@@ -912,3 +912,19 @@ body.intro-active{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .intro-screen.is-complete .intro-whiteout{animation:none!important;opacity:0!important}
 }
+
+
+/* Match the welcome exit to the portfolio's existing page morph. */
+.intro-screen:before,.intro-rays,.intro-glow,.intro-whiteout{display:none!important}
+.intro-screen.is-complete{
+ animation:introPortfolioMorph .85s cubic-bezier(.2,.7,.2,1) forwards!important;
+ pointer-events:none!important;
+}
+.intro-screen.is-complete .intro-hold{opacity:0;transform:translateY(-8px) scale(.98);transition:opacity .28s ease,transform .5s ease}
+@keyframes introPortfolioMorph{
+ from{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+ to{opacity:0;filter:blur(14px);transform:translateY(-22px) scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-screen.is-complete{animation-duration:.01ms!important}
+}

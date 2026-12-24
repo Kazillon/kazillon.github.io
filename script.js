@@ -68,7 +68,7 @@ async function loadWeather() {
 }
 loadWeather();
 
-const DISCORD_USER_ID = ""; // Add your numeric Discord user ID to enable live presence.
+const DISCORD_USER_ID = "1424040585513406555";
 async function loadDiscordPresence() {
   if (!DISCORD_USER_ID) return;
   try {

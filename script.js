@@ -100,7 +100,8 @@
  window.addEventListener("resize",resize,{passive:true});
  resize();
 })();
-\nconst DISCORD_USER_ID="1424040585513406555";
+
+const DISCORD_USER_ID="1424040585513406555";
 const AUDIO_URL="Modern_Baseball_-_Fine_Great_(mp3.pm).aac";
 const AUDIO_TITLE="Fine, Great";
 const LYRICS_URL="Modern%20Baseball%20-%20Fine%2C%20Great.lrc";
@@ -306,7 +307,8 @@ async function loadLyrics(){
   const response=await fetch(LYRICS_URL,{cache:"no-cache"});
   if(!response.ok)throw new Error("Lyrics unavailable");
   const source=await response.text();
-  lyricEntries=source.split(/\r?\n/).flatMap(line=>{
+  lyricEntries=source.split(/\r?
+/).flatMap(line=>{
    const match=[...line.matchAll(/\[(\d{2}):(\d{2}(?:\.\d{1,3})?)\]/g)];
    const lyric=line.replace(/\[[^\]]+\]/g,"").trim();
    if(!match.length||!lyric)return [];

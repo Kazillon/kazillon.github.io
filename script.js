@@ -44,7 +44,7 @@ const initial=screens.findIndex(s=>"#"+s.id===location.hash);
 if(initial>0){current=0;goTo(initial)}
 const playButtons=[document.getElementById("miniPlay"),document.getElementById("islandPlay")];
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime"),miniTrack=document.getElementById("miniTrack");
-if(AUDIO_URL){audio.src=AUDIO_URL;trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
+if(AUDIO_URL){audio.src=AUDIO_URL;audio.loop=true;audio.preload="auto";trackName.textContent=AUDIO_TITLE;miniTrack.textContent=AUDIO_TITLE.toUpperCase();trackTime.textContent="READY TO PLAY"}
 else{trackName.textContent="Music file missing";miniTrack.textContent="MUSIC FILE MISSING";trackTime.textContent="Upload music.mp3 to the repository root"}
 let audioContext=null,audioAnalyser=null,audioSource=null,waveData=null,waveFrame=0;
 const waveBars=[...document.querySelectorAll(".mini-wave i")];
@@ -89,7 +89,32 @@ audio.addEventListener("pause",()=>{island.classList.remove("playing");playButto
 audio.addEventListener("error",()=>{trackTime.textContent="Could not load the instrumental. Check the MP3 URL or deployment.";});
 audio.addEventListener("timeupdate",()=>{if(Number.isFinite(audio.duration)){const fmt=n=>{const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0")};trackTime.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
 document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));
+
 audio.volume=.65;
+async function startMusicOnOpen(){
+ if(!audio.src)return;
+ try{
+  connectAudioAnalyser();
+  await audio.play();
+ }catch(error){
+  trackTime.textContent="Click anywhere to start music";
+  const resumeOnInteraction=async event=>{
+   if(event.target&&event.target.closest&&event.target.closest("#miniPlay,#islandPlay"))return;
+   try{
+    connectAudioAnalyser();
+    await audio.play();
+    window.removeEventListener("pointerdown",resumeOnInteraction,true);
+    window.removeEventListener("keydown",resumeOnInteraction,true);
+    window.removeEventListener("touchstart",resumeOnInteraction,true);
+   }catch(error){}
+  };
+  window.addEventListener("pointerdown",resumeOnInteraction,true);
+  window.addEventListener("keydown",resumeOnInteraction,true);
+  window.addEventListener("touchstart",resumeOnInteraction,true);
+ }
+}
+startMusicOnOpen();
+
 const weatherCodes={0:["Clear sky","☀"],1:["Mainly clear","🌤"],2:["Partly cloudy","⛅"],3:["Overcast","☁"],45:["Fog","〰"],48:["Rime fog","〰"],51:["Light drizzle","🌦"],53:["Drizzle","🌦"],55:["Heavy drizzle","🌧"],61:["Light rain","🌧"],63:["Rain","🌧"],65:["Heavy rain","🌧"],71:["Light snow","❄"],73:["Snow","❄"],75:["Heavy snow","❄"],80:["Rain showers","🌦"],81:["Rain showers","🌧"],82:["Heavy showers","⛈"],95:["Thunderstorm","⛈"],96:["Thunderstorm","⛈"],99:["Thunderstorm","⛈"]};
 async function loadWeather(){
  try{

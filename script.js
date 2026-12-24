@@ -1,4 +1,4 @@
-const DISCORD_USER_ID="YOUR_DISCORD_USER_ID";
+const DISCORD_USER_ID="1424040585513406555";
 const AUDIO_URL="";
 const AUDIO_TITLE="Your track";
 const screens=[...document.querySelectorAll(".screen")];
@@ -90,6 +90,43 @@ async function loadDiscord(){
   if(data.listening_to_spotify&&data.spotify)details.push("Listening to "+data.spotify.song+" by "+data.spotify.artist);
   if(data.activities.some(a=>a.name==="Spotify"))details.push("Spotify is active");
   document.getElementById("discordDetail").textContent=details.length?details.join(" · "):"No additional activity is being shared right now.";
+  const extras=document.getElementById("discordExtras");
+  extras.replaceChildren();
+  const guild=user.primary_guild;
+  if(guild&&guild.tag){
+    const tag=document.createElement("span");
+    tag.className="discord-chip guild-chip";
+    tag.textContent="◆ "+guild.tag;
+    extras.append(tag);
+  }
+  const flags=[
+    [1,"Discord Staff"],[2,"Partner"],[4,"HypeSquad Events"],[8,"Bug Hunter"],
+    [64,"House of Bravery"],[128,"House of Brilliance"],[256,"House of Balance"],
+    [512,"Early Supporter"],[16384,"Bug Hunter Level 2"],[131072,"Early Verified Bot Developer"],
+    [262144,"Discord Certified Moderator"],[4194304,"Active Developer"]
+  ];
+  const earned=flags.filter(([flag])=>(user.public_flags&flag)===flag);
+  earned.forEach(([,label])=>{
+    const badge=document.createElement("span");
+    badge.className="discord-chip";
+    badge.textContent=label;
+    badge.title=label;
+    extras.append(badge);
+  });
+  if(guild&&guild.identity_guild_id&&guild.badge){
+    const image=document.createElement("img");
+    image.className="guild-badge";
+    image.alt="Server tag badge";
+    image.title="Server tag badge";
+    image.src="https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png";
+    extras.append(image);
+  }
+  if(!extras.childElementCount){
+    const empty=document.createElement("span");
+    empty.className="discord-chip";
+    empty.textContent="No public tags or badges";
+    extras.append(empty);
+  }
  }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Couldn't retrieve Discord presence"}
 }
 loadDiscord();setInterval(loadDiscord,30000);

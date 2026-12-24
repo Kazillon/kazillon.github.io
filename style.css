@@ -806,13 +806,12 @@ body.intro-active{overflow:hidden!important}
 .intro-whiteout{
  position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;
 }
-.intro-screen.is-complete .intro-whiteout{animation:introWhiteout .58s cubic-bezier(.16,.72,.2,1) forwards}
+.intro-screen.is-complete .intro-whiteout{animation:introWhiteout .9s cubic-bezier(.22,.61,.36,1) forwards}
 .intro-screen.is-gone{opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
 @keyframes introWhiteout{
- 0%{opacity:0}
- 36%{opacity:1}
- 70%{opacity:1;filter:blur(0)}
- 100%{opacity:0;filter:blur(16px);transform:scale(1.035)}
+ 0%{opacity:0;filter:blur(0);transform:scale(1)}
+ 35%{opacity:.16;filter:blur(2px);transform:scale(1.008)}
+ 100%{opacity:0;filter:blur(18px);transform:scale(1.045)}
 }
 @media(prefers-reduced-motion:reduce){
  .intro-screen,.intro-hold,.intro-whiteout{transition:none!important}
@@ -897,4 +896,19 @@ body.intro-active{overflow:hidden!important}
 .intro-screen.is-holding .intro-hold small{opacity:.25;transform:translateY(2px)}
 @media(hover:hover) and (pointer:fine){
  body.intro-active .cursor-glow{z-index:100010!important;display:block!important}
+}
+
+
+/* Avoid the harsh full-screen white flash when entering. */
+.intro-screen.is-complete .intro-whiteout{
+ animation:introWhiteout .9s cubic-bezier(.22,.61,.36,1) forwards!important;
+ background:#fff!important;
+}
+@keyframes introWhiteout{
+ 0%{opacity:0;filter:blur(0);transform:scale(1)}
+ 35%{opacity:.16;filter:blur(2px);transform:scale(1.008)}
+ 100%{opacity:0;filter:blur(18px);transform:scale(1.045)}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-screen.is-complete .intro-whiteout{animation:none!important;opacity:0!important}
 }

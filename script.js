@@ -1,5 +1,5 @@
 const DISCORD_USER_ID="1424040585513406555";
-const AUDIO_URL="https://raw.githubusercontent.com/Kazillon/kazillon.github.io/main/ex-freundin%20(instrumental)%20%5B816tHofjNBU%5D.mp3";
+const AUDIO_URL="ex-freundin%20(instrumental)%20%5B816tHofjNBU%5D.mp3";
 const AUDIO_TITLE="Ex-Freundin (Instrumental)";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];

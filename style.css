@@ -819,3 +819,54 @@ body.intro-active{overflow:hidden!important}
  .intro-screen,.intro-hold,.intro-whiteout{transition:none!important}
  .intro-screen.is-complete .intro-whiteout{animation-duration:.15s}
 }
+
+
+/* Animated blurred colour fields for the welcome intro. */
+.intro-screen{background:#100d0b}
+.intro-gradient{
+ position:absolute;z-index:0;pointer-events:none;width:62vw;height:62vw;max-width:900px;max-height:900px;
+ border-radius:50%;filter:blur(105px);opacity:.42;will-change:transform;
+ mix-blend-mode:screen;
+}
+.intro-gradient-one{
+ left:-19%;top:-32%;
+ background:radial-gradient(circle,rgba(255,119,67,.8) 0%,rgba(184,76,75,.32) 38%,transparent 70%);
+ animation:introGradientOne 17s ease-in-out infinite alternate;
+}
+.intro-gradient-two{
+ right:-22%;top:4%;
+ background:radial-gradient(circle,rgba(117,75,151,.7) 0%,rgba(99,71,125,.25) 42%,transparent 70%);
+ animation:introGradientTwo 21s ease-in-out infinite alternate;
+}
+.intro-gradient-three{
+ left:19%;bottom:-48%;
+ background:radial-gradient(circle,rgba(255,163,105,.65) 0%,rgba(170,83,92,.25) 42%,transparent 70%);
+ animation:introGradientThree 19s ease-in-out infinite alternate;
+}
+@keyframes introGradientOne{
+ from{transform:translate3d(0,0,0) scale(.88)}
+ to{transform:translate3d(27vw,22vh,0) scale(1.18)}
+}
+@keyframes introGradientTwo{
+ from{transform:translate3d(0,0,0) scale(1.05)}
+ to{transform:translate3d(-24vw,24vh,0) scale(.82)}
+}
+@keyframes introGradientThree{
+ from{transform:translate3d(0,0,0) scale(.9)}
+ to{transform:translate3d(8vw,-30vh,0) scale(1.2)}
+}
+.intro-hold{z-index:4}
+.intro-hold span{
+ font-size:12px;letter-spacing:.48em;color:#fff;
+ text-shadow:0 0 18px rgba(255,174,133,.5),0 0 42px rgba(255,124,79,.3);
+}
+@media(max-width:760px){
+ .intro-gradient{width:100vw;height:100vw;filter:blur(75px);opacity:.38}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-gradient{animation:none!important}
+}
+/* Keep the custom cursor above the full-screen intro overlay. */
+@media(hover:hover) and (pointer:fine){
+ .cursor-glow{z-index:100010!important}
+}

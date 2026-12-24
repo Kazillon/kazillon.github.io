@@ -70,6 +70,10 @@ navLinks.forEach(link=>link.addEventListener("click",event=>{event.preventDefaul
 document.querySelectorAll('a[href^="#"]:not([data-screen])').forEach(link=>link.addEventListener("click",event=>{const index=screens.findIndex(s=>"#"+s.id===link.getAttribute("href"));if(index>=0){event.preventDefault();goTo(index)}}));
 const initial=screens.findIndex(s=>"#"+s.id===location.hash);
 if(initial>0){current=0;goTo(initial)}
+island.addEventListener("pointerleave",()=>{
+ const focused=document.activeElement;
+ if(focused&&island.contains(focused))focused.blur();
+});
 const playButton=document.getElementById("islandPlay");
 const seek=document.getElementById("seek");
 const trackName=document.getElementById("trackName"),trackTime=document.getElementById("trackTime");

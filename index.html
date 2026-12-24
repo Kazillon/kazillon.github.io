@@ -14,52 +14,65 @@
 <script src="script.js" defer></script>
 </head>
 <body>
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-<div class="grain"></div>
-
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="grain"></div>
 <header class="island-wrap">
-  <nav class="island" aria-label="Main navigation">
-    <a class="island-mark" href="#home" aria-label="Kazillon home">K<span>.</span></a>
-    <div class="island-nav">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+  <div class="island" id="island">
+    <button class="audio-mini" id="miniPlay" aria-label="Play music"><span class="play-symbol">▶</span><span class="mini-wave"><i></i><i></i><i></i><i></i></span></button>
+    <span class="mini-track" id="miniTrack">NOT PLAYING</span>
+    <div class="island-expanded">
+      <nav class="island-nav" aria-label="Main navigation">
+        <a class="active" href="#home" data-screen="0">Home</a><a href="#about" data-screen="1">About</a><a href="#contact" data-screen="2">Contact</a>
+      </nav>
+      <div class="island-audio">
+        <button id="islandPlay" aria-label="Play or pause">▶</button>
+        <div class="track-info"><strong id="trackName">No track loaded</strong><span id="trackTime">Add an audio URL in script.js</span></div>
+        <input id="volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".65">
+      </div>
     </div>
-  </nav>
+  </div>
 </header>
-
-<main class="pages">
-  <section class="panel landing is-active" id="home">
-    <div class="landing-center">
-      <span class="eyebrow">MIKE · ADELAIDE</span>
+<main class="stage" id="stage">
+  <section class="screen active" id="home" aria-label="Home">
+    <div class="home-content">
+      <div class="hero-meta"><span class="live-dot"></span> MIKE <span class="meta-sep">/</span> ADELAIDE, AUSTRALIA</div>
       <h1>Kazillon<span>.</span></h1>
-      <div class="landing-links">
+      <p class="hero-sub">A personal corner of the internet.</p>
+      <div class="hero-links">
         <a href="https://github.com/Kazillon" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
         <a href="https://guns.lol/kazillon" target="_blank" rel="noreferrer">guns.lol <span>↗</span></a>
         <a href="https://www.tiktok.com/@kazillon" target="_blank" rel="noreferrer">TikTok <span>↗</span></a>
       </div>
     </div>
-    <a class="scroll-cue" href="#about"><span>SCROLL</span><i></i></a>
+    <div class="home-bottom"><span>01 — 03</span><span>SCROLL TO EXPLORE <i></i></span></div>
   </section>
-
-  <section class="panel about" id="about">
-    <div class="panel-content">
-      <span class="eyebrow">01 / ABOUT</span>
-      <h2>Ideas into<br><em>experiences.</em></h2>
-      <p>Designing, building, and experimenting on the web.</p>
+  <section class="screen" id="about" aria-label="About">
+    <div class="about-layout">
+      <div class="about-copy"><span class="section-kicker">A LITTLE ABOUT ME</span><h2>Ideas into<br><em>experiences.</em></h2><p>Designing, building, and experimenting on the web. Always curious about what can be made next.</p></div>
+      <div class="widgets">
+        <article class="widget discord-widget" id="discordWidget" tabindex="0">
+          <div class="widget-top"><span class="widget-label">DISCORD</span><span class="status-pill"><i id="discordDot"></i><span id="discordStatus">CONNECTING</span></span></div>
+          <div class="discord-main"><div class="avatar-wrap"><img id="discordAvatar" alt="" src="https://cdn.discordapp.com/embed/avatars/0.png"><i id="avatarStatus"></i></div><div class="discord-name"><strong id="discordName">Kazillon</strong><span id="discordActivity">Checking presence...</span></div></div>
+          <div class="widget-detail" id="discordDetail">Live Discord presence will appear here.</div>
+          <div class="widget-hint">HOVER FOR DETAILS <span>↗</span></div>
+        </article>
+        <article class="widget weather-widget" id="weatherWidget" tabindex="0">
+          <div class="widget-top"><span class="widget-label">LOCAL WEATHER</span><span class="weather-place">ADELAIDE, SA</span></div>
+          <div class="weather-main"><span class="weather-icon" id="weatherIcon">☀</span><div><strong id="temperature">--°</strong><span id="weatherSummary">Fetching conditions</span></div></div>
+          <div class="weather-stats"><span>FEELS LIKE <b id="feelsLike">--°</b></span><span>WIND <b id="windSpeed">-- km/h</b></span></div>
+          <div class="widget-detail" id="weatherDetail">Live conditions for Adelaide, South Australia.</div>
+          <div class="widget-hint">HOVER FOR DETAILS <span>↗</span></div>
+        </article>
+        <div class="location-line"><span class="location-pin">⌖</span><div><strong>Adelaide</strong><span>South Australia · Australia</span></div><span class="local-time" id="localTime">--:--</span></div>
+      </div>
     </div>
-    <a class="panel-next" href="#contact">NEXT <span>↓</span></a>
+    <div class="screen-footer"><span>02 — 03</span><span>THE PERSON BEHIND THE SCREEN</span></div>
   </section>
-
-  <section class="panel contact" id="contact">
-    <div class="panel-content">
-      <span class="eyebrow">02 / CONTACT</span>
-      <h2>Let's connect<span>.</span></h2>
-      <a class="contact-link" href="https://guns.lol/kazillon" target="_blank" rel="noreferrer">Find me online <span>↗</span></a>
-    </div>
-    <a class="panel-next" href="#home">BACK TO TOP <span>↑</span></a>
+  <section class="screen" id="contact" aria-label="Contact">
+    <div class="contact-content"><span class="section-kicker">HAVE SOMETHING IN MIND?</span><h2>Let's connect<span>.</span></h2><p>Find me around the internet.</p><a class="contact-link" href="https://guns.lol/kazillon" target="_blank" rel="noreferrer">Get in touch <span>↗</span></a></div>
+    <div class="screen-footer"><span>03 — 03</span><span>THANKS FOR STOPPING BY</span></div>
   </section>
 </main>
+<div class="screen-progress" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
+<audio id="audio" preload="none"></audio>
 </body>
 </html>

@@ -54,8 +54,8 @@ function connectAudioAnalyser(){
  if(!AudioContextClass)return;
  audioContext=new AudioContextClass();
  audioAnalyser=audioContext.createAnalyser();
- audioAnalyser.fftSize=512;
- audioAnalyser.smoothingTimeConstant=.78;
+ audioAnalyser.fftSize=1024;
+ audioAnalyser.smoothingTimeConstant=.72;
  waveData=new Uint8Array(audioAnalyser.frequencyBinCount);
  audioSource=audioContext.createMediaElementSource(audio);
  audioSource.connect(audioAnalyser);
@@ -63,12 +63,12 @@ function connectAudioAnalyser(){
 }
 function animateWave(){
  if(!audioAnalyser||audio.paused){waveFrame=0;return}
- audioAnalyser.getByteFrequencyData(waveData);
- const bins=waveData.length,points=100,coords=[];
+ audioAnalyser.getByteTimeDomainData(waveData);
+ const points=100,coords=[];
  for(let i=0;i<=points;i++){
-  const bin=Math.min(bins-1,Math.floor(Math.pow(i/points,1.7)*bins*.72));
-  const level=waveData[bin]/255;
-  const y=20-Math.pow(level,.8)*15;
+  const sample=waveData[Math.min(waveData.length-1,Math.floor(i/points*(waveData.length-1)))];
+  const amplitude=(sample-128)/128;
+  const y=20+amplitude*17;
   coords.push([i*5,y]);
  }
  let path="M "+coords[0][0]+" "+coords[0][1];
@@ -82,17 +82,20 @@ function animateWave(){
  if(waveLine)waveLine.setAttribute("d",path);
  waveFrame=requestAnimationFrame(animateWave);
 }
-function resetWave(){if(waveLine)waveLine.setAttribute("d","M 0 20 Q 125 19 250 20 T 500 20")}
+function resetWave(){
+ cancelAnimationFrame(waveFrame);
+ if(waveLine)waveLine.setAttribute("d","M 0 20 Q 125 20 250 20 T 500 20");
+}
 function toggleAudio(){
  if(!audio.src){trackTime.textContent="No audio file is configured yet";return}
  if(audio.paused){
-  try{connectAudioAnalyser();if(audioContext&&audioContext.state==="suspended")audioContext.resume()}catch(error){}
+  try{connectAudioAnalyser();if(audioContext&&audioContext.state==="suspended")audioContext.resume()}catch(error){trackTime.textContent="Audio visualizer unavailable in this browser"}
   audio.play().catch(()=>{trackTime.textContent="Playback failed. Check the audio file URL."});
  }else audio.pause();
 }
 playButtons.forEach(button=>button.addEventListener("click",toggleAudio));
 audio.addEventListener("play",()=>{island.classList.add("playing");playButtons.forEach(b=>b.textContent="Ⅱ");document.getElementById("miniPlay").setAttribute("aria-label","Pause music");if(audioContext&&audioContext.state==="suspended")audioContext.resume();cancelAnimationFrame(waveFrame);animateWave()});
-audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music");cancelAnimationFrame(waveFrame);resetWave()});
+audio.addEventListener("pause",()=>{island.classList.remove("playing");playButtons.forEach(b=>b.textContent="▶");document.getElementById("miniPlay").setAttribute("aria-label","Play music");resetWave()});
 audio.addEventListener("error",()=>{trackTime.textContent="Could not load the instrumental. Check the MP3 URL or deployment.";});
 audio.addEventListener("timeupdate",()=>{if(Number.isFinite(audio.duration)){const fmt=n=>{const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0")};trackTime.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
 document.getElementById("volume").addEventListener("input",event=>audio.volume=Number(event.target.value));

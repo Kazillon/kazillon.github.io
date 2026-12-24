@@ -65,3 +65,8 @@ body{background:#030304}
 .ambient{display:none}
 #particleField{opacity:1;z-index:0}
 .grain{opacity:.018}
+
+/* Keep the single-line SVG visible and responsive */
+.mini-wave{display:block!important;min-width:0;flex:1 1 auto;align-self:center}
+.mini-wave path{stroke:var(--orange2)!important;stroke-width:1.65;fill:none!important;opacity:.95}
+.island.playing .mini-wave path{filter:drop-shadow(0 0 4px #ff9a62)}

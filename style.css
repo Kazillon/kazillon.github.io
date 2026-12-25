@@ -1989,3 +1989,69 @@ body{
 .discord-widget .widget-hint{margin-top:5px}
 .discord-widget .discord-profile-badge{border-color:rgba(226,207,190,.16);background:rgba(255,255,255,.045);color:#cfc2b7}
 @media(max-width:760px){.discord-widget{padding:15px!important}.discord-widget .avatar-wrap{width:43px;height:43px}.discord-activity-art{width:43px;height:43px}}
+
+/* Discord card: return to a calm resting state, reveal the richer profile on hover. */
+.discord-widget{
+ background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.022) 62%,rgba(92,112,116,.035))!important;
+ border-color:rgba(226,207,190,.13)!important;
+ box-shadow:0 16px 48px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)!important;
+ transition:background .45s cubic-bezier(.22,.61,.36,1),border-color .4s ease,box-shadow .45s ease,transform .4s ease!important;
+}
+.discord-widget:hover,.discord-widget:focus-visible,.discord-widget:focus-within{
+ background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.04) 58%,rgba(111,137,140,.075))!important;
+ border-color:rgba(205,169,148,.3)!important;
+ box-shadow:0 20px 58px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.discord-widget .discord-custom-status,
+.discord-widget .discord-activity-card,
+.discord-widget .discord-devices,
+.discord-widget .widget-detail,
+.discord-widget .discord-extras{
+ max-height:0!important;opacity:0!important;overflow:hidden!important;
+ padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;
+ transition:max-height .42s cubic-bezier(.22,.61,.36,1),opacity .25s ease,padding .3s ease,margin .3s ease!important;
+}
+.discord-widget:hover .discord-custom-status,
+.discord-widget:focus-visible .discord-custom-status,
+.discord-widget:focus-within .discord-custom-status,
+.discord-widget:hover .discord-activity-card,
+.discord-widget:focus-visible .discord-activity-card,
+.discord-widget:focus-within .discord-activity-card,
+.discord-widget:hover .discord-devices,
+.discord-widget:focus-visible .discord-devices,
+.discord-widget:focus-within .discord-devices,
+.discord-widget:hover .widget-detail,
+.discord-widget:focus-visible .widget-detail,
+.discord-widget:focus-within .widget-detail,
+.discord-widget:hover .discord-extras,
+.discord-widget:focus-visible .discord-extras,
+.discord-widget:focus-within .discord-extras{
+ max-height:150px!important;opacity:1!important;overflow:hidden!important;
+ margin-bottom:10px!important;
+}
+.discord-widget .discord-custom-status:not([hidden]),
+.discord-widget .discord-activity-card:not([hidden]){
+ padding:9px 11px!important;
+}
+.discord-widget .discord-devices:not([hidden]){padding:0 0 2px!important}
+.discord-widget .discord-extras:not(:empty){padding:0 0 8px!important}
+.discord-widget .widget-detail{font-size:9px;line-height:1.65;color:#b9aaa0!important}
+.discord-widget .discord-activity-card{min-height:68px}
+.discord-widget .discord-device{background:rgba(255,255,255,.025);border-color:rgba(226,207,190,.1);color:#b9aaa0}
+.discord-widget .discord-custom-status{background:rgba(255,255,255,.025)}
+.discord-widget .discord-activity-art-empty{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025))}
+.discord-widget [hidden]{display:none!important}
+.discord-widget .widget-hint{transition:opacity .25s ease,transform .3s ease}
+.discord-widget:hover .widget-hint,.discord-widget:focus-visible .widget-hint,.discord-widget:focus-within .widget-hint{opacity:.55;transform:translateY(2px)}
+@media(hover:none){
+ .discord-widget .discord-custom-status:not([hidden]),
+ .discord-widget .discord-activity-card:not([hidden]),
+ .discord-widget .discord-devices:not([hidden]),
+ .discord-widget .widget-detail:not(:empty),
+ .discord-widget .discord-extras:not(:empty){
+  max-height:150px!important;opacity:1!important;overflow:visible!important;margin-bottom:9px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .discord-widget,.discord-widget *{transition:none!important}
+}

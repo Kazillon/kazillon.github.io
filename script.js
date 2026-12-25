@@ -70,6 +70,7 @@ function goTo(index){
   setTimeout(()=>{locked=false;document.body.classList.remove("is-transitioning")},850);
 }
 function wheelNavigate(event){
+  if(event.target&&event.target.closest&&event.target.closest(".island-fullscreen,.lyrics-list,.widget,input,textarea,select"))return;
   event.preventDefault();
   if(locked)return;
   wheelTotal+=event.deltaY;
@@ -104,6 +105,7 @@ document.querySelectorAll('a[href^="#"]:not([data-screen])').forEach(link=>link.
 const initial=screens.findIndex(s=>"#"+s.id===location.hash);
 if(initial>0){current=0;goTo(initial)}
 island.addEventListener("pointerleave",()=>{
+ if(island.classList.contains("island-fullscreen"))return;
  island.classList.remove("island-tab-resume");
  const focused=document.activeElement;
  if(focused&&island.contains(focused))focused.blur();
@@ -337,6 +339,7 @@ expandButton.addEventListener("click",()=>{
  const expanded=island.classList.toggle("island-fullscreen");
  document.body.classList.toggle("lyrics-player-open",expanded);
  expandButton.textContent=expanded?"⤢":"⛶";
+ expandButton.setAttribute("aria-expanded",String(expanded));
  expandButton.setAttribute("aria-label",expanded?"Restore compact player":"Enlarge lyrics player");
  expandButton.title=expanded?"Restore player":"Enlarge player";
  if(expanded){
@@ -354,30 +357,18 @@ expandButton.addEventListener("click",()=>{
   });
  }
 });
-async function startMusicOnOpen(){
- if(!audio.src)return;
- try{connectAudioAnalyser();await audio.play()}
- catch(error){
-  trackTime.textContent="Click anywhere to start music";
-  const resumeOnInteraction=async event=>{
-   if(event.target&&event.target.closest&&event.target.closest("#islandPlay"))return;
-   try{
-    connectAudioAnalyser();
-    await audio.play();
-    window.removeEventListener("pointerdown",resumeOnInteraction,true);
-    window.removeEventListener("keydown",resumeOnInteraction,true);
-    window.removeEventListener("touchstart",resumeOnInteraction,true);
-   }catch(error){}
-  };
-  window.addEventListener("pointerdown",resumeOnInteraction,true);
-  window.addEventListener("keydown",resumeOnInteraction,true);
-  window.addEventListener("touchstart",resumeOnInteraction,true);
- }
-}
-startMusicOnOpen();
 audio.addEventListener("error",()=>{trackTime.textContent="Could not load the instrumental. Check the MP3 URL or deployment."});
 
 const weatherCodes={0:["Clear sky","☀"],1:["Mainly clear","🌤"],2:["Partly cloudy","⛅"],3:["Overcast","☁"],45:["Fog","〰"],48:["Rime fog","〰"],51:["Light drizzle","🌦"],53:["Drizzle","🌦"],55:["Heavy drizzle","🌧"],61:["Light rain","🌧"],63:["Rain","🌧"],65:["Heavy rain","🌧"],71:["Light snow","❄"],73:["Snow","❄"],75:["Heavy snow","❄"],80:["Rain showers","🌦"],81:["Rain showers","🌧"],82:["Heavy showers","⛈"],95:["Thunderstorm","⛈"],96:["Thunderstorm","⛈"],99:["Thunderstorm","⛈"]};
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Escape"||!island.classList.contains("island-fullscreen"))return;
+ island.classList.remove("island-fullscreen");
+ document.body.classList.remove("lyrics-player-open");
+ expandButton.textContent="⛶";
+ expandButton.setAttribute("aria-expanded","false");
+ expandButton.setAttribute("aria-label","Enlarge lyrics player");
+ expandButton.title="Enlarge player";
+});
 async function loadWeather(){
  try{
   const response=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.9285&longitude=138.6007&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Australia%2FAdelaide");

@@ -2191,3 +2191,18 @@ body{
 .island:hover .island-idle-icon,.island:focus-within .island-idle-icon{opacity:0!important}
 .island .track-info .track-artist:before{content:none!important;display:none!important}
 .island-lyrics:before{content:none!important;display:none!important}
+
+
+/* Keep the enlarged music player centred when the pointer leaves it. */
+.island.island-fullscreen,
+.island.island-fullscreen:hover,
+.island.island-fullscreen:focus-within,
+.island.island-fullscreen:not(:hover):not(:focus-within){
+ position:fixed!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
+ transform:translate3d(-50%,-50%,0)!important;
+}
+.island.island-fullscreen .island-expanded,
+.island.island-fullscreen:hover .island-expanded,
+.island.island-fullscreen:not(:hover):not(:focus-within) .island-expanded{
+ opacity:1!important;transform:translateY(0)!important;pointer-events:auto!important;
+}

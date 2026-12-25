@@ -1908,3 +1908,11 @@ body{
 
 /* Keep the guns.lol mark white on the dark theme */
 .home-copy .social-button .guns-icon{filter:brightness(0) invert(1)!important;opacity:1!important;}
+
+/* Keep every social mark white on the dark homepage */
+.hero-links .social-button img,
+.hero-links .social-button .github-icon,
+.hero-links .social-button .guns-icon{
+ filter:brightness(0) invert(1)!important;
+ opacity:1!important;
+}

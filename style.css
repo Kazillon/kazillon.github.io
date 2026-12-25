@@ -2126,3 +2126,59 @@ body{
 .discord-collectible-badge:hover{transform:translateY(-2px) scale(1.13);filter:drop-shadow(0 2px 5px rgba(220,190,160,.32))}
 @media(max-width:760px){.discord-collectible-badges{max-width:170px;gap:2px}.discord-collectible-badge{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.discord-collectible-badge{transition:none}}
+
+
+/* Dynamic Island: give the collapsed player a quiet pulse, and the expanded player a little atmosphere. */
+.island{
+ position:relative!important;isolation:isolate;
+ border-color:rgba(226,207,190,.17)!important;
+ background:linear-gradient(145deg,rgba(39,31,27,.96),rgba(23,20,18,.94) 72%)!important;
+ box-shadow:0 14px 44px rgba(0,0,0,.34),inset 0 1px rgba(255,239,225,.075),0 0 28px rgba(189,128,101,.045)!important;
+ transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .4s ease,background .4s ease!important;
+}
+.island:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 50% 0%,rgba(205,169,148,.12),transparent 66%);
+ opacity:.8;transition:opacity .4s ease;
+}
+.island:after{
+ content:"";position:absolute;top:9px;left:50%;width:34px;height:3px;border-radius:8px;
+ transform:translateX(-50%);background:rgba(238,230,220,.09);
+ box-shadow:0 0 12px rgba(205,169,148,.1);pointer-events:none;opacity:.7;
+}
+.island:hover,.island:focus-within{
+ border-color:rgba(205,169,148,.28)!important;
+ box-shadow:0 20px 58px rgba(0,0,0,.38),inset 0 1px rgba(255,239,225,.1),0 0 36px rgba(189,128,101,.075)!important;
+}
+.island-idle-icon{
+ display:flex!important;align-items:center;justify-content:center;gap:2px;
+ opacity:1!important;pointer-events:none!important;
+}
+.island-idle-icon i{
+ display:block!important;width:2px!important;height:var(--bar-height,3px)!important;
+ min-height:3px;border-radius:4px;background:linear-gradient(180deg,#e5b69d,#a96f58)!important;
+ box-shadow:0 0 7px rgba(205,145,116,.22);
+ transform-origin:center;animation:island-idle-breathe 1.15s ease-in-out infinite alternate;
+}
+.island-idle-icon i:nth-child(3n){animation-delay:-.45s}
+.island-idle-icon i:nth-child(4n){animation-delay:-.8s}
+@keyframes island-idle-breathe{from{transform:scaleY(.48);opacity:.52}to{transform:scaleY(1.5);opacity:1}}
+.island.playing .island-idle-icon i{animation-duration:.42s}
+.island .track-info .track-artist{display:flex;align-items:center;gap:6px}
+.island .track-info .track-artist:before{
+ content:"";width:5px;height:5px;border-radius:50%;background:#b77e65;
+ box-shadow:0 0 8px rgba(205,145,116,.55);animation:island-live-pulse 1.8s ease-in-out infinite;
+}
+@keyframes island-live-pulse{0%,100%{opacity:.45;box-shadow:0 0 3px rgba(205,145,116,.2)}50%{opacity:1;box-shadow:0 0 10px rgba(205,145,116,.75)}}
+.island .track-info strong{letter-spacing:.015em}
+.island .audio-controls .track-seek{
+ height:3px!important;border-radius:9px;
+ filter:drop-shadow(0 0 4px rgba(205,145,148,.15));
+}
+.island .island-play{border-color:rgba(226,207,190,.2)!important;background:linear-gradient(145deg,rgba(205,169,148,.17),rgba(255,255,255,.035))!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.15)}
+.island .island-play:hover{background:rgba(205,169,148,.22)!important;box-shadow:0 0 18px rgba(205,145,116,.12)}
+.island-lyrics{position:relative}
+.island-lyrics:before{content:"";display:block;width:100%;height:1px;margin:0 0 13px;background:linear-gradient(90deg,transparent,rgba(226,207,190,.18),transparent)}
+.lyrics-heading{letter-spacing:.2em!important}
+.lyrics-list .lyric-line.active{color:#f0d7c8!important;text-shadow:0 0 18px rgba(205,145,116,.16)}
+@media(prefers-reduced-motion:reduce){.island-idle-icon i,.island .track-info .track-artist:before{animation:none!important}}

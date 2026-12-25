@@ -503,18 +503,23 @@ async function loadDiscord(){
   const details=[];
   if(game&&spotify)details.push("Also playing "+game.name);
   const extras=$("discordExtras");extras.replaceChildren();
+  const profileBadges=$("discordProfileBadges");
+  profileBadges.replaceChildren();
   const flagDefinitions=[
-   [1n,"Discord Staff"],[2n,"Partnered Server Owner"],[4n,"HypeSquad Events"],
-   [8n,"Bug Hunter Level 1"],[64n,"House of Bravery"],[128n,"House of Brilliance"],
-   [256n,"House of Balance"],[512n,"Early Nitro Supporter"],[16384n,"Bug Hunter Level 2"],
-   [65536n,"Verified Bot"],[131072n,"Early Verified Bot Developer"],[262144n,"Certified Moderator"],
-   [4194304n,"Active Developer"],[8388608n,"Quests"],[16777216n,"Orbs"],[33554432n,"Discord Shop"]
+   [1n,"Discord Staff","✦"],[2n,"Partnered Server Owner","◆"],[4n,"HypeSquad Events","⌘"],
+   [8n,"Bug Hunter Level 1","⚑"],[64n,"House of Bravery","▲"],[128n,"House of Brilliance","✧"],
+   [256n,"House of Balance","◈"],[512n,"Early Nitro Supporter","★"],[16384n,"Bug Hunter Level 2","⚒"],
+   [65536n,"Verified Bot","✓"],[131072n,"Early Verified Bot Developer","⌘"],[262144n,"Certified Moderator","⬡"],
+   [4194304n,"Active Developer","⌁"]
   ];
   let flags=0n;
   try{flags=BigInt(user.public_flags??user.flags??0)}catch(error){}
-  flagDefinitions.filter(([flag])=>(flags&flag)!==0n).forEach(([flag,label])=>{
-   const chip=discordNode("span","discord-chip badge-chip",label);chip.title=label;extras.append(chip);
+  flagDefinitions.filter(([flag])=>(flags&flag)!==0n).forEach(([flag,label,symbol])=>{
+   const badge=discordNode("span","discord-profile-badge",symbol);
+   badge.title=label;badge.setAttribute("aria-label",label);badge.setAttribute("role","img");
+   profileBadges.append(badge);
   });
+  profileBadges.hidden=!profileBadges.childElementCount;
   const nameplate=user.collectibles&&user.collectibles.nameplate;
   let nameplateVisual=$("discordNameplateVisual");
   if(nameplate&&nameplate.asset){

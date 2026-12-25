@@ -2118,3 +2118,11 @@ body{
 .discord-name-line{flex-wrap:wrap}
 @media(max-width:760px){.discord-collectible-badge{width:19px;height:19px}}
 @media(prefers-reduced-motion:reduce){.discord-collectible-badge{transition:none}}
+
+
+/* Discord collectible badge collection. Individual icons are visual references recreated from the supplied badge names and collection screenshot. */
+.discord-collectible-badges{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;max-width:210px;flex:none;margin-left:2px}
+.discord-collectible-badge{display:block;width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22));transition:transform .2s ease,filter .2s ease}
+.discord-collectible-badge:hover{transform:translateY(-2px) scale(1.13);filter:drop-shadow(0 2px 5px rgba(220,190,160,.32))}
+@media(max-width:760px){.discord-collectible-badges{max-width:170px;gap:2px}.discord-collectible-badge{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.discord-collectible-badge{transition:none}}

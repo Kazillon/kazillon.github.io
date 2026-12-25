@@ -2331,3 +2331,6 @@ body.lyrics-player-open .stage{filter:blur(2px);transition:filter .35s ease}
 @media(max-width:760px){.contact-links{gap:8px}.contact-links .contact-link{min-height:44px}.progress-dots{gap:11px}.progress-dots button{width:7px;height:7px}.progress-dots button.current{width:22px}}
 @media(hover:hover) and (pointer:fine){.home-copy .social-button,.contact-links .contact-link{transition:transform .28s cubic-bezier(.2,.7,.2,1),background .28s,border-color .28s}.home-copy .social-button:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.progress-dots button,.home-copy .social-button,.contact-links .contact-link{transition:none!important}}
+
+/* Remove the extra top accent on the music island; keep the original waveform clean. */
+.island:after{display:none!important;content:none!important}

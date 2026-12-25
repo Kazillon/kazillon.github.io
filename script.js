@@ -394,103 +394,151 @@ async function loadWeather(){
 }
 function updateClock(){document.getElementById("localTime").textContent=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Adelaide",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}
 loadWeather();updateClock();setInterval(updateClock,15000);setInterval(loadWeather,600000);
-async function loadDiscord(){
- if(!/^\d{17,20}$/.test(DISCORD_USER_ID)){document.getElementById("discordStatus").textContent="INVALID ID";document.getElementById("discordActivity").textContent="Discord ID format is invalid";document.getElementById("discordDetail").textContent="The configured ID must contain 17 to 20 digits.";return}
- try{
-  const response=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_USER_ID);
-  if(!response.ok)throw new Error("Presence unavailable");
-  const payload=await response.json();if(!payload.success)throw new Error("Presence unavailable");
-  const data=payload.data,user=data.discord_user;
-  const statuses={online:"ONLINE",idle:"IDLE",dnd:"DO NOT DISTURB",offline:"OFFLINE"};
-  document.getElementById("discordName").textContent=user.global_name||user.username;
-  document.getElementById("discordAvatar").src=user.avatar?"https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+".png?size=128":"https://cdn.discordapp.com/embed/avatars/0.png";
-  document.getElementById("discordStatus").textContent=statuses[data.discord_status]||"OFFLINE";
-  document.getElementById("discordDot").style.background=data.discord_status==="online"?"#7bce91":data.discord_status==="idle"?"#e6b85c":data.discord_status==="dnd"?"#ed6a6a":"#777";
-  document.getElementById("avatarStatus").style.background=document.getElementById("discordDot").style.background;
-  const activity=data.activities.find(a=>a.type===0);
-  document.getElementById("discordActivity").textContent=activity?"Playing "+activity.name:"Currently not playing anything";
-  const details=[];
-  if(activity){if(activity.details)details.push(activity.details);if(activity.state)details.push(activity.state);if(activity.application_id)details.push("Rich presence activity");}
-  if(data.listening_to_spotify&&data.spotify)details.push("Listening to "+data.spotify.song+" by "+data.spotify.artist);
-  if(data.activities.some(a=>a.name==="Spotify"))details.push("Spotify is active");
-  document.getElementById("discordDetail").textContent=details.length?details.join(" · "):"No additional activity is being shared right now.";
-  const extras=document.getElementById("discordExtras");
-   extras.replaceChildren();
-   const guild=user.primary_guild;
-   const guildTag=document.getElementById("discordGuildTag");
-   if(guildTag){
-     const hasGuildTag=!!(guild&&guild.tag&&guild.identity_enabled!==false);
-     const tagName=hasGuildTag?guild.tag:"TiR";
-     const badgeUrl=hasGuildTag&&guild.identity_guild_id&&guild.badge
-       ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
-       :"https://cdn.discordapp.com/clan-badges/1510208921762140190/7dd546022ee09c29ba2ce9d99a15321c.png";
-     guildTag.querySelector("b").textContent=tagName;
-     guildTag.querySelector("img").src=badgeUrl;
-     guildTag.hidden=false;
-   }
-   const flagDefinitions=[
-     [1n,"Discord Staff","Staff"],
-     [2n,"Partnered Server Owner","Partner"],
-     [4n,"HypeSquad Events","HypeSquad"],
-     [8n,"Bug Hunter Level 1","Bug Hunter I"],
-     [64n,"House of Bravery","Bravery"],
-     [128n,"House of Brilliance","Brilliance"],
-     [256n,"House of Balance","Balance"],
-     [512n,"Early Nitro Supporter","Early Supporter"],
-     [16384n,"Bug Hunter Level 2","Bug Hunter II"],
-     [65536n,"Verified Bot","Verified Bot"],
-     [131072n,"Early Verified Bot Developer","Verified Developer"],
-     [262144n,"Certified Moderator","Certified Moderator"]
-   ];
-   const rawFlags=user.public_flags??user.flags??0;
-   let publicFlags=0n;
-   try{publicFlags=BigInt(rawFlags)}catch(error){}
-   const earned=flagDefinitions.filter(([flag])=>(publicFlags&flag)!==0n);
-   let badges=document.getElementById("discordProfileBadges");
-   if(!badges){
-     badges=document.createElement("span");
-     badges.id="discordProfileBadges";
-     badges.className="discord-profile-badges";
-     guildTag.insertAdjacentElement("afterend",badges);
-   }
-   badges.replaceChildren();
-   earned.forEach(([flag,label,shortLabel])=>{
-     const badge=document.createElement("span");
-     badge.className="discord-profile-badge";
-     badge.textContent=shortLabel;
-     badge.title=label;
-     badge.setAttribute("aria-label",label);
-     badges.append(badge);
-   });
-   badges.hidden=!earned.length;
-   const nameplate=user.collectibles&&user.collectibles.nameplate;
-   let nameplateVisual=document.getElementById("discordNameplateVisual");
-   if(nameplate&&nameplate.asset){
-     if(!nameplateVisual){
-       nameplateVisual=document.createElement("video");
-       nameplateVisual.id="discordNameplateVisual";
-       nameplateVisual.className="discord-nameplate-visual";
-       nameplateVisual.autoplay=true;
-       nameplateVisual.loop=true;
-       nameplateVisual.muted=true;
-       nameplateVisual.playsInline=true;
-       nameplateVisual.setAttribute("aria-hidden","true");
-       document.querySelector(".discord-name-line").prepend(nameplateVisual);
-     }
-     const nameplateUrl="https://cdn.discordapp.com/assets/collectibles/"+nameplate.asset+"/asset.webm";
-     if(nameplateVisual.dataset.asset!==nameplate.asset){
-       nameplateVisual.dataset.asset=nameplate.asset;
-       nameplateVisual.src=nameplateUrl;
-       nameplateVisual.load();
-       nameplateVisual.play().catch(()=>{});
-     }
-     nameplateVisual.hidden=false;
-   }else if(nameplateVisual){
-     nameplateVisual.hidden=true;
-     nameplateVisual.removeAttribute("src");
-   }
-  }catch(error){document.getElementById("discordStatus").textContent="UNAVAILABLE";document.getElementById("discordActivity").textContent="Presence service unavailable";document.getElementById("discordDetail").textContent="ID 1424040585513406555 is configured. Join https://discord.gg/lanyard with this Discord account, then reload. If already joined, the presence API may be temporarily unavailable."}
+function discordNode(tag,className,textValue){
+ const node=document.createElement(tag);
+ if(className)node.className=className;
+ if(textValue!==undefined)node.textContent=textValue;
+ return node;
 }
+function discordAssetUrl(applicationId,asset){
+ if(!asset)return "";
+ if(asset.startsWith("mp:external/"))return "https://media.discordapp.net/external/"+asset.slice(12);
+ if(asset.startsWith("spotify:"))return "https://i.scdn.co/image/"+asset.slice(8);
+ if(/^https?:\\/\\//i.test(asset))return asset;
+ if(!applicationId)return "";
+ return "https://cdn.discordapp.com/app-assets/"+applicationId+"/"+asset+".png?size=128";
+}
+function formatDiscordElapsed(start){
+ if(!start)return "";
+ const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000));
+ return Math.floor(elapsed/60)+":"+String(elapsed%60).padStart(2,"0")+" elapsed";
+}
+async function loadDiscord(){
+ const $=id=>document.getElementById(id);
+ const card=$("discordWidget");
+ try{
+  const response=await fetch("https://api.lanyard.rest/v1/users/"+DISCORD_USER_ID,{cache:"no-store"});
+  if(!response.ok)throw new Error("Presence unavailable");
+  const payload=await response.json();
+  if(!payload.success||!payload.data||!payload.data.discord_user)throw new Error("Presence unavailable");
+  const data=payload.data,user=data.discord_user,activities=Array.isArray(data.activities)?data.activities:[];
+  const status=data.discord_status||"offline";
+  const statusLabels={online:"ONLINE",idle:"IDLE",dnd:"DO NOT DISTURB",offline:"OFFLINE"};
+  const statusColors={online:"#43b581",idle:"#faa61a",dnd:"#f04747",offline:"#747f8d"};
+  $("discordName").textContent=user.global_name||user.username||"Discord user";
+  $("discordActivity").textContent="@"+(user.username||"");
+  $("discordAvatar").src=user.avatar
+   ?"https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+(user.avatar.startsWith("a_")?".gif":".png")+"?size=128"
+   :"https://cdn.discordapp.com/embed/avatars/0.png";
+  $("discordStatus").textContent=statusLabels[status]||"OFFLINE";
+  $("discordDot").style.background=statusColors[status]||statusColors.offline;
+  $("avatarStatus").style.background=statusColors[status]||statusColors.offline;
+  $("discordWidget").classList.toggle("discord-is-offline",status==="offline");
+  const guild=user.primary_guild,guildTag=$("discordGuildTag");
+  if(guildTag){
+   if(guild&&guild.tag&&guild.identity_enabled!==false){
+    guildTag.querySelector("b").textContent=guild.tag;
+    guildTag.querySelector("img").src=guild.identity_guild_id&&guild.badge
+     ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
+     :"https://cdn.discordapp.com/embed/avatars/0.png";
+    guildTag.hidden=false;
+   }else guildTag.hidden=true;
+  }
+  const custom=activities.find(a=>a.type===4);
+  const customNode=$("discordCustomStatus");
+  customNode.replaceChildren();
+  if(custom){
+   if(custom.emoji){
+    const emoji=discordNode("span","discord-custom-emoji",custom.emoji.name||"");
+    if(custom.emoji.id){
+     const image=discordNode("img");
+     image.alt=custom.emoji.name||"";
+     image.src="https://cdn.discordapp.com/emojis/"+custom.emoji.id+"."+(custom.emoji.animated?"gif":"png")+"?size=32";
+     emoji.replaceChildren(image);
+    }
+    customNode.append(emoji);
+   }
+   if(custom.state)customNode.append(discordNode("span","",custom.state));
+   customNode.hidden=!custom.state&&!custom.emoji;
+  }else customNode.hidden=true;
+
+  const spotify=data.listening_to_spotify&&data.spotify?data.spotify:null;
+  const game=activities.find(a=>a.type===0);
+  const activityCard=$("discordActivityCard");
+  activityCard.replaceChildren();
+  let selected=null,kind="";
+  if(spotify){selected=spotify;kind="spotify"}
+  else if(game){selected=game;kind="activity"}
+  if(selected){
+   activityCard.hidden=false;
+   const artwork=discordNode("div","discord-activity-art");
+   let artUrl=kind==="spotify"?selected.album_art_url:discordAssetUrl(selected.application_id,selected.assets&&(selected.assets.large_image||selected.assets.small_image));
+   if(artUrl){
+    const image=discordNode("img");image.src=artUrl;image.alt=kind==="spotify"?"Album artwork":"Activity artwork";image.loading="lazy";artwork.append(image);
+   }else artwork.classList.add("discord-activity-art-empty");
+   const info=discordNode("div","discord-activity-info");
+   info.append(discordNode("span","discord-activity-kicker",kind==="spotify"?"LISTENING TO SPOTIFY":"CURRENT ACTIVITY"));
+   info.append(discordNode("strong","discord-activity-title",kind==="spotify"?selected.song:selected.name||"Activity"));
+   const subtitle=kind==="spotify"?selected.artist:[selected.details,selected.state].filter(Boolean).join(" · ");
+   if(subtitle)info.append(discordNode("span","discord-activity-subtitle",subtitle));
+   if(kind==="spotify"&&selected.album)info.append(discordNode("span","discord-activity-album",selected.album));
+   else if(selected.timestamps&&selected.timestamps.start)info.append(discordNode("span","discord-activity-album",formatDiscordElapsed(selected.timestamps.start)));
+   activityCard.append(artwork,info);
+   if(kind==="spotify"&&selected.timestamps&&selected.timestamps.start&&selected.timestamps.end){
+    const progressWrap=discordNode("div","discord-track-progress");
+    const bar=discordNode("i");
+    const updateProgress=()=>{
+     const duration=selected.timestamps.end-selected.timestamps.start;
+     const percent=Math.max(0,Math.min(100,(Date.now()-selected.timestamps.start)/duration*100));
+     bar.style.width=percent+"%";
+    };
+    updateProgress();progressWrap.append(bar);activityCard.append(progressWrap);
+   }
+  }else activityCard.hidden=true;
+
+  const devices=$("discordDevices");devices.replaceChildren();
+  const deviceNames=[["active_on_discord_desktop","DESKTOP"],["active_on_discord_web","WEB"],["active_on_discord_mobile","MOBILE"],["active_on_discord_embedded","EMBEDDED"],["active_on_discord_vr","VR"]];
+  deviceNames.filter(([key])=>data[key]).forEach(([key,label])=>devices.append(discordNode("span","discord-device",label)));
+  devices.hidden=!devices.childElementCount;
+
+  const details=[];
+  if(game&&spotify)details.push("Also playing "+game.name);
+  const extras=$("discordExtras");extras.replaceChildren();
+  const flagDefinitions=[
+   [1n,"Discord Staff"],[2n,"Partnered Server Owner"],[4n,"HypeSquad Events"],
+   [8n,"Bug Hunter Level 1"],[64n,"House of Bravery"],[128n,"House of Brilliance"],
+   [256n,"House of Balance"],[512n,"Early Nitro Supporter"],[16384n,"Bug Hunter Level 2"],
+   [65536n,"Verified Bot"],[131072n,"Early Verified Bot Developer"],[262144n,"Certified Moderator"],
+   [4194304n,"Active Developer"],[8388608n,"Quests"],[16777216n,"Orbs"],[33554432n,"Discord Shop"]
+  ];
+  let flags=0n;
+  try{flags=BigInt(user.public_flags??user.flags??0)}catch(error){}
+  flagDefinitions.filter(([flag])=>(flags&flag)!==0n).forEach(([flag,label])=>{
+   const chip=discordNode("span","discord-chip badge-chip",label);chip.title=label;extras.append(chip);
+  });
+  const nameplate=user.collectibles&&user.collectibles.nameplate;
+  let nameplateVisual=$("discordNameplateVisual");
+  if(nameplate&&nameplate.asset){
+   if(!nameplateVisual){
+    nameplateVisual=discordNode("video","discord-nameplate-visual");
+    nameplateVisual.id="discordNameplateVisual";nameplateVisual.autoplay=true;nameplateVisual.loop=true;
+    nameplateVisual.muted=true;nameplateVisual.playsInline=true;nameplateVisual.setAttribute("aria-hidden","true");
+    $("discordName").parentElement.prepend(nameplateVisual);
+   }
+   const url="https://cdn.discordapp.com/assets/collectibles/"+nameplate.asset+"/asset.webm";
+   if(nameplateVisual.dataset.asset!==nameplate.asset){nameplateVisual.dataset.asset=nameplate.asset;nameplateVisual.src=url;nameplateVisual.load();nameplateVisual.play().catch(()=>{});}
+   nameplateVisual.hidden=false;
+  }else if(nameplateVisual){nameplateVisual.hidden=true;nameplateVisual.removeAttribute("src");}
+  $("discordDetail").textContent=details.length?details.join(" · "):"";
+  card.dataset.loaded="true";
+ }catch(error){
+  $("discordStatus").textContent="UNAVAILABLE";
+  $("discordActivity").textContent="Could not load live presence";
+  $("discordDetail").textContent="Presence data is temporarily unavailable. Try refreshing in a moment.";
+  $("discordDot").style.background="#747f8d";$("avatarStatus").style.background="#747f8d";
+ }
+}
+
 loadDiscord();setInterval(loadDiscord,30000);
 const particleCanvas=document.getElementById("particleField");
 if(particleCanvas){

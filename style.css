@@ -1579,3 +1579,53 @@ body{
  .about-copy h2{font-size:clamp(54px,6vw,80px)!important}
  .widget{padding:14px 3px!important}
 }
+
+
+/* Bring the editorial layout together and use the available canvas more deliberately. */
+.screen{padding-left:9vw!important;padding-right:9vw!important}
+.home-content{
+ width:min(1120px,100%)!important;
+ margin-top:0!important;
+}
+.home-content:before{display:none!important}
+.home-content .home-overline{
+ display:flex;justify-content:space-between;align-items:center;
+ width:min(920px,100%);margin:0 0 34px;
+ color:#a18f83;font:500 9px/1.5 var(--sans);letter-spacing:.19em;
+}
+.home-content h1{
+ font-size:clamp(100px,16vw,198px)!important;
+ margin:0 0 22px!important;
+}
+.home-intro{
+ max-width:440px;margin:0 0 30px!important;
+ color:#b7a89e;font:400 13px/1.8 var(--sans);
+ letter-spacing:.005em;
+}
+.home-content:after{
+ width:min(920px,100%)!important;margin:34px 0 0!important;
+}
+.hero-links{gap:10px!important}
+.hero-links a.social-button{width:39px!important;height:39px!important}
+.home-bottom{left:9vw!important;right:9vw!important}
+.about-layout{
+ width:min(1180px,100%)!important;
+ grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;
+ gap:clamp(36px,6vw,90px)!important;
+}
+.about-copy{max-width:560px!important}
+.about-copy h2{font-size:clamp(72px,8vw,116px)!important}
+.widgets{max-width:500px;width:100%}
+.widget{padding:25px 8px!important}
+.screen-footer{left:9vw!important;right:9vw!important}
+@media(max-width:760px){
+ .screen{padding-left:26px!important;padding-right:26px!important}
+ .home-content .home-overline{font-size:7px;letter-spacing:.13em;margin-bottom:25px}
+ .home-content h1{font-size:clamp(74px,18vw,120px)!important}
+ .home-intro{font-size:12px;max-width:310px}
+ .home-content:after{margin-top:25px!important}
+ .home-bottom,.screen-footer{left:26px!important;right:26px!important}
+ .about-layout{gap:22px!important}
+ .about-copy h2{font-size:clamp(62px,14vw,86px)!important}
+ .widget{padding:15px 4px!important}
+}

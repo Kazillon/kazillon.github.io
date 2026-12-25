@@ -1905,3 +1905,6 @@ body{
 .progress-dots i{background:rgba(238,230,220,.22)!important}.progress-dots i.current{background:#bd8065!important}
 .cursor-glow .glow-core,.cursor-glow .glow-trail{background:rgba(205,169,148,.2)!important;box-shadow:0 0 20px rgba(205,169,148,.2)!important}
 @media(max-width:760px){#home{background:transparent!important}}
+
+/* Keep the guns.lol mark white on the dark theme */
+.home-copy .social-button .guns-icon{filter:brightness(0) invert(1)!important;opacity:1!important;}

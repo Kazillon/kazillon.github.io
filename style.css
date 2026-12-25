@@ -1011,3 +1011,55 @@ button,a{-webkit-tap-highlight-color:transparent}
   transform:none!important;
  }
 }
+
+
+/* Typography refinement: clearer hierarchy with a restrained display face. */
+.home-content h1,.about-copy h2,.contact-content h2{
+ font-family:"Space Grotesk",var(--sans);
+ text-wrap:balance;
+}
+.home-content h1{letter-spacing:-.078em;line-height:.94;font-weight:700}
+.about-copy h2,.contact-content h2{letter-spacing:-.065em;line-height:1.01;font-weight:650}
+.section-kicker,.widget-label,.widget-hint,.home-bottom,.screen-footer{font-family:var(--sans);font-weight:600}
+.about-copy p,.contact-content p{font-size:13px;line-height:1.85;letter-spacing:-.012em}
+.hero-links a,.contact-link{font-size:11px;font-weight:600;letter-spacing:.015em}
+
+/* More deliberate feedback for pointer, keyboard and touch interactions. */
+.hero-links a.social-button{
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+.hero-links a.social-button:hover{
+ transform:translateY(-3px) scale(1.045);
+ box-shadow:0 10px 26px rgba(255,136,77,.14),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.hero-links a.social-button:active,.contact-link:active,.island-audio button:active,.island-expand:active{transform:scale(.96)}
+.widget{
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,background .32s ease,box-shadow .32s ease!important;
+}
+.widget:hover,.widget:focus-visible,.widget:focus-within{
+ transform:translateY(-3px);
+ border-color:rgba(255,166,119,.28);
+ box-shadow:0 14px 36px rgba(0,0,0,.16),0 0 24px rgba(255,136,77,.045);
+}
+.contact-link{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+}
+.contact-link span{display:inline-block;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.contact-link:hover span{transform:translate(3px,-2px)}
+a:focus-visible,button:focus-visible,input:focus-visible,.widget:focus-visible{
+ outline:2px solid rgba(255,166,119,.85);
+ outline-offset:4px;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+@media(hover:none),(pointer:coarse){
+ .widget:hover{transform:none;box-shadow:none}
+ .hero-links a.social-button:active,.contact-link:active,.island-audio button:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+ .widget,.hero-links a.social-button,.contact-link,.contact-link span{transition:none!important}
+ .widget:hover,.widget:focus-visible,.widget:focus-within,.hero-links a.social-button:hover{transform:none!important}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Kazillon",
+  "short_name": "Kazillon",
+  "description": "Personal website of Kazillon.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171412",
+  "theme_color": "#171412",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

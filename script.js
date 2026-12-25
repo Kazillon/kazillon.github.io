@@ -79,15 +79,25 @@ function wheelNavigate(event){
 }
 window.addEventListener("wheel",wheelNavigate,{passive:false});
 window.addEventListener("keydown",event=>{
-  if(["ArrowDown","PageDown"," "].includes(event.key)){event.preventDefault();goTo(current+1)}
+  const target=event.target;
+  const tag=target&&target.tagName?target.tagName.toLowerCase():"";
+  if(["a","button","input","textarea","select"].includes(tag)||target.isContentEditable)return;
+  if(["ArrowDown","PageDown"].includes(event.key)){event.preventDefault();goTo(current+1)}
   if(["ArrowUp","PageUp"].includes(event.key)){event.preventDefault();goTo(current-1)}
   if(event.key==="Home"){event.preventDefault();goTo(0)}
   if(event.key==="End"){event.preventDefault();goTo(screens.length-1)}
 });
-window.addEventListener("touchstart",event=>touchStart=event.changedTouches[0].clientY,{passive:true});
+let touchStartTarget=null;
+window.addEventListener("touchstart",event=>{
+  touchStart=event.changedTouches[0].clientY;
+  touchStartTarget=event.target;
+},{passive:true});
 window.addEventListener("touchend",event=>{
+  const target=touchStartTarget;
+  if(target&&target.closest&&(target.closest(".island")||target.closest(".widget")||target.closest("a")||target.closest("button")))return;
   const delta=touchStart-event.changedTouches[0].clientY;
   if(Math.abs(delta)>55)goTo(current+(delta>0?1:-1));
+  touchStartTarget=null;
 },{passive:true});
 navLinks.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();goTo(Number(link.dataset.screen))}));
 document.querySelectorAll('a[href^="#"]:not([data-screen])').forEach(link=>link.addEventListener("click",event=>{const index=screens.findIndex(s=>"#"+s.id===link.getAttribute("href"));if(index>=0){event.preventDefault();goTo(index)}}));

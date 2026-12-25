@@ -71,6 +71,7 @@ function goTo(index){
 }
 function wheelNavigate(event){
   if(event.target&&event.target.closest&&event.target.closest(".island-fullscreen,.lyrics-list,.widget,input,textarea,select"))return;
+  if(window.matchMedia("(max-width:760px)").matches&&event.target&&event.target.closest&&event.target.closest(".screen"))return;
   event.preventDefault();
   if(locked)return;
   wheelTotal+=event.deltaY;
@@ -97,6 +98,12 @@ window.addEventListener("touchend",event=>{
   const target=touchStartTarget;
   if(target&&target.closest&&(target.closest(".island")||target.closest(".widget")||target.closest("a")||target.closest("button")))return;
   const delta=touchStart-event.changedTouches[0].clientY;
+  const scrollScreen=target&&target.closest?target.closest(".screen"):null;
+  if(scrollScreen&&scrollScreen.scrollHeight>scrollScreen.clientHeight){
+   const atTop=scrollScreen.scrollTop<=1;
+   const atBottom=scrollScreen.scrollTop+scrollScreen.clientHeight>=scrollScreen.scrollHeight-2;
+   if((delta>0&&!atBottom)||(delta<0&&!atTop)){touchStartTarget=null;return;}
+  }
   if(Math.abs(delta)>55)goTo(current+(delta>0?1:-1));
   touchStartTarget=null;
 },{passive:true});

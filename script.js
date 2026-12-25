@@ -404,7 +404,7 @@ function discordAssetUrl(applicationId,asset){
  if(!asset)return "";
  if(asset.startsWith("mp:external/"))return "https://media.discordapp.net/external/"+asset.slice(12);
  if(asset.startsWith("spotify:"))return "https://i.scdn.co/image/"+asset.slice(8);
- if(/^https?:\\/\\//i.test(asset))return asset;
+ if(/^https?:\/\//i.test(asset))return asset;
  if(!applicationId)return "";
  return "https://cdn.discordapp.com/app-assets/"+applicationId+"/"+asset+".png?size=128";
 }

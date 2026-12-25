@@ -1088,3 +1088,16 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Floating decorative symbols have been removed from the stage. */
 .symbol-field{display:none!important}
+
+
+/* Simple, consistent SVG controls for playback and volume. */
+.island-play svg{width:15px;height:15px;display:block;fill:currentColor}
+.island-play .pause-icon{display:none}
+.island.playing .island-play .play-icon{display:none}
+.island.playing .island-play .pause-icon{display:block}
+.mute-toggle svg{width:17px;height:17px;display:block;overflow:visible}
+.mute-toggle svg path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mute-toggle .speaker-body{fill:currentColor;stroke:none}
+.mute-toggle .mute-slash{display:none}
+.mute-toggle.is-muted .volume-waves{display:none}
+.mute-toggle.is-muted .mute-slash{display:block}

@@ -2109,3 +2109,12 @@ body{
 .discord-widget:hover .widget-hint,
 .discord-widget:focus-visible .widget-hint,
 .discord-widget:focus-within .widget-hint{opacity:.52!important}
+
+
+/* Personal Discord collectible shown from the supplied Nitro badge reference. */
+.discord-collectible-badges{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:1px}
+.discord-collectible-badge{display:block;width:21px;height:21px;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(224,133,18,.22));transition:transform .22s ease,filter .22s ease}
+.discord-collectible-badge:hover{transform:translateY(-1px) scale(1.1);filter:drop-shadow(0 2px 6px rgba(255,174,35,.42))}
+.discord-name-line{flex-wrap:wrap}
+@media(max-width:760px){.discord-collectible-badge{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.discord-collectible-badge{transition:none}}

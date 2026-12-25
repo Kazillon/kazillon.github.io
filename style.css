@@ -1259,3 +1259,54 @@ button,a{-webkit-tap-highlight-color:transparent}
 .volume-control:focus-within .track-volume{
  clip-path:none!important;
 }
+
+
+/* Reveal the volume range by scaling the complete control, never clipping its thumb. */
+.volume-control .volume-range-clip{
+ position:absolute!important;
+ z-index:1!important;
+ top:50%!important;
+ right:39px!important;
+ width:78px!important;
+ height:18px!important;
+ display:block!important;
+ overflow:visible!important;
+ opacity:1!important;
+ clip-path:none!important;
+ transform:translateY(-50%)!important;
+ pointer-events:none!important;
+}
+.volume-control .track-volume{
+ position:absolute!important;
+ top:50%!important;
+ right:0!important;
+ width:78px!important;
+ min-width:78px!important;
+ height:18px!important;
+ margin:0!important;
+ padding:0!important;
+ opacity:0!important;
+ pointer-events:none!important;
+ clip-path:none!important;
+ transform:translateY(-50%) scaleX(0)!important;
+ transform-origin:right center!important;
+ transition:transform .32s cubic-bezier(.22,.75,.25,1),opacity .18s ease!important;
+}
+.volume-control:hover .track-volume,
+.volume-control:focus-within .track-volume{
+ opacity:1!important;
+ pointer-events:auto!important;
+ clip-path:none!important;
+ transform:translateY(-50%) scaleX(1)!important;
+}
+.island.island-fullscreen .volume-control .volume-range-clip{right:41px!important;width:84px!important}
+.island.island-fullscreen .volume-control .track-volume{width:84px!important;min-width:84px!important}
+@media(max-width:760px){
+ .volume-control .volume-range-clip{right:34px!important;width:66px!important}
+ .volume-control .track-volume{width:66px!important;min-width:66px!important}
+ .island.island-fullscreen .volume-control .volume-range-clip{right:36px!important;width:72px!important}
+ .island.island-fullscreen .volume-control .track-volume{width:72px!important;min-width:72px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .volume-control .track-volume{transition:none!important}
+}

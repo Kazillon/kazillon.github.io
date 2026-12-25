@@ -870,10 +870,9 @@ body.intro-active{overflow:hidden!important}
 }
 
 
-/* Preserve the native pointer; the glow is only an optional accent. */
+/* Hide the operating-system pointer everywhere; use the portfolio glow instead. */
 @media(hover:hover) and (pointer:fine){
- html,body,body *{cursor:auto}
- a,button,input[type="range"]{cursor:pointer}
+ html,body,body *{cursor:none!important}
  .cursor-glow{z-index:100010!important;pointer-events:none!important}
  .cursor-glow .glow-core{
   width:9px!important;height:9px!important;

@@ -1958,3 +1958,34 @@ body{
 @media(prefers-reduced-motion:reduce){
  #particleField,#shootingStars{display:none!important}
 }
+
+/* Discord presence: show the useful profile and activity information without a hover hunt. */
+.discord-widget{padding:18px!important}
+.discord-widget .discord-main{margin:17px 0 11px!important;gap:13px}
+.discord-widget .avatar-wrap{width:48px;height:48px}
+.discord-widget .discord-name{gap:5px}
+.discord-widget .discord-name strong{font-size:14px;letter-spacing:-.025em}
+.discord-widget #discordActivity{font-size:10px;color:#a99a8d}
+.discord-widget .status-pill{display:inline-flex;align-items:center;gap:6px}
+.discord-widget .status-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;box-shadow:0 0 9px currentColor}
+.discord-custom-status{display:flex;align-items:center;gap:7px;margin:0 0 12px;padding:9px 11px;border:1px solid rgba(226,207,190,.12);border-radius:9px;background:rgba(255,255,255,.025);font-size:10px;color:#e5d9cf;line-height:1.45}
+.discord-custom-status[hidden],.discord-activity-card[hidden],.discord-devices[hidden]{display:none}
+.discord-custom-emoji{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.discord-custom-emoji img{width:16px;height:16px;object-fit:contain}
+.discord-activity-card{position:relative;display:flex;align-items:center;gap:11px;min-height:67px;margin:0 0 11px;padding:10px;border:1px solid rgba(226,207,190,.13);border-radius:11px;background:rgba(255,255,255,.035);overflow:hidden}
+.discord-activity-art{width:48px;height:48px;flex:none;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.055)}
+.discord-activity-art img{width:100%;height:100%;object-fit:cover}
+.discord-activity-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.discord-activity-kicker{font-size:7px;letter-spacing:.15em;color:#a99a8d}
+.discord-activity-title{font-size:11px;line-height:1.3;color:#eee6dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.discord-activity-subtitle,.discord-activity-album{font-size:9px;line-height:1.35;color:#b9aaa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.discord-track-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07)}
+.discord-track-progress i{display:block;height:100%;background:#b98b72;transition:width .8s linear}
+.discord-devices{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.discord-device{padding:4px 6px;border:1px solid rgba(226,207,190,.12);border-radius:5px;color:#a99a8d;font-size:7px;letter-spacing:.1em}
+.discord-extras{max-height:none!important;overflow:visible!important;opacity:1!important;padding:0!important}
+.discord-widget .widget-detail{max-height:none!important;opacity:1!important;padding:0 0 7px!important}
+.discord-widget .widget-detail:empty{display:none}
+.discord-widget .widget-hint{margin-top:5px}
+.discord-widget .discord-profile-badge{border-color:rgba(226,207,190,.16);background:rgba(255,255,255,.045);color:#cfc2b7}
+@media(max-width:760px){.discord-widget{padding:15px!important}.discord-widget .avatar-wrap{width:43px;height:43px}.discord-activity-art{width:43px;height:43px}}

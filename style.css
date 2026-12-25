@@ -1916,3 +1916,7 @@ body{
  filter:brightness(0) invert(1)!important;
  opacity:1!important;
 }
+
+.home-photo-link{display:block;color:inherit;text-decoration:none;min-width:0}
+.home-photo-link:focus-visible{outline:1px solid rgba(205,169,148,.7);outline-offset:5px}
+.home-photo-link .home-photograph{cursor:pointer}

@@ -302,10 +302,6 @@ seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.dur
 const volume=document.getElementById("volume");
 const muteToggle=document.getElementById("muteToggle");
 const volumeControl=document.querySelector(".volume-control");
-volumeControl.addEventListener("pointerleave",()=>{
- const focused=document.activeElement;
- if(focused&&volumeControl.contains(focused))focused.blur();
-});
 let lastAudibleVolume=.35;
 function syncMuteButton(){
  const muted=audio.muted||audio.volume===0;

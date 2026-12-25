@@ -436,13 +436,12 @@ async function loadDiscord(){
   $("discordWidget").classList.toggle("discord-is-offline",status==="offline");
   const guild=user.primary_guild,guildTag=$("discordGuildTag");
   if(guildTag){
-   if(guild&&guild.tag&&guild.identity_enabled!==false){
-    guildTag.querySelector("b").textContent=guild.tag;
-    guildTag.querySelector("img").src=guild.identity_guild_id&&guild.badge
-     ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
-     :"https://cdn.discordapp.com/embed/avatars/0.png";
-    guildTag.hidden=false;
-   }else guildTag.hidden=true;
+   const hasGuildTag=!!(guild&&guild.tag&&guild.identity_enabled!==false);
+   guildTag.querySelector("b").textContent=hasGuildTag?guild.tag:"TiR";
+   guildTag.querySelector("img").src=hasGuildTag&&guild.identity_guild_id&&guild.badge
+    ?"https://cdn.discordapp.com/clan-badges/"+guild.identity_guild_id+"/"+guild.badge+".png"
+    :"https://cdn.discordapp.com/clan-badges/1510208921762140190/7dd546022ee09c29ba2ce9d99a15321c.png";
+   guildTag.hidden=false;
   }
   const custom=activities.find(a=>a.type===4);
   const customNode=$("discordCustomStatus");

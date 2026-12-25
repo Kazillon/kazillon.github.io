@@ -1745,3 +1745,109 @@ body{
 @media(prefers-reduced-motion:reduce){
  .home-photograph img{transition:none!important}
 }
+
+
+/* Adelaide photograph identity */
+:root{
+ --bg:#d8d4c8;--text:#26343b;--muted:#68777a;--orange:#9b8264;--orange2:#b39a79;
+ --glass:rgba(240,237,226,.88);--line:rgba(39,55,61,.18);
+}
+html,body{background:#d8d4c8!important;color:#26343b!important}
+body{
+ background:
+  radial-gradient(ellipse at 16% 8%,rgba(111,153,174,.18),transparent 42%),
+  radial-gradient(ellipse at 86% 84%,rgba(155,142,111,.16),transparent 48%),
+  #d8d4c8!important;
+}
+.grain{opacity:.025!important;mix-blend-mode:multiply!important}
+#particleField,#shootingStars,.ambient{display:none!important}
+.screen{color:#26343b!important}
+#home{padding:112px 9vw 76px!important}
+.home-editorial{
+ width:min(1280px,100%)!important;
+ grid-template-columns:minmax(0,1fr) minmax(340px,1.05fr)!important;
+ gap:clamp(38px,7vw,110px)!important;
+ min-height:min(690px,78vh)!important;
+}
+.home-copy{padding:18px 0!important}
+.home-overline,.section-kicker,.widget-label,.widget-hint,.home-bottom,.screen-footer{
+ color:#657579!important;
+}
+.home-overline{letter-spacing:.14em!important;font-size:8px!important}
+.home-copy h1{color:#24343d!important;font-size:clamp(82px,10.8vw,148px)!important}
+.home-copy h1 span,.contact-content h2 span{color:#9a8060!important}
+.home-intro{
+ color:#45575d!important;
+ font:400 clamp(17px,1.7vw,22px)/1.55 "Instrument Serif",Georgia,serif!important;
+ font-style:normal!important;max-width:330px!important;
+}
+.home-photograph{
+ height:min(620px,70vh)!important;background:#9aadb2!important;
+ box-shadow:0 22px 55px rgba(40,49,47,.13)!important;
+}
+.home-photograph:before{
+ background:linear-gradient(180deg,rgba(28,41,45,.02) 45%,rgba(28,41,45,.28) 100%)!important;
+}
+.home-photograph:after{border-color:rgba(246,240,224,.42)!important}
+.home-photograph img{
+ filter:brightness(.94) saturate(.82) contrast(.98)!important;
+ transform:scale(1.005)!important;object-position:center 48%!important;
+}
+.home-photograph:hover img{filter:brightness(1) saturate(.9)!important;transform:scale(1.025)!important}
+.home-photograph figcaption{color:rgba(250,246,234,.9)!important}
+.home-copy .social-button{
+ border-color:rgba(38,52,59,.24)!important;
+ background:rgba(240,237,226,.38)!important;
+}
+.home-copy .social-button img{filter:brightness(.2)!important;opacity:.75!important}
+.home-copy .social-button:hover{background:rgba(240,237,226,.8)!important;border-color:#7d8f91!important}
+.home-bottom{color:#657579!important}
+.home-bottom i{background:#8f7b60!important}
+#about{color:#26343b!important}
+.about-copy h2,.contact-content h2{color:#26343b!important}
+.about-copy h2 em{color:#8d8069!important}
+.about-copy p{color:#536469!important}
+.about-copy .section-kicker:before,.contact-content .section-kicker:before{background:#8f7b60!important}
+.widgets{border-color:rgba(38,52,59,.18)!important}
+.widget{
+ color:#26343b!important;border-color:rgba(38,52,59,.16)!important;
+ background:rgba(240,237,226,.22)!important;
+}
+.widget:hover,.widget:focus-visible,.widget:focus-within{background:rgba(240,237,226,.5)!important;border-color:rgba(88,111,115,.4)!important}
+.widget-label,.widget-hint{color:#64777a!important}
+.status-pill,.weather-place,.weather-stats,.location-line,.location-line span{color:#647477!important}
+.location-line strong,.discord-name strong,.weather-main strong{color:#26343b!important}
+.discord-name span,.weather-main span{color:#56686c!important}
+.status-pill i,.avatar-wrap i{border-color:#d8d4c8!important}
+.contact-link{
+ color:#354c55!important;border-color:rgba(74,102,111,.38)!important;
+ background:rgba(240,237,226,.35)!important;
+}
+.contact-link:hover{background:rgba(240,237,226,.7)!important}
+.island{
+ color:#26343b!important;background:rgba(234,233,222,.94)!important;
+ border-color:rgba(44,65,72,.2)!important;
+ box-shadow:0 12px 36px rgba(35,47,48,.13)!important;
+ backdrop-filter:blur(24px)!important;
+}
+.island:hover,.island:focus-within{background:rgba(242,240,230,.98)!important}
+.track-artist,.track-info strong,.track-info span{color:#26343b!important}
+.island-lyrics,.lyrics-list,.lyrics-heading{color:#46595e!important}
+.intro-screen{
+ background:radial-gradient(ellipse at 50% 46%,rgba(112,151,166,.18),transparent 48%),#d8d4c8!important;
+}
+.intro-wordmark{color:#26343b!important}
+.intro-wordmark span{color:#9a8060!important}
+.intro-hold{color:#657579!important}
+.intro-hold:hover{color:#26343b!important}
+.screen-progress .progress-count{color:#657579!important}
+.progress-dots i{background:rgba(38,52,59,.22)!important}
+.progress-dots i.current{background:#9a8060!important}
+.cursor-glow .glow-core,.cursor-glow .glow-trail{background:rgba(90,125,139,.2)!important;box-shadow:0 0 20px rgba(90,125,139,.22)!important}
+@media(max-width:760px){
+ #home{padding:100px 25px 70px!important}
+ .home-editorial{grid-template-columns:1fr!important;gap:25px!important;min-height:0!important}
+ .home-copy{padding:8px 0 0!important}
+ .home-photograph{height:clamp(205px,31vh,285px)!important;max-height:285px!important}
+ .home-copy h1{font-size:clamp(76px,18vw,112px)!important}
+}

@@ -1084,3 +1084,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-links a.social-button,.contact-link,.widget{
  transition:transform .2s ease,border-color .2s ease,background .25s ease,box-shadow .2s ease!important;
 }
+
+
+/* Floating decorative symbols have been removed from the stage. */
+.symbol-field{display:none!important}

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=volume-reveal-20261225">
-<script src="script.js?v=volume-reveal-20261225" defer></script>
+<link rel="stylesheet" href="style.css?v=volume-thumb-fix-20261225">
+<script src="script.js?v=volume-thumb-fix-20261225" defer></script>
 </head>
 <body class="intro-active">
 <div class="intro-screen" id="introScreen" role="group" aria-label="Enter the portfolio">
@@ -39,7 +39,7 @@
               <button id="muteToggle" class="mute-toggle" type="button" aria-label="Mute volume" title="Mute">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker-body" d="M3.5 9v6h4l5 4V5l-5 4z"/><path class="volume-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute-slash" d="m16 9 5 6m0-6-5 6"/></svg>
 </button>
-              <input id="volume" class="track-volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".35">
+              <span class="volume-range-clip"><input id="volume" class="track-volume" aria-label="Volume" type="range" min="0" max="1" step=".01" value=".35"></span>
             </div>
           </div>
         </div>

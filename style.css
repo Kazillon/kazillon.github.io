@@ -1254,3 +1254,8 @@ button,a{-webkit-tap-highlight-color:transparent}
  .island.island-fullscreen .volume-control .volume-range-clip{right:36px;width:72px}
  .island.island-fullscreen .volume-control .track-volume{width:72px!important;min-width:72px!important}
 }
+
+.volume-control:hover .track-volume,
+.volume-control:focus-within .track-volume{
+ clip-path:none!important;
+}

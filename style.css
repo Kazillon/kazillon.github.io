@@ -2082,3 +2082,30 @@ body{
  .discord-name-line{gap:5px;flex-wrap:wrap}
  .discord-profile-badge{width:15px;height:15px}
 }
+
+
+/* Final Discord card surface: fully clear at rest, matching the weather hover wash. */
+.discord-widget{
+ background:transparent!important;
+ background-image:none!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ transform:none!important;
+}
+.discord-widget:hover,
+.discord-widget:focus-visible,
+.discord-widget:focus-within{
+ background:linear-gradient(112deg,rgba(190,132,105,.105) 0%,rgba(226,207,190,.035) 54%,rgba(111,137,140,.045) 100%)!important;
+ background-color:transparent!important;
+ border-color:rgba(205,169,148,.3)!important;
+ box-shadow:inset 0 1px rgba(238,230,220,.035)!important;
+ backdrop-filter:blur(18px)!important;
+ -webkit-backdrop-filter:blur(18px)!important;
+ transform:none!important;
+}
+.discord-widget .widget-hint{transition:opacity .3s ease,color .3s ease!important}
+.discord-widget:hover .widget-hint,
+.discord-widget:focus-visible .widget-hint,
+.discord-widget:focus-within .widget-hint{opacity:.52!important}

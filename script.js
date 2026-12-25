@@ -220,8 +220,8 @@ function toggleAudio(){
  else audio.pause();
 }
 playButton.addEventListener("click",toggleAudio);
-audio.addEventListener("play",()=>{island.classList.add("playing");playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause music");syncMuteButton();try{connectAudioAnalyser();startWave()}catch(error){}});
-audio.addEventListener("pause",()=>{island.classList.remove("playing");playButton.textContent="▶";playButton.setAttribute("aria-label","Play music");stopWave()});
+audio.addEventListener("play",()=>{island.classList.add("playing");playButton.setAttribute("aria-label","Pause music");syncMuteButton();try{connectAudioAnalyser();startWave()}catch(error){}});
+audio.addEventListener("pause",()=>{island.classList.remove("playing");playButton.setAttribute("aria-label","Play music");stopWave()});
 function formatTime(value){
  if(!Number.isFinite(value))return "0:00";
  const minutes=Math.floor(value/60),seconds=Math.floor(value%60);
@@ -309,7 +309,7 @@ volumeControl.addEventListener("pointerleave",()=>{
 let lastAudibleVolume=.35;
 function syncMuteButton(){
  const muted=audio.muted||audio.volume===0;
- muteToggle.textContent=muted?"◖×":"◖))";
+ muteToggle.classList.toggle("is-muted",muted);
  muteToggle.setAttribute("aria-label",muted?"Unmute volume":"Mute volume");
  muteToggle.title=muted?"Unmute":"Mute";
  volume.value=String(audio.muted?0:audio.volume);

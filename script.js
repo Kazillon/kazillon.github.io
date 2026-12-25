@@ -25,7 +25,9 @@ const AUDIO_TITLE="Fine, Great";
 const LYRICS_URL="Modern%20Baseball%20-%20Fine%2C%20Great.lrc";
 const screens=[...document.querySelectorAll(".screen")];
 const navLinks=[...document.querySelectorAll("[data-screen]")];
-const progress=[...document.querySelectorAll(".progress-dots i")];
+const progress=[...document.querySelectorAll(".progress-dots button")];
+const pageButtons=[...document.querySelectorAll("[data-go-screen]")];
+pageButtons.forEach(button=>button.addEventListener("click",()=>goTo(Number(button.dataset.goScreen))));
 const progressCount=document.getElementById("progressCount");
 const stage=document.getElementById("stage");
 const audio=document.getElementById("audio");
@@ -64,13 +66,13 @@ function goTo(index){
   locked=true;current=next;document.body.classList.add("is-transitioning");
   screens.forEach((screen,i)=>screen.classList.toggle("active",i===current));
   navLinks.forEach(link=>link.classList.toggle("active",Number(link.dataset.screen)===current));
-  progress.forEach((dot,i)=>dot.classList.toggle("current",i===current));
+  progress.forEach((dot,i)=>{dot.classList.toggle("current",i===current);if(i===current)dot.setAttribute("aria-current","page");else dot.removeAttribute("aria-current")});
   if(progressCount)progressCount.textContent=String(current+1).padStart(2,"0");
   history.replaceState(null,"","#"+screens[current].id);
   setTimeout(()=>{locked=false;document.body.classList.remove("is-transitioning")},850);
 }
 function wheelNavigate(event){
-  if(event.target&&event.target.closest&&event.target.closest(".island-fullscreen,.lyrics-list,.widget,input,textarea,select"))return;
+  if(event.target&&event.target.closest&&event.target.closest(".island-fullscreen,.lyrics-list,.widget,input,textarea,select,.progress-dots"))return;
   if(window.matchMedia("(max-width:760px)").matches&&event.target&&event.target.closest&&event.target.closest(".screen"))return;
   event.preventDefault();
   if(locked)return;
@@ -367,15 +369,8 @@ expandButton.addEventListener("click",()=>{
 audio.addEventListener("error",()=>{trackTime.textContent="Could not load the instrumental. Check the MP3 URL or deployment."});
 
 const weatherCodes={0:["Clear sky","☀"],1:["Mainly clear","🌤"],2:["Partly cloudy","⛅"],3:["Overcast","☁"],45:["Fog","〰"],48:["Rime fog","〰"],51:["Light drizzle","🌦"],53:["Drizzle","🌦"],55:["Heavy drizzle","🌧"],61:["Light rain","🌧"],63:["Rain","🌧"],65:["Heavy rain","🌧"],71:["Light snow","❄"],73:["Snow","❄"],75:["Heavy snow","❄"],80:["Rain showers","🌦"],81:["Rain showers","🌧"],82:["Heavy showers","⛈"],95:["Thunderstorm","⛈"],96:["Thunderstorm","⛈"],99:["Thunderstorm","⛈"]};
-document.addEventListener("keydown",event=>{
- if(event.key!=="Escape"||!island.classList.contains("island-fullscreen"))return;
- island.classList.remove("island-fullscreen");
- document.body.classList.remove("lyrics-player-open");
- expandButton.textContent="⛶";
- expandButton.setAttribute("aria-expanded","false");
- expandButton.setAttribute("aria-label","Enlarge lyrics player");
- expandButton.title="Enlarge player";
-});
+function closeFullscreenPlayer(){if(!island.classList.contains("island-fullscreen"))return;island.classList.remove("island-fullscreen");document.body.classList.remove("lyrics-player-open");expandButton.textContent="⛶";expandButton.setAttribute("aria-expanded","false");expandButton.setAttribute("aria-label","Enlarge lyrics player");expandButton.title="Enlarge player"}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeFullscreenPlayer()});
 async function loadWeather(){
  try{
   const response=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.9285&longitude=138.6007&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Australia%2FAdelaide");
@@ -391,7 +386,14 @@ async function loadWeather(){
  }catch(error){document.getElementById("weatherSummary").textContent="Conditions unavailable"}
 }
 function updateClock(){document.getElementById("localTime").textContent=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Adelaide",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())}
-loadWeather();updateClock();setInterval(updateClock,15000);setInterval(loadWeather,600000);
+const heroImage=document.querySelector(".home-photograph img");
+if(heroImage)heroImage.addEventListener("error",()=>heroImage.closest(".home-photograph")?.classList.add("image-unavailable"),{once:true});
+loadWeather();updateClock();
+let clockTimer=0,weatherTimer=0,discordTimer=0;
+function resumeLiveWidgets(){if(document.hidden)return;if(!clockTimer)clockTimer=setInterval(updateClock,15000);if(!weatherTimer)weatherTimer=setInterval(loadWeather,600000);if(!discordTimer)discordTimer=setInterval(loadDiscord,30000)}
+function pauseLiveWidgets(){clearInterval(clockTimer);clearInterval(weatherTimer);clearInterval(discordTimer);clockTimer=weatherTimer=discordTimer=0}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseLiveWidgets();else{updateClock();loadWeather();loadDiscord();resumeLiveWidgets()}});
+resumeLiveWidgets();
 function discordNode(tag,className,textValue){
  const node=document.createElement(tag);
  if(className)node.className=className;
@@ -541,7 +543,7 @@ async function loadDiscord(){
  }
 }
 
-loadDiscord();setInterval(loadDiscord,30000);
+loadDiscord();
 const particleCanvas=document.getElementById("particleField");
 if(particleCanvas){
  const ctx=particleCanvas.getContext("2d");

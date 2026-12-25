@@ -1937,3 +1937,10 @@ body{
 .photo-show-me:focus-visible{outline:1px solid #d0aa95;outline-offset:3px}
 @media(hover:none){.photo-show-me{opacity:1;transform:translate(-50%,0);pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.photo-show-me,.photo-show-me i{transition:none}}
+
+
+/* Tighten the handoff from the wordmark to the intro and social links */
+.home-copy h1{margin-bottom:8px!important;line-height:.9!important}
+.home-copy .home-intro{line-height:1.2!important}
+.home-copy .hero-links{margin-top:13px!important}
+@media(max-width:760px){.home-copy h1{margin-bottom:8px!important}}

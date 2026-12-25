@@ -1063,3 +1063,24 @@ button,a{-webkit-tap-highlight-color:transparent}
  .widget,.hero-links a.social-button,.contact-link,.contact-link span{transition:none!important}
  .widget:hover,.widget:focus-visible,.widget:focus-within,.hero-links a.social-button:hover{transform:none!important}
 }
+
+
+/* Keep the visual language expressive without making every element perform. */
+.home-content h1,.about-copy h2,.contact-content h2{
+ font-family:var(--sans)!important;
+ text-wrap:initial;
+}
+.home-content h1{letter-spacing:-.055em!important;line-height:1.02!important;font-weight:700!important}
+.about-copy h2,.contact-content h2{letter-spacing:-.045em!important;line-height:1.08!important;font-weight:700!important}
+.section-kicker,.widget-label,.widget-hint,.home-bottom,.screen-footer{font-weight:500!important;letter-spacing:.12em!important}
+.about-copy p,.contact-content p{font-size:13px!important;line-height:1.75!important;letter-spacing:0!important}
+.hero-links a,.contact-link{font-size:11px!important;font-weight:500!important;letter-spacing:0!important}
+.hero-links a.social-button:hover{transform:translateY(-1px)!important;box-shadow:0 5px 16px rgba(255,136,77,.08)!important}
+.widget:hover,.widget:focus-visible,.widget:focus-within{
+ transform:translateY(-1px)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+}
+.contact-link:hover span{transform:translate(2px,-1px)!important}
+.hero-links a.social-button,.contact-link,.widget{
+ transition:transform .2s ease,border-color .2s ease,background .25s ease,box-shadow .2s ease!important;
+}

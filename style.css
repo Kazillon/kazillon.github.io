@@ -1205,3 +1205,52 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .audio-controls .track-seek,.volume-control,.volume-control .track-volume{transition:none!important}
 }
+
+
+/* Clip the volume track reveal, not the range input itself, so its thumb stays circular. */
+.volume-control .volume-range-clip{
+ position:absolute;
+ z-index:1;
+ top:50%;
+ right:39px;
+ width:78px;
+ height:18px;
+ display:block;
+ overflow:hidden;
+ opacity:0;
+ clip-path:inset(0 0 0 100%);
+ transform:translateY(-50%);
+ pointer-events:none;
+ transition:clip-path .32s cubic-bezier(.22,.75,.25,1),opacity .18s ease;
+}
+.volume-control .track-volume{
+ position:absolute!important;
+ top:50%!important;
+ right:0!important;
+ width:78px!important;
+ min-width:78px!important;
+ height:4px!important;
+ margin:0!important;
+ opacity:1!important;
+ clip-path:none!important;
+ transform:translateY(-50%)!important;
+ pointer-events:auto!important;
+}
+.volume-control:hover .volume-range-clip,
+.volume-control:focus-within .volume-range-clip{
+ opacity:1;
+ clip-path:inset(0)!important;
+ pointer-events:auto;
+}
+.island.island-fullscreen .volume-control .volume-range-clip{
+ right:41px;width:84px;
+}
+.island.island-fullscreen .volume-control .track-volume{
+ width:84px!important;min-width:84px!important;
+}
+@media(max-width:760px){
+ .volume-control .volume-range-clip{right:34px;width:66px}
+ .volume-control .track-volume{width:66px!important;min-width:66px!important}
+ .island.island-fullscreen .volume-control .volume-range-clip{right:36px;width:72px}
+ .island.island-fullscreen .volume-control .track-volume{width:72px!important;min-width:72px!important}
+}

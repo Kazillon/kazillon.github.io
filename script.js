@@ -462,7 +462,7 @@ async function loadDiscord(){
   }else customNode.hidden=true;
 
   const spotify=data.listening_to_spotify&&data.spotify?data.spotify:null;
-  const game=activities.find(a=>a.type===0);
+  const game=activities.find(a=>[0,2,3,5].includes(a.type));
   const activityCard=$("discordActivityCard");
   activityCard.replaceChildren();
   let selected=null,kind="";
@@ -476,7 +476,7 @@ async function loadDiscord(){
     const image=discordNode("img");image.src=artUrl;image.alt=kind==="spotify"?"Album artwork":"Activity artwork";image.loading="lazy";artwork.append(image);
    }else artwork.classList.add("discord-activity-art-empty");
    const info=discordNode("div","discord-activity-info");
-   info.append(discordNode("span","discord-activity-kicker",kind==="spotify"?"LISTENING TO SPOTIFY":"CURRENT ACTIVITY"));
+   info.append(discordNode("span","discord-activity-kicker",kind==="spotify"?"LISTENING TO SPOTIFY":({0:"PLAYING",2:"LISTENING TO",3:"WATCHING",5:"COMPETING IN"}[selected.type]||"CURRENT ACTIVITY")));
    info.append(discordNode("strong","discord-activity-title",kind==="spotify"?selected.song:selected.name||"Activity"));
    const subtitle=kind==="spotify"?selected.artist:[selected.details,selected.state].filter(Boolean).join(" · ");
    if(subtitle)info.append(discordNode("span","discord-activity-subtitle",subtitle));
@@ -497,7 +497,7 @@ async function loadDiscord(){
 
   const devices=$("discordDevices");devices.replaceChildren();
   const deviceNames=[["active_on_discord_desktop","DESKTOP"],["active_on_discord_web","WEB"],["active_on_discord_mobile","MOBILE"],["active_on_discord_embedded","EMBEDDED"],["active_on_discord_vr","VR"]];
-  deviceNames.filter(([key])=>data[key]).forEach(([key,label])=>devices.append(discordNode("span","discord-device",label)));
+  deviceNames.filter(([key])=>data[key]).forEach(([key,label])=>devices.append(discordNode("span","discord-device","ON "+label)));
   devices.hidden=!devices.childElementCount;
 
   const details=[];
@@ -528,7 +528,7 @@ async function loadDiscord(){
    if(nameplateVisual.dataset.asset!==nameplate.asset){nameplateVisual.dataset.asset=nameplate.asset;nameplateVisual.src=url;nameplateVisual.load();nameplateVisual.play().catch(()=>{});}
    nameplateVisual.hidden=false;
   }else if(nameplateVisual){nameplateVisual.hidden=true;nameplateVisual.removeAttribute("src");}
-  $("discordDetail").textContent=details.length?details.join(" · "):"";
+  $("discordDetail").textContent=details.length?details.join(" · "):(game||spotify?"":"No activity is being shared right now.");
   card.dataset.loaded="true";
  }catch(error){
   $("discordStatus").textContent="UNAVAILABLE";

@@ -1138,3 +1138,70 @@ button,a{-webkit-tap-highlight-color:transparent}
  .intro-screen.is-complete{animation-duration:.01ms!important}
  .intro-content,.intro-hold{transition:none!important}
 }
+
+
+/* Keep the volume reveal inside a stable hit area and let the seek bar yield space smoothly. */
+.audio-controls{
+ display:flex!important;
+ align-items:center!important;
+ gap:10px!important;
+}
+.audio-controls .track-seek{
+ flex:1 1 0%!important;
+ width:0!important;
+ min-width:0!important;
+ transition:flex-grow .32s cubic-bezier(.22,.75,.25,1),flex-basis .32s cubic-bezier(.22,.75,.25,1)!important;
+}
+.volume-control{
+ position:relative!important;
+ flex:0 0 34px!important;
+ width:34px!important;
+ min-width:34px!important;
+ height:34px!important;
+ overflow:visible!important;
+ transition:flex-basis .32s cubic-bezier(.22,.75,.25,1),width .32s cubic-bezier(.22,.75,.25,1)!important;
+}
+.volume-control .mute-toggle{position:relative;z-index:2;flex:0 0 34px!important}
+.volume-control .track-volume{
+ position:absolute!important;
+ top:50%!important;
+ right:39px!important;
+ width:78px!important;
+ min-width:78px!important;
+ height:4px!important;
+ margin:0!important;
+ opacity:0!important;
+ pointer-events:none!important;
+ clip-path:inset(0 0 0 100%)!important;
+ transform:translateY(-50%)!important;
+ transform-origin:right center!important;
+ transition:clip-path .32s cubic-bezier(.22,.75,.25,1),opacity .18s ease!important;
+}
+.volume-control:hover,.volume-control:focus-within{
+ flex:0 0 118px!important;
+ width:118px!important;
+}
+.volume-control:hover .track-volume,.volume-control:focus-within .track-volume{
+ opacity:1!important;
+ pointer-events:auto!important;
+ clip-path:inset(0)!important;
+}
+.island.island-fullscreen .volume-control{flex-basis:36px!important;width:36px!important;min-width:36px!important}
+.island.island-fullscreen .volume-control .mute-toggle{flex-basis:36px!important}
+.island.island-fullscreen .volume-control .track-volume{right:41px!important;width:84px!important;min-width:84px!important}
+.island.island-fullscreen .volume-control:hover,.island.island-fullscreen .volume-control:focus-within{
+ flex-basis:126px!important;width:126px!important;
+}
+@media(max-width:760px){
+ .volume-control{flex-basis:30px!important;width:30px!important;min-width:30px!important;height:30px!important}
+ .volume-control .mute-toggle{flex-basis:30px!important}
+ .volume-control .track-volume{right:34px!important;width:66px!important;min-width:66px!important}
+ .volume-control:hover,.volume-control:focus-within{flex-basis:100px!important;width:100px!important}
+ .island.island-fullscreen .volume-control{flex-basis:32px!important;width:32px!important;min-width:32px!important}
+ .island.island-fullscreen .volume-control .mute-toggle{flex-basis:32px!important}
+ .island.island-fullscreen .volume-control .track-volume{right:36px!important;width:72px!important;min-width:72px!important}
+ .island.island-fullscreen .volume-control:hover,.island.island-fullscreen .volume-control:focus-within{flex-basis:108px!important;width:108px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .audio-controls .track-seek,.volume-control,.volume-control .track-volume{transition:none!important}
+}

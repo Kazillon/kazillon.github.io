@@ -72,7 +72,7 @@ function goTo(index){
 function wheelNavigate(event){
   if(event.target&&event.target.closest&&event.target.closest(".island-fullscreen,.lyrics-list,.widget,input,textarea,select"))return;
   const scrollScreen=event.target&&event.target.closest?event.target.closest(".screen"):null;
-  if(scrollScreen&&scrollScreen.scrollHeight>scrollScreen.clientHeight){
+  if(scrollScreen&&scrollScreen.id==="about"&&scrollScreen.scrollHeight>scrollScreen.clientHeight){
     const atTop=scrollScreen.scrollTop<=1;
     const atBottom=scrollScreen.scrollTop+scrollScreen.clientHeight>=scrollScreen.scrollHeight-2;
     if((event.deltaY>0&&!atBottom)||(event.deltaY<0&&!atTop))return;

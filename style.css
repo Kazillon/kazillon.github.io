@@ -770,7 +770,7 @@ body.lyrics-player-open:after{animation:lyrics-backdrop-in .48s ease both}
  backdrop-filter:blur(28px) saturate(175%)!important;
  -webkit-backdrop-filter:blur(28px) saturate(175%)!important;
 }
-\n
+
 /* Full-screen hold-to-enter intro. */
 body.intro-active{overflow:hidden!important}
 .intro-screen{
@@ -2205,4 +2205,17 @@ body{
 .island.island-fullscreen:hover .island-expanded,
 .island.island-fullscreen:not(:hover):not(:focus-within) .island-expanded{
  opacity:1!important;transform:translateY(0)!important;pointer-events:auto!important;
+}
+
+
+/* Keep the cursor visible and allow tall sections to scroll. */
+@media (hover:hover) and (pointer:fine){
+  .cursor-glow .glow-core{
+    background:rgba(238,230,220,.95)!important;
+    box-shadow:0 0 10px 3px rgba(208,154,125,.7)!important;
+  }
+}
+#home,#about{
+  overflow-y:auto!important;
+  align-items:safe center!important;
 }

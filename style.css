@@ -2215,7 +2215,11 @@ body{
     box-shadow:0 0 10px 3px rgba(208,154,125,.7)!important;
   }
 }
-#home,#about{
+#home{
+  overflow:hidden!important;
+  align-items:center!important;
+}
+#about{
   overflow-y:auto!important;
   align-items:safe center!important;
 }
